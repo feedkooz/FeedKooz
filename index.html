@@ -1,1 +1,826 @@
-coming soon
+<!DOCTYPE html>
+<html lang="en" data-lang="english">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>FeedKooz — Your Feed, Your World | Global Social Media Platform</title>
+  <meta name="title" content="FeedKooz — Your Feed, Your World | Global Social Media Platform" />
+  <meta name="description" content="Discover a world where your interests, creativity, and connections come together. Join FeedKooz — a global social media platform designed around your feed and your world." />
+  <meta name="keywords" content="FeedKooz, social media, global community, content discovery, connect, share, Your Feed Your World" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2DFF9E" />
+
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FeedKooz" />
+  <meta property="og:title" content="FeedKooz — Your Feed, Your World" />
+  <meta property="og:description" content="Discover a world where your interests, creativity, and connections come together on FeedKooz." />
+  <meta property="og:image" content="images/preview.png" />
+  <meta property="og:image:alt" content="FeedKooz — Your Feed, Your World Preview" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FeedKooz — Your Feed, Your World" />
+  <meta name="twitter:description" content="Discover a world where your interests, creativity, and connections come together on FeedKooz." />
+  <meta name="twitter:image" content="images/preview.png" />
+
+  <!-- Typography: Plus Jakarta Sans, Inter & Hind Siliguri for Bangla -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FeedKooz",
+    "alternateName": "FeedKooz — Your Feed, Your World",
+    "description": "A global social media platform where your interests, creativity, and connections come together.",
+    "applicationCategory": "SocialNetworkingApplication",
+    "operatingSystem": "All",
+    "inLanguage": ["en", "bn"]
+  }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- =========================================================
+       FULL-SCREEN LOADING & AUTH CHECK OVERLAY
+       ========================================================= -->
+  <div id="auth-loader" class="auth-loader" role="status" aria-live="polite">
+    <div class="loader-ambient-glow"></div>
+    <div class="loader-content">
+      <div class="loader-logo-wrapper">
+        <div class="loader-pulse-ring"></div>
+        <img src="images/logo.png" alt="FeedKooz Official Logo" class="loader-logo" />
+      </div>
+      <h1 class="loader-brand">FeedKooz</h1>
+      <p class="loader-slogan">Your Feed, Your World</p>
+
+      <!-- Animated Progress Indicator -->
+      <div id="loader-indicator-box" class="loader-indicator-box">
+        <div class="loader-track">
+          <div class="loader-bar"></div>
+        </div>
+        <span class="loader-status-text" data-i18n="loader_status">Preparing your world...</span>
+      </div>
+
+      <!-- Firestore / Network Error Recovery State -->
+      <div id="loader-error-box" class="loader-error-box hidden" role="alert">
+        <div class="error-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h2 class="error-title" data-i18n="error_title">Connection Interrupted</h2>
+        <p id="loader-error-message" class="error-desc" data-i18n="error_desc">
+          We could not verify your profile data right now. Please check your connection and try again.
+        </p>
+        <div class="error-actions">
+          <button type="button" id="btn-retry-auth" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <span data-i18n="btn_retry">Retry Verification</span>
+          </button>
+          <button type="button" id="btn-continue-guest-fallback" class="btn btn-outline">
+            <span data-i18n="btn_guest">Explore as Guest</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN LANDING PAGE SHELL (Hidden until Auth Check completes)
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Sticky Header / Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-link" aria-label="FeedKooz Home">
+          <img src="images/logo.png" alt="FeedKooz Logo" class="brand-logo" />
+          <span class="brand-name">FeedKooz</span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="desktop-nav" aria-label="Primary Navigation">
+          <a href="/about" class="nav-link" data-i18n="nav_about">About</a>
+          <a href="#story" class="nav-link" data-i18n="nav_story">Our Story</a>
+          <a href="#why-feedkooz" class="nav-link" data-i18n="nav_why">Why FeedKooz</a>
+          <a href="#discover" class="nav-link" data-i18n="nav_discover">Discover</a>
+          <a href="#global" class="nav-link" data-i18n="nav_global">Global</a>
+        </nav>
+
+        <!-- Header Right Controls -->
+        <div class="header-actions">
+          <!-- Language Switcher -->
+          <div class="lang-switch" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-btn active" data-set-lang="english">EN</button>
+            <button type="button" class="lang-btn" data-set-lang="bangla">বাংলা</button>
+          </div>
+
+          <a href="/login" class="btn btn-ghost desktop-only" data-i18n="btn_login">Log In</a>
+          <a href="/signup" class="btn btn-primary desktop-only" data-i18n="btn_signup_short">Sign Up</a>
+
+          <!-- Mobile Menu Toggle -->
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <svg class="icon-close hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-drawer" class="mobile-drawer hidden">
+        <div class="container mobile-drawer-inner">
+          <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+            <a href="#about" class="mobile-nav-link" data-i18n="nav_about">About</a>
+            <a href="#story" class="mobile-nav-link" data-i18n="nav_story">Our Story</a>
+            <a href="#why-feedkooz" class="mobile-nav-link" data-i18n="nav_why">Why FeedKooz</a>
+            <a href="#discover" class="mobile-nav-link" data-i18n="nav_discover">Discover</a>
+            <a href="#global" class="mobile-nav-link" data-i18n="nav_global">Global</a>
+          </nav>
+          <div class="mobile-drawer-actions">
+            <a href="/signup" class="btn btn-primary btn-full" data-i18n="btn_create_account">Create Your Account</a>
+            <a href="/login" class="btn btn-outline btn-full" data-i18n="btn_login">Log In</a>
+            <a href="/check" class="btn btn-ghost btn-full" data-i18n="btn_guest">Explore as Guest</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- =========================================================
+           SECTION 1: HERO SECTION
+           ========================================================= -->
+      <section class="hero-section">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-1" aria-hidden="true"></div>
+        <div class="hero-orb hero-orb-2" aria-hidden="true"></div>
+
+        <div class="container hero-grid">
+          <!-- Hero Copy -->
+          <div class="hero-content reveal">
+            <div class="hero-badge">
+              <span class="badge-dot"></span>
+              <span>FeedKooz — Your Feed, Your World</span>
+            </div>
+
+            <h1 class="hero-headline" data-i18n="hero_headline">
+              Your World. Your People. Your Feed.
+            </h1>
+
+            <p class="hero-description" data-i18n="hero_desc">
+              Discover a world where your interests, creativity, and connections come together. Welcome to FeedKooz — Your Feed, Your World.
+            </p>
+
+            <div class="hero-cta-group">
+              <a href="/signup" class="btn btn-primary btn-lg">
+                <span data-i18n="btn_create_account">Create Your Account</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="/login" class="btn btn-outline btn-lg" data-i18n="btn_login">Log In</a>
+              <a href="/check" class="btn btn-ghost btn-lg" data-i18n="btn_guest">Explore as Guest</a>
+            </div>
+
+            <div class="hero-trust-row">
+              <div class="trust-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span data-i18n="trust_global">Open Global Community</span>
+              </div>
+              <div class="trust-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <span data-i18n="trust_clean">Clean &amp; Distraction-Free</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Animated Visual Showcase -->
+          <div class="hero-visual reveal" aria-hidden="true">
+            <div class="visual-stage">
+              <!-- Central Brand Hub Card -->
+              <div class="visual-main-card">
+                <div class="visual-card-header">
+                  <div class="visual-brand-pill">
+                    <img src="images/logo.png" alt="" class="visual-mini-logo" />
+                    <span>FeedKooz</span>
+                  </div>
+                  <span class="visual-live-tag">Your Feed, Your World</span>
+                </div>
+
+                <div class="visual-feed-preview">
+                  <div class="feed-skeleton-card">
+                    <div class="feed-row-top">
+                      <span class="avatar-circle accent-bg">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                      </span>
+                      <div class="feed-meta">
+                        <span class="meta-title">Global Creators</span>
+                        <span class="meta-sub">Technology &amp; Innovation</span>
+                      </div>
+                      <span class="topic-chip">Explore</span>
+                    </div>
+                    <div class="feed-body-lines">
+                      <div class="line-bar w-90"></div>
+                      <div class="line-bar w-70"></div>
+                    </div>
+                  </div>
+
+                  <div class="feed-skeleton-card">
+                    <div class="feed-row-top">
+                      <span class="avatar-circle dark-bg">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                      </span>
+                      <div class="feed-meta">
+                        <span class="meta-title">Ideas &amp; Knowledge</span>
+                        <span class="meta-sub">Community Stories</span>
+                      </div>
+                      <span class="topic-chip">Connect</span>
+                    </div>
+                    <div class="feed-body-lines">
+                      <div class="line-bar w-85"></div>
+                      <div class="line-bar w-60"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Element 1 -->
+              <div class="floating-badge float-top-right">
+                <span class="float-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Connect Globally</strong>
+                  <span>Across borders &amp; cultures</span>
+                </div>
+              </div>
+
+              <!-- Floating Element 2 -->
+              <div class="floating-badge float-bottom-left">
+                <span class="float-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="M2 2l7.586 7.586"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg>
+                </span>
+                <div>
+                  <strong>Express Freely</strong>
+                  <span>Share your ideas &amp; voice</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 2: WHAT IS FEEDKOOZ?
+           ========================================================= -->
+      <section id="about" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow" data-i18n="about_eyebrow">Platform Overview</span>
+            <h2 class="section-title" data-i18n="about_title">What is FeedKooz?</h2>
+            <p class="section-subtitle" data-i18n="about_lead">
+              FeedKooz is a modern global social media platform designed to bring people, ideas, and meaningful content together in one clean, accessible digital space.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <article class="info-card reveal">
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="9" y1="21" x2="9" y2="9"></line>
+                </svg>
+              </div>
+              <h3 data-i18n="about_c1_title">A Modern Social Platform</h3>
+              <p data-i18n="about_c1_desc">
+                FeedKooz is built as an open social networking space where individuals from anywhere in the world can establish their personal presence, share thoughts, and explore diverse perspectives without unnecessary clutter.
+              </p>
+            </article>
+
+            <article class="info-card reveal">
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="about_c2_title">What You Can Do</h3>
+              <p data-i18n="about_c2_desc">
+                Create your account or step in as a guest to browse topics you care about, connect with people who share your passions, express your creativity, and stay updated with voices across different communities.
+              </p>
+            </article>
+
+            <article class="info-card reveal">
+              <div class="card-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                </svg>
+              </div>
+              <h3 data-i18n="about_c3_title">Our Core Purpose</h3>
+              <p data-i18n="about_c3_desc">
+                Our goal is to simplify digital interaction and put control back into the hands of everyday users—making social discovery intuitive, respectful, and centered around what truly matters to you.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 3: OUR STORY — HOW FEEDKOOZ STARTED
+           ========================================================= -->
+      <section id="story" class="section">
+        <div class="container">
+          <div class="story-wrapper reveal">
+            <div class="story-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+              <span data-i18n="story_eyebrow">Our Vision &amp; Purpose</span>
+            </div>
+
+            <h2 class="section-title" data-i18n="story_title">How FeedKooz Started</h2>
+
+            <div class="story-body">
+              <p data-i18n="story_p1">
+                FeedKooz began with a simple observation: social platforms were becoming louder, more complicated, and increasingly disconnected from the people who use them every day. Instead of helping users feel at home, digital spaces often felt overwhelming.
+              </p>
+              <p data-i18n="story_p2">
+                We envisioned a different kind of home on the internet—a place built around clarity, warmth, and genuine human curiosity. A platform where your feed reflects your real interests, and where anyone, regardless of where they live, can share their voice and discover meaningful perspectives.
+              </p>
+              <p data-i18n="story_p3">
+                Looking forward, our commitment is steady and clear: to continue growing FeedKooz step by step alongside its community, listening to real users, and building a global social experience that stays true to its promise—Your Feed, Your World.
+              </p>
+            </div>
+
+            <div class="story-pillars">
+              <div class="pillar">
+                <span class="pillar-label" data-i18n="pillar_1_label">The Idea</span>
+                <strong data-i18n="pillar_1_val">Clarity over noise</strong>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label" data-i18n="pillar_2_label">The Mission</span>
+                <strong data-i18n="pillar_2_val">Accessible global connection</strong>
+              </div>
+              <div class="pillar">
+                <span class="pillar-label" data-i18n="pillar_3_label">The Future</span>
+                <strong data-i18n="pillar_3_val">Built with our community</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 4: WHY CHOOSE FEEDKOOZ?
+           ========================================================= -->
+      <section id="why-feedkooz" class="section section-alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow" data-i18n="why_eyebrow">Built For You</span>
+            <h2 class="section-title" data-i18n="why_title">Why Choose FeedKooz?</h2>
+            <p class="section-subtitle" data-i18n="why_subtitle">
+              Thoughtfully designed around simplicity, personal expression, and open global discovery.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <!-- 1. A World of Connections -->
+            <div class="feature-card reveal">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="why_1_t">A World of Connections</h3>
+              <p data-i18n="why_1_d">Meet and follow people who inspire you, building real digital relationships around shared curiosity.</p>
+            </div>
+
+            <!-- 2. Express Your Creativity -->
+            <div class="feature-card reveal">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+              <h3 data-i18n="why_2_t">Express Your Creativity</h3>
+              <p data-i18n="why_2_d">Share your ideas, stories, and creative perspectives in an environment built to highlight your voice.</p>
+            </div>
+
+            <!-- 3. Discover Interesting Content -->
+            <div class="feature-card reveal">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+              <h3 data-i18n="why_3_t">Discover Interesting Content</h3>
+              <p data-i18n="why_3_d">Explore fresh discussions, helpful knowledge, and engaging posts across a wide range of everyday topics.</p>
+            </div>
+
+            <!-- 4. Connect Beyond Borders -->
+            <div class="feature-card reveal">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="why_4_t">Connect Beyond Borders</h3>
+              <p data-i18n="why_4_d">Step outside local boundaries and interact with an international community spanning diverse cultures and regions.</p>
+            </div>
+
+            <!-- 5. A Simple and Friendly Experience -->
+            <div class="feature-card reveal">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </div>
+              <h3 data-i18n="why_5_t">A Simple and Friendly Experience</h3>
+              <p data-i18n="why_5_d">Navigate effortlessly with a clean, responsive interface that feels fast and welcoming on any device.</p>
+            </div>
+
+            <!-- 6. Your Feed, Your Interests -->
+            <div class="feature-card reveal">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <h3 data-i18n="why_6_t">Your Feed, Your Interests</h3>
+              <p data-i18n="why_6_d">Shape your experience around the subjects you genuinely enjoy, keeping your daily browsing relevant and rewarding.</p>
+            </div>
+
+            <!-- 7. A Global Community -->
+            <div class="feature-card feature-card-wide reveal">
+              <div class="feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 data-i18n="why_7_t">A Global Community</h3>
+                <p data-i18n="why_7_d">Built with multilingual support and inclusive design so people everywhere can participate comfortably from day one.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 5: WHAT CAN YOU DISCOVER?
+           ========================================================= -->
+      <section id="discover" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow" data-i18n="disc_eyebrow">Explore Topics</span>
+            <h2 class="section-title" data-i18n="disc_title">What Can You Discover?</h2>
+            <p class="section-subtitle" data-i18n="disc_subtitle">
+              From emerging technology to everyday lifestyle and travel, explore categories tailored to curious minds.
+            </p>
+          </div>
+
+          <div class="categories-grid">
+            <!-- Technology -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <line x1="9" y1="1" x2="9" y2="4"></line>
+                  <line x1="15" y1="1" x2="15" y2="4"></line>
+                  <line x1="9" y1="20" x2="9" y2="23"></line>
+                  <line x1="15" y1="20" x2="15" y2="23"></line>
+                  <line x1="20" y1="9" x2="23" y2="9"></line>
+                  <line x1="20" y1="14" x2="23" y2="14"></line>
+                  <line x1="1" y1="9" x2="4" y2="9"></line>
+                  <line x1="1" y1="14" x2="4" y2="14"></line>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_tech">Technology</h3>
+              <p data-i18n="cat_tech_d">Digital tools, innovation, software, and the future of tech.</p>
+            </div>
+
+            <!-- Education -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_edu">Education</h3>
+              <p data-i18n="cat_edu_d">Study insights, skill building, tutorials, and lifelong learning.</p>
+            </div>
+
+            <!-- Entertainment -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_ent">Entertainment</h3>
+              <p data-i18n="cat_ent_d">Stories, humor, culture, and moments that brighten your day.</p>
+            </div>
+
+            <!-- Creativity -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="13.5" cy="6.5" r=".5"></circle>
+                  <circle cx="17.5" cy="10.5" r=".5"></circle>
+                  <circle cx="8.5" cy="7.5" r=".5"></circle>
+                  <circle cx="6.5" cy="12.5" r=".5"></circle>
+                  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_crea">Creativity</h3>
+              <p data-i18n="cat_crea_d">Design, writing, art, and original projects from creators worldwide.</p>
+            </div>
+
+            <!-- Lifestyle -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_life">Lifestyle</h3>
+              <p data-i18n="cat_life_d">Daily routines, wellness, personal growth, and everyday inspiration.</p>
+            </div>
+
+            <!-- Travel -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_trav">Travel</h3>
+              <p data-i18n="cat_trav_d">Places, journeys, local wonders, and experiences around the globe.</p>
+            </div>
+
+            <!-- Knowledge -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                  <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_know">Knowledge</h3>
+              <p data-i18n="cat_know_d">Thoughtful perspectives, practical facts, and meaningful discussions.</p>
+            </div>
+
+            <!-- Community -->
+            <div class="category-card reveal">
+              <div class="cat-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                  <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                  <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                </svg>
+              </div>
+              <h3 data-i18n="cat_comm">Community</h3>
+              <p data-i18n="cat_comm_d">Shared spaces where people support, converse, and grow together.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 6 & 7: GLOBAL COMMUNITY + LANGUAGE & ACCESSIBILITY
+           ========================================================= -->
+      <section id="global" class="section section-alt">
+        <div class="container">
+          <div class="global-grid">
+            <!-- Global Community Card -->
+            <div class="global-card reveal">
+              <div class="card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <span class="section-eyebrow" data-i18n="global_eyebrow">Borderless Social Network</span>
+              <h2 class="global-title" data-i18n="global_title">A Truly Global Community</h2>
+              <p data-i18n="global_p1">
+                FeedKooz is built for the world—not limited to any single country or region. Whether you are connecting from South Asia, Europe, the Americas, the Middle East, or anywhere else across the globe, FeedKooz welcomes your voice.
+              </p>
+              <p data-i18n="global_p2">
+                Our vision is to bridge distances and help people everywhere share ideas, learn from different cultures, and feel part of one interconnected global neighborhood.
+              </p>
+            </div>
+
+            <!-- Language & Accessibility Card -->
+            <div class="accessibility-card reveal">
+              <div class="card-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 8l6 6"></path>
+                  <path d="M4 14l6-6 2-3"></path>
+                  <path d="M2 5h12"></path>
+                  <path d="M7 2h1"></path>
+                  <path d="M22 22l-5-10-5 10"></path>
+                  <path d="M14 18h6"></path>
+                </svg>
+              </div>
+              <span class="section-eyebrow" data-i18n="lang_eyebrow">Language &amp; Accessibility</span>
+              <h2 class="global-title" data-i18n="lang_title">Your Language, Your Comfort</h2>
+              <p data-i18n="lang_desc">
+                FeedKooz supports seamless switching between English and Bangla across the platform. Your chosen language preference is remembered automatically so every visit feels familiar and effortless.
+              </p>
+
+              <div class="lang-card-controls">
+                <span class="lang-current-label" data-i18n="lang_select_prompt">Choose Display Language:</span>
+                <div class="lang-pill-group">
+                  <button type="button" class="btn btn-outline lang-choice-btn active" data-set-lang="english">
+                    English (Default)
+                  </button>
+                  <button type="button" class="btn btn-outline lang-choice-btn" data-set-lang="bangla">
+                    বাংলা (Bangla)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SECTION 8: FINAL CALL TO ACTION
+           ========================================================= -->
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-box reveal">
+            <div class="cta-glow" aria-hidden="true"></div>
+            <span class="hero-badge cta-badge">
+              <span class="badge-dot"></span>
+              <span>FeedKooz — Your Feed, Your World</span>
+            </span>
+
+            <h2 class="cta-headline" data-i18n="cta_headline">Your World Is Waiting.</h2>
+            <p class="cta-description" data-i18n="cta_desc">
+              Be part of a growing global community. Create your account and start exploring FeedKooz.
+            </p>
+
+            <div class="cta-buttons">
+              <a href="/signup" class="btn btn-primary btn-lg">
+                <span data-i18n="btn_join">Join FeedKooz</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="/login" class="btn btn-outline btn-lg" data-i18n="btn_already_member">Already a Member? Login</a>
+              <a href="/check" class="btn btn-ghost btn-lg" data-i18n="btn_continue_guest">Continue as Guest</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand-col">
+            <a href="#top" class="brand-link">
+              <img src="images/logo.png" alt="FeedKooz Logo" class="brand-logo" />
+              <span class="brand-name">FeedKooz</span>
+            </a>
+            <p class="footer-slogan">Your Feed, Your World</p>
+            <p class="footer-tagline" data-i18n="footer_tagline">
+              A global social media platform connecting people, creativity, and everyday discovery.
+            </p>
+          </div>
+
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <h3 data-i18n="footer_col_platform">Platform</h3>
+              <ul>
+                <li><a href="/about" data-i18n="footer_about">About FeedKooz</a></li>
+                <li><a href="/login" data-i18n="footer_login">Login</a></li>
+                <li><a href="/signup" data-i18n="footer_signup">Signup</a></li>
+                <li><a href="/check" data-i18n="btn_guest">Explore as Guest</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 data-i18n="footer_col_info">Information &amp; Support</h3>
+              <ul>
+             <li><a href="/privacy" data-i18n="footer_privacy">Privacy Policy</a></li>
+             <li><a href="/terms" data-i18n="footer_terms">Terms of Service</a></li>
+             <li><a href="/contact" data-i18n="footer_contact">Contact Us</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year"></span> FeedKooz. <span data-i18n="footer_rights">All rights reserved.</span></p>
+          <p class="footer-motto">Your Feed, Your World</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       CUSTOM MODAL / POPUP SYSTEM (Replaces native alert/confirm)
+       ========================================================= -->
+  <div id="custom-modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+    <div class="custom-modal">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="custom-modal-icon" class="modal-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </span>
+          <h3 id="custom-modal-title">Information</h3>
+        </div>
+        <button type="button" id="custom-modal-close" class="modal-close-btn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="custom-modal-body" class="modal-body"></div>
+      <div id="custom-modal-footer" class="modal-footer">
+        <button type="button" id="custom-modal-ok" class="btn btn-primary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Firebase & Application Script -->
+  <script type="module" src="index.js"></script>
+</body>
+</html>
