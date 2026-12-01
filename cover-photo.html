@@ -1224,8 +1224,9 @@
       getDoc,
       updateDoc
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
     const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+      apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
   authDomain: "feedkooz1.firebaseapp.com",
   projectId: "feedkooz1",
   storageBucket: "feedkooz1.firebasestorage.app",
@@ -1233,9 +1234,8 @@
   appId: "1:827914155299:web:0e941a50f7e25de46a8896",
   measurementId: "G-K4G6VGBSR0"
 };
-
     const WORKER_UPLOAD_URL = "https://feedkooz-cover-uploader.feedkooz.workers.dev/upload-cover";
-    const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024; // 15 MB raw input cap
+    const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024;
     const TARGET_WIDTH = 1200;
     const TARGET_HEIGHT = 600;
     const TARGET_MIN_BYTES = 80 * 1024;
@@ -1347,15 +1347,13 @@
       selectedFileIndex: 0,
       sourceImage: null,
       sourceObjectUrl: "",
-      // Editor transform values
-      rotation: 0, // 0, 90, 180, 270
+      rotation: 0,
       zoom: 1,
       panX: 0,
       panY: 0,
       isDragging: false,
       dragStartX: 0,
       dragStartY: 0,
-      // Processed output
       processedBlob: null,
       previewObjectUrl: "",
       lastUploadedImageUrl: "",
@@ -1453,7 +1451,18 @@
         item.style.transform = "translateY(8px)";
         item.style.transition = "opacity 0.2s ease, transform 0.2s ease";
         setTimeout(() => item.remove(), 220);
-      }, 4200);
+      }, 6500);
+    }
+
+    // Combines real error + previous/fallback error into one clear message
+    function formatDualError(realDetail, fallbackMessage) {
+      const cleanReal = String(realDetail || "").trim();
+      const cleanFallback = String(fallbackMessage || "").trim();
+      if (!cleanReal) return cleanFallback;
+      if (!cleanFallback || cleanReal.toLowerCase() === cleanFallback.toLowerCase()) {
+        return cleanReal;
+      }
+      return `${cleanReal} | ${cleanFallback}`;
     }
 
     // =========================================================================
@@ -1464,13 +1473,11 @@
     const db = getFirestore(firebaseApp);
 
     onAuthStateChanged(auth, async (user) => {
-      // Case 1: User Not Logged In
       if (!user) {
         window.location.replace("/login");
         return;
       }
 
-      // Ensure latest email verification status
       try {
         await user.reload();
       } catch (reloadErr) {
@@ -1479,25 +1486,21 @@
 
       const refreshedUser = auth.currentUser || user;
 
-      // Case 3: Email Not Verified
       if (!refreshedUser.emailVerified) {
         window.location.replace("/signup1");
         return;
       }
 
-      // Fetch Firestore user profile: users/{uid}
       const userDocRef = doc(db, "users", refreshedUser.uid);
       let snap;
       try {
         snap = await getDoc(userDocRef);
       } catch (fsErr) {
-        // Firestore read error must NOT be treated as missing document
         console.error("Firestore read error:", fsErr);
-        dom.authGateText.textContent = t("firestoreReadError");
+        dom.authGateText.textContent = formatDualError(fsErr?.message, t("firestoreReadError"));
         return;
       }
 
-      // Case 2: User Logged In But Document Missing
       if (!snap.exists()) {
         window.location.replace("/signup1");
         return;
@@ -1505,13 +1508,11 @@
 
       const data = snap.data() || {};
 
-      // Case 4: Suspended Account
       if (data.suspended === true) {
         window.location.replace("/suspend");
         return;
       }
 
-      // Case 5: All Conditions Passed
       state.user = refreshedUser;
       state.userDocData = data;
       state.currentCoverUrl = typeof data.coverPhoto === "string" ? data.coverPhoto.trim() : "";
@@ -1591,7 +1592,6 @@
         return { valid: false, reason: t("fileTooLarge") };
       }
 
-      // Magic byte signature verification
       const headerBuffer = await file.slice(0, 16).arrayBuffer();
       const bytes = new Uint8Array(headerBuffer);
 
@@ -1755,7 +1755,6 @@
       const effectiveW = rotated ? state.sourceImage.naturalHeight : state.sourceImage.naturalWidth;
       const effectiveH = rotated ? state.sourceImage.naturalWidth : state.sourceImage.naturalHeight;
 
-      // Scale image so it always covers the 2:1 crop frame completely
       return Math.max(frameW / effectiveW, frameH / effectiveH);
     }
 
@@ -1794,7 +1793,6 @@
       dom.zoomReadout.textContent = `${Math.round(state.zoom * 100)}%`;
     }
 
-    // Rotate 90 Left / Right while preserving crop focus
     dom.rotateLeftBtn.addEventListener("click", () => {
       if (!state.sourceImage || state.isUploading) return;
       state.rotation = (state.rotation - 90 + 360) % 360;
@@ -1815,7 +1813,6 @@
       scheduleLivePreviewAndCompression();
     });
 
-    // Zoom Controls
     dom.zoomSlider.addEventListener("input", () => {
       if (!state.sourceImage || state.isUploading) return;
       state.zoom = parseFloat(dom.zoomSlider.value);
@@ -1846,7 +1843,6 @@
       scheduleLivePreviewAndCompression();
     });
 
-    // Pointer Drag to Reposition inside 2:1 Crop Frame
     function onPointerDown(e) {
       if (!state.sourceImage || state.isUploading) return;
       state.isDragging = true;
@@ -1887,7 +1883,6 @@
       canvas.height = TARGET_HEIGHT;
       const ctx = canvas.getContext("2d", { alpha: false });
 
-      // Solid white background (removes any PNG transparency cleanly)
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, TARGET_WIDTH, TARGET_HEIGHT);
 
@@ -1919,12 +1914,10 @@
     }
 
     async function compressCanvasAdaptive(canvas) {
-      // Multi-attempt adaptive search to aim for 80 - 100 KB without harsh blurring
       let low = 0.45;
       let high = 0.92;
       let bestBlob = await canvasToJpegBlob(canvas, 0.82);
 
-      // Quick check at 0.85
       const initialHigh = await canvasToJpegBlob(canvas, 0.85);
       if (initialHigh) {
         bestBlob = initialHigh;
@@ -2049,22 +2042,36 @@
 
         xhr.onload = () => {
           let parsed = null;
+          let rawText = "";
           try {
-            parsed = JSON.parse(xhr.responseText);
+            rawText = xhr.responseText || "";
+            parsed = rawText ? JSON.parse(rawText) : null;
           } catch (_) {
-            reject(new Error(t("uploadFailed")));
-            return;
+            parsed = null;
           }
 
           if (xhr.status >= 200 && xhr.status < 300 && parsed && parsed.success && parsed.imageUrl) {
             resolve(parsed);
           } else {
-            reject(new Error(parsed?.message || t("uploadFailed")));
+            const serverReason =
+              parsed?.message ||
+              parsed?.error ||
+              (rawText ? rawText.slice(0, 160) : "") ||
+              `HTTP ${xhr.status || 0}`;
+            const realError = `[HTTP ${xhr.status || 0}] ${serverReason}`;
+            reject(new Error(formatDualError(realError, t("uploadFailed"))));
           }
         };
 
-        xhr.onerror = () => reject(new Error(t("uploadFailed")));
-        xhr.ontimeout = () => reject(new Error(t("uploadFailed")));
+        xhr.onerror = () => {
+          const realError = "[Network Error] Request blocked or connection failed (check CORS/Worker URL)";
+          reject(new Error(formatDualError(realError, t("uploadFailed"))));
+        };
+
+        xhr.ontimeout = () => {
+          const realError = "[Timeout] Worker upload request timed out";
+          reject(new Error(formatDualError(realError, t("uploadFailed"))));
+        };
 
         const formData = new FormData();
         const fileObj = new File([blob], "cover.jpg", { type: "image/jpeg" });
@@ -2078,7 +2085,7 @@
     async function executeCoverPipeline(onlyFirestoreRetry = false) {
       if (state.isUploading) return;
       if (!state.user) {
-        showToast(t("sessionExpired"), "error");
+        showToast(formatDualError("No authenticated user session", t("sessionExpired")), "error");
         return;
       }
 
@@ -2093,7 +2100,9 @@
 
           // 1. Preparing Image
           setStepState(0, "active", t("stepPrepare"), 10);
-          if (!state.sourceImage) throw new Error(t("invalidDims"));
+          if (!state.sourceImage) {
+            throw new Error(formatDualError("Source image missing", t("invalidDims")));
+          }
           setStepState(0, "done", t("stepPrepare"), 18);
 
           // 2. Applying Crop & Rotation
@@ -2104,7 +2113,9 @@
           // 3. Compressing Image
           setStepState(2, "active", t("stepCompress"), 46);
           const compressedBlob = await compressCanvasAdaptive(canvas);
-          if (!compressedBlob) throw new Error(t("uploadFailed"));
+          if (!compressedBlob) {
+            throw new Error(formatDualError("Canvas JPEG blob generation returned null", t("uploadFailed")));
+          }
           state.processedBlob = compressedBlob;
           dom.compressedSizeVal.textContent = `${(compressedBlob.size / 1024).toFixed(1)} KB`;
           setStepState(2, "done", t("stepCompress"), 55);
@@ -2117,7 +2128,6 @@
           state.lastUploadedImageUrl = imageUrl;
           setStepState(3, "done", t("stepUpload"), 85);
         } else {
-          // Retrying Firestore update with previously uploaded R2 URL
           stepStatuses[0] = "done";
           stepStatuses[1] = "done";
           stepStatuses[2] = "done";
@@ -2126,8 +2136,13 @@
 
         // 5. Saving coverPhoto in Firestore users/{uid}
         setStepState(4, "active", t("stepSave"), 92);
-        const userDocRef = doc(db, "users", state.user.uid);
-        await updateDoc(userDocRef, { coverPhoto: imageUrl });
+        try {
+          const userDocRef = doc(db, "users", state.user.uid);
+          await updateDoc(userDocRef, { coverPhoto: imageUrl });
+        } catch (fsUpdateErr) {
+          const fsReal = `[Firestore ${fsUpdateErr?.code || "updateDoc"}] ${fsUpdateErr?.message || "Update failed"}`;
+          throw new Error(formatDualError(fsReal, t("firestoreSaveFailed")));
+        }
         setStepState(4, "done", t("stepSave"), 98);
 
         // 6. Completed
@@ -2149,14 +2164,17 @@
           stepStatuses[4] = "error";
         }
         renderStepList();
-        dom.progressHeadline.textContent = err.message || t("uploadFailed");
+
+        const combinedErrorMessage = formatDualError(
+          err?.message,
+          state.lastUploadedImageUrl ? t("firestoreSaveFailed") : t("uploadFailed")
+        );
+        dom.progressHeadline.textContent = combinedErrorMessage;
 
         if (state.lastUploadedImageUrl) {
           dom.retryUploadBtn.style.display = "inline-flex";
-          showToast(t("firestoreSaveFailed"), "error");
-        } else {
-          showToast(err.message || t("uploadFailed"), "error");
         }
+        showToast(combinedErrorMessage, "error");
         setUploadBusy(false);
       }
     }
@@ -2168,7 +2186,6 @@
     dom.langEnBtn.addEventListener("click", () => applyLanguage("english"));
     dom.langBnBtn.addEventListener("click", () => applyLanguage("bangla"));
 
-    // Initialize default language text immediately
     applyLanguage(state.lang);
   </script>
 </body>
