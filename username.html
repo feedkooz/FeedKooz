@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="english">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Username Settings — FeedKooz</title>
+  <meta name="description" content="Create or update your unique FeedKooz username. Your Feed, Your World." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+  <link rel="stylesheet" href="username.css" />
+</head>
+<body>
+  <div class="fk-shell">
+    <!-- Header -->
+    <header class="fk-header" role="banner">
+      <div class="fk-header-inner">
+        <a href="/" class="fk-brand" aria-label="FeedKooz Home">
+          <img src="images/logo.png" alt="FeedKooz Logo" class="fk-logo" width="36" height="36" />
+          <span class="fk-brand-text">
+            <span class="fk-brand-name">FeedKooz</span>
+            <span class="fk-brand-slogan" data-i18n="slogan">Your Feed, Your World</span>
+          </span>
+        </a>
+
+        <h1 class="fk-page-title" data-i18n="pageTitle">Username Settings</h1>
+
+        <div class="fk-lang-switch" role="group" aria-label="Language Switch">
+          <button type="button" id="btnLangEn" class="fk-lang-btn is-active" data-lang-choice="english">EN</button>
+          <button type="button" id="btnLangBn" class="fk-lang-btn" data-lang-choice="bangla">বাংলা</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent" class="fk-main" role="main">
+      <!-- Loading Skeleton (Shown until Auth & Firestore Gate finishes) -->
+      <section id="loadingSkeleton" class="fk-card fk-skeleton-card" aria-busy="true" aria-label="Loading username settings">
+        <div class="fk-skel-line fk-skel-title"></div>
+        <div class="fk-skel-line fk-skel-desc"></div>
+        <div class="fk-skel-box"></div>
+        <div class="fk-skel-btn"></div>
+      </section>
+
+      <!-- Firestore / Auth Fatal Error State -->
+      <section id="fatalErrorCard" class="fk-card fk-state-card is-hidden" role="alert">
+        <div class="fk-state-icon fk-state-icon--error" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h2 id="fatalErrorTitle" class="fk-card-title" data-i18n="errorStateTitle">Unable to Load Account</h2>
+        <p id="fatalErrorMessage" class="fk-card-desc" data-i18n="errorStateDesc">
+          A network or database error occurred while verifying your account status. Your profile was not modified.
+        </p>
+        <button type="button" id="btnRetryGate" class="fk-btn fk-btn--primary" data-i18n="retryButton">Retry</button>
+      </section>
+
+      <!-- Account Under Review Notice (review !== true for first-time creation) -->
+      <section id="underReviewCard" class="fk-card fk-state-card is-hidden" aria-live="polite">
+        <div class="fk-state-icon fk-state-icon--review" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <h2 class="fk-card-title" data-i18n="reviewTitle">Account Under Review</h2>
+        <p class="fk-card-desc" data-i18n="underReviewMessage">
+          Your account is currently under review. Username creation will become available once your account is approved.
+        </p>
+        <div class="fk-disabled-preview">
+          <input type="text" class="fk-input" disabled aria-disabled="true" data-i18n-placeholder="createPlaceholder" placeholder="Enter your username" />
+          <button type="button" class="fk-btn fk-btn--primary" disabled aria-disabled="true" data-i18n="createButton">Create Username</button>
+        </div>
+      </section>
+
+      <!-- Active Username Management Card -->
+      <section id="usernameCard" class="fk-card is-hidden" aria-live="polite">
+        <div class="fk-card-header">
+          <h2 id="formHeading" class="fk-card-title" data-i18n="createHeading">Create Your Username</h2>
+          <p id="formDescription" class="fk-card-desc" data-i18n="createDescription">
+            Choose a unique username that represents you across FeedKooz.
+          </p>
+        </div>
+
+        <!-- Current Username Banner (Visible when user already has a username) -->
+        <div id="currentUsernameBox" class="fk-current-box is-hidden">
+          <span class="fk-current-label" data-i18n="currentUsernameLabel">Current Username</span>
+          <span id="currentUsernameValue" class="fk-current-value"></span>
+        </div>
+
+        <form id="usernameForm" class="fk-form" novalidate>
+          <div class="fk-field">
+            <label for="usernameInput" id="usernameLabel" class="fk-label" data-i18n="usernameLabel">Username</label>
+            <div class="fk-input-wrap">
+              <span class="fk-input-prefix" aria-hidden="true">@</span>
+              <input
+                type="text"
+                id="usernameInput"
+                name="username"
+                class="fk-input"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="59"
+                placeholder="Enter your username"
+                data-i18n-placeholder="createPlaceholder"
+                aria-describedby="usernameStatus"
+              />
+              <span id="inputStateIcon" class="fk-input-icon" aria-hidden="true"></span>
+            </div>
+
+            <div id="usernameStatus" class="fk-status" role="status" aria-live="polite"></div>
+
+            <ul class="fk-rules-list">
+              <li id="ruleLength" class="fk-rule-item" data-i18n="ruleLength">4 to 59 characters</li>
+              <li id="ruleChars" class="fk-rule-item" data-i18n="ruleChars">Letters (a-z, A-Z), numbers (0-9), and underscore (_) only</li>
+              <li id="ruleNoSpaces" class="fk-rule-item" data-i18n="ruleNoSpaces">No spaces allowed</li>
+            </ul>
+          </div>
+
+          <button type="submit" id="submitUsernameBtn" class="fk-btn fk-btn--primary fk-btn--full" disabled>
+            <span id="submitBtnText" data-i18n="createButton">Create Username</span>
+          </button>
+        </form>
+
+        <!-- Sequential Progress UI -->
+        <div id="progressSection" class="fk-progress-section is-hidden" aria-live="polite">
+          <div class="fk-progress-header">
+            <h3 id="progressTitle" class="fk-progress-title" data-i18n="progressUpdateTitle">Username Update</h3>
+            <span id="progressSummary" class="fk-progress-summary"></span>
+          </div>
+
+          <ol id="progressStepsList" class="fk-steps-list"></ol>
+
+          <div id="progressRecoveryBar" class="fk-recovery-bar is-hidden">
+            <p id="progressErrorText" class="fk-recovery-msg"></p>
+            <button type="button" id="btnResumeOperation" class="fk-btn fk-btn--secondary" data-i18n="resumeButton">
+              Resume Pending Operation
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="fk-footer">
+      <p data-i18n="footerTagline">FeedKooz — Your Feed, Your World.</p>
+    </footer>
+  </div>
+
+  <!-- Custom Success Modal -->
+  <div id="successModal" class="fk-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="fk-modal">
+      <div class="fk-modal-icon fk-modal-icon--success" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="successModalTitle" class="fk-modal-title" data-i18n="successTitle">Success</h2>
+      <p id="successModalMessage" class="fk-modal-desc"></p>
+      <button type="button" id="btnCloseSuccessModal" class="fk-btn fk-btn--primary fk-btn--full" data-i18n="doneButton">Done</button>
+    </div>
+  </div>
+
+  <!-- Custom Error Modal -->
+  <div id="errorModal" class="fk-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
+    <div class="fk-modal">
+      <div class="fk-modal-icon fk-modal-icon--error" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="15" y1="9" x2="9" y2="15"></line>
+          <line x1="9" y1="9" x2="15" y2="15"></line>
+        </svg>
+      </div>
+      <h2 id="errorModalTitle" class="fk-modal-title" data-i18n="errorModalTitle">Action Failed</h2>
+      <p id="errorModalMessage" class="fk-modal-desc"></p>
+      <div class="fk-modal-actions">
+        <button type="button" id="btnCloseErrorModal" class="fk-btn fk-btn--secondary" data-i18n="closeButton">Close</button>
+        <button type="button" id="btnModalRetry" class="fk-btn fk-btn--primary is-hidden" data-i18n="retryButton">Retry</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="username.js"></script>
+</body>
+</html>
