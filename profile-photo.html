@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Manage and update your FeedKooz profile photo with circular cropping, automatic JPG compression, and secure Cloudflare R2 storage." />
+  <meta name="theme-color" content="#2705BE" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <title>Profile Photo — FeedKooz</title>
+
+  <style>
+    :root {
+      --fk-primary: #2705BE;
+      --fk-primary-hover: #1d048f;
+      --fk-primary-soft: rgba(39, 5, 190, 0.08);
+      --fk-primary-border: rgba(39, 5, 190, 0.22);
+      --fk-bg-page: #F7F8FC;
+      --fk-bg-surface: #FFFFFF;
+      --fk-bg-subtle: #F1F3F9;
+      --fk-text-main: #111322;
+      --fk-text-muted: #5A6078;
+      --fk-border: #E2E6F0;
+      --fk-danger: #C92A2A;
+      --fk-danger-soft: rgba(201, 42, 42, 0.09);
+      --fk-success: #1B7A43;
+      --fk-success-soft: rgba(27, 122, 67, 0.1);
+      --fk-shadow-sm: 0 2px 8px rgba(17, 19, 34, 0.05);
+      --fk-shadow-md: 0 10px 30px rgba(17, 19, 34, 0.08);
+      --fk-shadow-lg: 0 24px 60px rgba(17, 19, 34, 0.22);
+      --fk-radius-sm: 10px;
+      --fk-radius-md: 16px;
+      --fk-radius-lg: 24px;
+      --fk-radius-full: 9999px;
+      --fk-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--fk-bg-page);
+      color: var(--fk-text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Ubuntu, Cantarell, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .fk-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--fk-border);
+    }
+
+    .fk-header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fk-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--fk-text-main);
+      min-width: 0;
+    }
+
+    .fk-brand-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: var(--fk-radius-sm);
+      flex-shrink: 0;
+    }
+
+    .fk-brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .fk-brand-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--fk-text-main);
+    }
+
+    .fk-brand-slogan {
+      font-size: 0.75rem;
+      color: var(--fk-text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fk-lang-switch {
+      display: inline-flex;
+      background: var(--fk-bg-subtle);
+      border: 1px solid var(--fk-border);
+      border-radius: var(--fk-radius-full);
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .fk-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--fk-text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--fk-radius-full);
+      cursor: pointer;
+      transition: background var(--fk-transition), color var(--fk-transition);
+    }
+
+    .fk-lang-btn.active {
+      background: var(--fk-primary);
+      color: #FFFFFF;
+    }
+
+    /* Main Container */
+    .fk-main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    /* Skeleton Loader */
+    .fk-skeleton-card {
+      background: var(--fk-bg-surface);
+      border: 1px solid var(--fk-border);
+      border-radius: var(--fk-radius-lg);
+      padding: 36px 24px;
+      box-shadow: var(--fk-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .fk-skel {
+      background: linear-gradient(90deg, #ECEFF7 25%, #F6F8FC 50%, #ECEFF7 75%);
+      background-size: 200% 100%;
+      animation: fkShimmer 1.4s infinite linear;
+      border-radius: var(--fk-radius-sm);
+    }
+
+    .fk-skel-avatar {
+      width: 168px;
+      height: 168px;
+      border-radius: var(--fk-radius-full);
+    }
+
+    .fk-skel-line-lg {
+      width: 220px;
+      height: 24px;
+    }
+
+    .fk-skel-line-sm {
+      width: 280px;
+      max-width: 100%;
+      height: 16px;
+    }
+
+    .fk-skel-btn {
+      width: 170px;
+      height: 44px;
+      border-radius: var(--fk-radius-full);
+    }
+
+    @keyframes fkShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Profile Card */
+    .fk-card {
+      background: var(--fk-bg-surface);
+      border: 1px solid var(--fk-border);
+      border-radius: var(--fk-radius-lg);
+      padding: 36px 28px;
+      box-shadow: var(--fk-shadow-md);
+      text-align: center;
+    }
+
+    .fk-page-title {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fk-text-main);
+    }
+
+    .fk-page-subtitle {
+      margin: 0 0 28px;
+      font-size: 0.94rem;
+      color: var(--fk-text-muted);
+    }
+
+    /* Avatar Frame */
+    .fk-avatar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .fk-avatar-ring {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      border-radius: var(--fk-radius-full);
+      padding: 5px;
+      background: linear-gradient(135deg, var(--fk-primary), #5A38F5);
+      box-shadow: 0 12px 28px rgba(39, 5, 190, 0.18);
+    }
+
+    .fk-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--fk-radius-full);
+      overflow: hidden;
+      background: var(--fk-bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #FFFFFF;
+    }
+
+    .fk-avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .fk-fallback-avatar {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--fk-primary-soft);
+      color: var(--fk-primary);
+    }
+
+    .fk-photo-meta {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .fk-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--fk-radius-full);
+      background: var(--fk-primary-soft);
+      color: var(--fk-primary);
+      margin-bottom: 10px;
+    }
+
+    .fk-photo-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--fk-text-muted);
+    }
+
+    .fk-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Buttons */
+    .fk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: var(--fk-radius-full);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--fk-transition), background var(--fk-transition), border-color var(--fk-transition), opacity var(--fk-transition);
+    }
+
+    .fk-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .fk-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .fk-btn-primary {
+      background: var(--fk-primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(39, 5, 190, 0.24);
+    }
+
+    .fk-btn-primary:hover:not(:disabled) {
+      background: var(--fk-primary-hover);
+    }
+
+    .fk-btn-secondary {
+      background: var(--fk-bg-surface);
+      color: var(--fk-text-main);
+      border-color: var(--fk-border);
+    }
+
+    .fk-btn-secondary:hover:not(:disabled) {
+      background: var(--fk-bg-subtle);
+      border-color: #CBD2E3;
+    }
+
+    .fk-btn-ghost {
+      background: transparent;
+      color: var(--fk-text-muted);
+    }
+
+    .fk-btn-ghost:hover:not(:disabled) {
+      background: var(--fk-bg-subtle);
+      color: var(--fk-text-main);
+    }
+
+    /* Specs Summary */
+    .fk-specs {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--fk-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: left;
+    }
+
+    .fk-spec-item {
+      background: var(--fk-bg-page);
+      border: 1px solid var(--fk-border);
+      border-radius: var(--fk-radius-md);
+      padding: 12px 14px;
+    }
+
+    .fk-spec-label {
+      font-size: 0.74rem;
+      color: var(--fk-text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .fk-spec-val {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--fk-text-main);
+    }
+
+    /* Modal Backdrop */
+    .fk-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 18, 34, 0.68);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .fk-editor-modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 92dvh;
+      background: var(--fk-bg-surface);
+      border-radius: var(--fk-radius-lg);
+      border: 1px solid var(--fk-border);
+      box-shadow: var(--fk-shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .fk-modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--fk-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .fk-modal-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .fk-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--fk-radius-full);
+      border: 1px solid var(--fk-border);
+      background: var(--fk-bg-surface);
+      color: var(--fk-text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .fk-icon-btn:hover:not(:disabled) {
+      background: var(--fk-bg-subtle);
+    }
+
+    .fk-modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Crop Stage */
+    .fk-crop-layout {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .fk-crop-stage-wrap {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      border-radius: var(--fk-radius-md);
+      overflow: hidden;
+      background: #121524;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .fk-crop-stage-wrap:active {
+      cursor: grabbing;
+    }
+
+    .fk-crop-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .fk-live-preview-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fk-live-preview-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--fk-text-muted);
+    }
+
+    .fk-live-preview-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: var(--fk-radius-full);
+      overflow: hidden;
+      border: 2px solid var(--fk-primary);
+      background: var(--fk-bg-subtle);
+      box-shadow: var(--fk-shadow-sm);
+    }
+
+    .fk-live-preview-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .fk-empty-crop-placeholder {
+      width: 100%;
+      min-height: 220px;
+      border: 2px dashed var(--fk-primary-border);
+      background: var(--fk-primary-soft);
+      border-radius: var(--fk-radius-md);
+      padding: 28px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .fk-empty-crop-title {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--fk-text-main);
+    }
+
+    .fk-empty-crop-hint {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--fk-text-muted);
+      max-width: 360px;
+    }
+
+    /* Controls */
+    .fk-controls-panel {
+      background: var(--fk-bg-page);
+      border: 1px solid var(--fk-border);
+      border-radius: var(--fk-radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fk-zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .fk-zoom-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      min-width: 62px;
+    }
+
+    .fk-range {
+      flex: 1;
+      accent-color: var(--fk-primary);
+      cursor: pointer;
+    }
+
+    .fk-zoom-val {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--fk-primary);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .fk-tool-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fk-tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--fk-radius-sm);
+      border: 1px solid var(--fk-border);
+      background: var(--fk-bg-surface);
+      color: var(--fk-text-main);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--fk-transition), border-color var(--fk-transition);
+    }
+
+    .fk-tool-btn:hover:not(:disabled) {
+      background: var(--fk-bg-subtle);
+      border-color: #C8D0E2;
+    }
+
+    .fk-tool-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Upload Progress Box */
+    .fk-progress-box {
+      background: var(--fk-bg-page);
+      border: 1px solid var(--fk-primary-border);
+      border-radius: var(--fk-radius-md);
+      padding: 16px;
+    }
+
+    .fk-progress-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .fk-progress-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--fk-primary);
+    }
+
+    .fk-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid var(--fk-primary-border);
+      border-top-color: var(--fk-primary);
+      border-radius: var(--fk-radius-full);
+      animation: fkSpin 0.8s linear infinite;
+    }
+
+    @keyframes fkSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .fk-progress-pct {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--fk-text-main);
+    }
+
+    .fk-progress-track {
+      width: 100%;
+      height: 8px;
+      background: #E4E8F2;
+      border-radius: var(--fk-radius-full);
+      overflow: hidden;
+    }
+
+    .fk-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--fk-primary), #5632F5);
+      border-radius: var(--fk-radius-full);
+      transition: width 240ms ease;
+    }
+
+    .fk-modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--fk-border);
+      background: var(--fk-bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fk-footer-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    /* Alert / Error Dialog */
+    .fk-dialog-modal {
+      width: 100%;
+      max-width: 430px;
+      background: var(--fk-bg-surface);
+      border-radius: var(--fk-radius-lg);
+      border: 1px solid var(--fk-border);
+      box-shadow: var(--fk-shadow-lg);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .fk-dialog-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--fk-radius-full);
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--fk-danger-soft);
+      color: var(--fk-danger);
+    }
+
+    .fk-dialog-title {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .fk-dialog-msg {
+      margin: 0 0 20px;
+      font-size: 0.92rem;
+      color: var(--fk-text-muted);
+    }
+
+    .fk-dialog-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .fk-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      max-width: 390px;
+      background: var(--fk-bg-surface);
+      border: 1px solid var(--fk-border);
+      border-left: 4px solid var(--fk-success);
+      border-radius: var(--fk-radius-md);
+      box-shadow: var(--fk-shadow-lg);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--fk-text-main);
+    }
+
+    .fk-toast-icon {
+      color: var(--fk-success);
+      flex-shrink: 0;
+      display: flex;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .fk-card {
+        padding: 26px 18px;
+      }
+
+      .fk-specs {
+        grid-template-columns: 1fr;
+      }
+
+      .fk-crop-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .fk-crop-stage-wrap {
+        width: 264px;
+        height: 264px;
+      }
+
+      .fk-toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="fk-header">
+    <div class="fk-header-inner">
+      <a href="/" class="fk-brand">
+        <img src="images/logo.png" alt="FeedKooz Logo" class="fk-brand-logo" onerror="this.style.display='none'" />
+        <div class="fk-brand-text">
+          <span class="fk-brand-name">FeedKooz</span>
+          <span class="fk-brand-slogan" data-i18n="slogan">Your Feed, Your World</span>
+        </div>
+      </a>
+
+      <div class="fk-lang-switch" role="group" aria-label="Language Selector">
+        <button type="button" id="btnLangEn" class="fk-lang-btn active" data-lang="english">English</button>
+        <button type="button" id="btnLangBn" class="fk-lang-btn" data-lang="bangla">বাংলা</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="fk-main">
+    <!-- Loading Skeleton (shown until Auth + Firestore check completes) -->
+    <section id="loadingSkeleton" class="fk-skeleton-card" aria-busy="true">
+      <div class="fk-skel fk-skel-avatar"></div>
+      <div class="fk-skel fk-skel-line-lg"></div>
+      <div class="fk-skel fk-skel-line-sm"></div>
+      <div class="fk-skel fk-skel-btn"></div>
+    </section>
+
+    <!-- Protected Profile Photo Interface -->
+    <section id="profilePhotoSection" class="fk-card hidden">
+      <h1 class="fk-page-title" data-i18n="pageTitle">Profile Photo</h1>
+      <p class="fk-page-subtitle" data-i18n="pageSubtitle">Customize your circular profile avatar for FeedKooz</p>
+
+      <div class="fk-avatar-stage">
+        <div class="fk-avatar-ring">
+          <div class="fk-avatar-inner">
+            <img id="currentProfileImg" src="" alt="FeedKooz Profile Photo" class="fk-avatar-img hidden" />
+            <div id="fallbackAvatar" class="fk-fallback-avatar" aria-hidden="true">
+              <svg width="78" height="78" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21a8 8 0 0 0-16 0" />
+                <circle cx="12" cy="8" r="4" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="fk-photo-meta">
+          <span id="photoStatusBadge" class="fk-status-badge" data-i18n="badgeNoPhoto">No Photo Set</span>
+          <p id="photoStatusDesc" class="fk-photo-desc" data-i18n="descNoPhoto">
+            You do not have a profile photo yet. Select an image to crop, compress, and upload to your profile.
+          </p>
+        </div>
+      </div>
+
+      <div class="fk-actions">
+        <button type="button" id="btnOpenEditor" class="fk-btn fk-btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+          <span id="editBtnLabel" data-i18n="editPhoto">Edit Photo</span>
+        </button>
+      </div>
+
+      <div class="fk-specs">
+        <div class="fk-spec-item">
+          <span class="fk-spec-label" data-i18n="specFormatLabel">Output Format</span>
+          <span class="fk-spec-val">JPEG (profile.jpg)</span>
+        </div>
+        <div class="fk-spec-item">
+          <span class="fk-spec-label" data-i18n="specSizeLabel">Target Size</span>
+          <span class="fk-spec-val">80–100 KB</span>
+        </div>
+        <div class="fk-spec-item">
+          <span class="fk-spec-label" data-i18n="specShapeLabel">Crop Style</span>
+          <span class="fk-spec-val" data-i18n="specShapeVal">Circular Avatar</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hidden Native File Picker -->
+  <input
+    type="file"
+    id="photoFileInput"
+    accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+    class="hidden"
+  />
+
+  <!-- Photo Editor Modal -->
+  <div id="editorModalBackdrop" class="fk-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
+    <div class="fk-editor-modal">
+      <div class="fk-modal-header">
+        <h2 id="editorModalTitle" class="fk-modal-title" data-i18n="editorTitle">Edit Profile Photo</h2>
+        <button type="button" id="btnCloseEditor" class="fk-icon-btn" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="fk-modal-body">
+        <!-- Empty state inside editor before picking image -->
+        <div id="emptyCropState" class="fk-empty-crop-placeholder">
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#2705BE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-4.5-4.5L6 21" />
+          </svg>
+          <p class="fk-empty-crop-title" data-i18n="pickPromptTitle">Choose a photo from your device</p>
+          <p class="fk-empty-crop-hint" data-i18n="pickPromptHint">Supports JPG, JPEG, PNG, and WEBP. Drag to position and use zoom or rotation controls.</p>
+          <button type="button" id="btnSelectPhotoEmpty" class="fk-btn fk-btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span data-i18n="selectPhoto">Select Photo</span>
+          </button>
+        </div>
+
+        <!-- Active Cropper & Live Preview -->
+        <div id="activeCropWorkspace" class="hidden">
+          <div class="fk-crop-layout">
+            <div id="cropStageWrap" class="fk-crop-stage-wrap">
+              <canvas id="cropCanvas" width="300" height="300" class="fk-crop-canvas"></canvas>
+            </div>
+
+            <div class="fk-live-preview-box">
+              <span class="fk-live-preview-label" data-i18n="livePreview">Live Preview</span>
+              <div class="fk-live-preview-circle">
+                <canvas id="livePreviewCanvas" width="108" height="108" class="fk-live-preview-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="fk-controls-panel" style="margin-top: 16px;">
+            <div class="fk-zoom-row">
+              <span class="fk-zoom-label" data-i18n="zoomLabel">Zoom</span>
+              <button type="button" id="btnZoomOut" class="fk-icon-btn" style="width:32px;height:32px;" aria-label="Zoom Out">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <input type="range" id="zoomSlider" class="fk-range" min="1" max="3.5" step="0.02" value="1" />
+              <button type="button" id="btnZoomIn" class="fk-icon-btn" style="width:32px;height:32px;" aria-label="Zoom In">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <span id="zoomPercent" class="fk-zoom-val">100%</span>
+            </div>
+
+            <div class="fk-tool-buttons">
+              <button type="button" id="btnSelectPhotoChange" class="fk-tool-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span data-i18n="selectPhoto">Select Photo</span>
+              </button>
+
+              <button type="button" id="btnRotateLeft" class="fk-tool-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span data-i18n="rotateLeft">Rotate Left</span>
+              </button>
+
+              <button type="button" id="btnRotateRight" class="fk-tool-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+                  <path d="M21 3v5h-5" />
+                </svg>
+                <span data-i18n="rotateRight">Rotate Right</span>
+              </button>
+
+              <button type="button" id="btnResetCrop" class="fk-tool-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span data-i18n="resetEditing">Reset Editing</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload Progress Interface -->
+        <div id="uploadProgressBox" class="fk-progress-box hidden" aria-live="polite">
+          <div class="fk-progress-top">
+            <span class="fk-progress-step">
+              <span id="progressSpinner" class="fk-spinner"></span>
+              <span id="progressStepText">Preparing Image</span>
+            </span>
+            <span id="progressPercentText" class="fk-progress-pct">0%</span>
+          </div>
+          <div class="fk-progress-track">
+            <div id="progressBarFill" class="fk-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fk-modal-footer">
+        <button type="button" id="btnCancelEditor" class="fk-btn fk-btn-ghost" data-i18n="cancel">Cancel</button>
+        <div class="fk-footer-right">
+          <button type="button" id="btnRetryUpload" class="fk-btn fk-btn-secondary hidden">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span data-i18n="retryUpload">Retry</span>
+          </button>
+          <button type="button" id="btnUploadPhoto" class="fk-btn fk-btn-primary" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span data-i18n="uploadPhoto">Upload Photo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Error Modal -->
+  <div id="errorModalBackdrop" class="fk-modal-backdrop hidden" role="alertdialog" aria-modal="true" aria-labelledby="errorModalTitle">
+    <div class="fk-dialog-modal">
+      <div class="fk-dialog-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="8" x2="12" y2="12" />
+          <line x1="12" y1="16" x2="12.01" y2="16" />
+        </svg>
+      </div>
+      <h3 id="errorModalTitle" class="fk-dialog-title" data-i18n="errorTitle">Action Failed</h3>
+      <p id="errorModalMessage" class="fk-dialog-msg"></p>
+      <div class="fk-dialog-actions">
+        <button type="button" id="btnCloseErrorModal" class="fk-btn fk-btn-primary" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Toast -->
+  <div id="successToast" class="fk-toast hidden" role="status" aria-live="polite">
+    <span class="fk-toast-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+    </span>
+    <span id="successToastText">Your profile photo has been successfully updated!</span>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+  authDomain: "feedkooz1.firebaseapp.com",
+  projectId: "feedkooz1",
+  storageBucket: "feedkooz1.firebasestorage.app",
+  messagingSenderId: "827914155299",
+  appId: "1:827914155299:web:0e941a50f7e25de46a8896",
+  measurementId: "G-K4G6VGBSR0"
+};
+
+    const WORKER_UPLOAD_URL = "https://feedkooz-profile-worker.feedkooz.workers.dev/upload-profile-photo";
+
+    const TARGET_MIN_BYTES = 80 * 1024;
+    const TARGET_MAX_BYTES = 100 * 1024;
+    const MAX_RAW_FILE_BYTES = 15 * 1024 * 1024; // 15 MB raw input cap
+    const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/jpg", "image/png", "image/webp"]);
+
+    // =========================================================================
+    // LOCALIZATION (Default: English; Persisted in localStorage.language)
+    // =========================================================================
+    const I18N = {
+      english: {
+        docTitle: "Profile Photo — FeedKooz",
+        slogan: "Your Feed, Your World",
+        pageTitle: "Profile Photo",
+        pageSubtitle: "Customize your circular profile avatar for FeedKooz",
+        badgeHasPhoto: "Active Profile Photo",
+        badgeNoPhoto: "No Photo Set",
+        descHasPhoto: "Your current circular avatar is live on FeedKooz. Click below to crop or replace it.",
+        descNoPhoto: "You do not have a profile photo yet. Select an image to crop, compress, and upload to your profile.",
+        editPhoto: "Edit Photo",
+        uploadNewPhoto: "Upload New Photo",
+        specFormatLabel: "Output Format",
+        specSizeLabel: "Target Size",
+        specShapeLabel: "Crop Style",
+        specShapeVal: "Circular Avatar",
+        editorTitle: "Edit Profile Photo",
+        pickPromptTitle: "Choose a photo from your device",
+        pickPromptHint: "Supports JPG, JPEG, PNG, and WEBP. Drag to position and use zoom or rotation controls.",
+        selectPhoto: "Select Photo",
+        livePreview: "Live Preview",
+        zoomLabel: "Zoom",
+        rotateLeft: "Rotate Left",
+        rotateRight: "Rotate Right",
+        resetEditing: "Reset Editing",
+        cancel: "Cancel",
+        uploadPhoto: "Upload Photo",
+        retryUpload: "Retry",
+        close: "Close",
+        errorTitle: "Something Went Wrong",
+        successUpdated: "Your profile photo has been successfully updated!",
+        stepPreparing: "Preparing Image",
+        stepCropping: "Cropping Image",
+        stepCompressing: "Compressing Image",
+        stepValidating: "Validating Image",
+        stepUploading: "Uploading to Secure Storage",
+        stepSaving: "Saving Profile Photo",
+        stepCompleted: "Completed",
+        errNoInternet: "No internet connection detected. Please check your network and try again.",
+        errAuthExpired: "Your authentication session has expired. Please sign in again.",
+        errEmailNotVerified: "Your email address is not verified. Please verify your email before uploading.",
+        errInvalidImage: "The selected file is corrupted or not a valid image.",
+        errUnsupportedFormat: "Unsupported image format. Please choose a JPG, JPEG, PNG, or WEBP file.",
+        errImageTooLarge: "The selected image file is too large (maximum 15 MB before processing).",
+        errCompressionFailed: "Unable to optimize this image into the 80–100 KB target range without severe quality loss. Please try a clearer or simpler photo.",
+        errWorkerFailed: "Failed to upload profile photo to the server. Please try again.",
+        errR2Storage: "Cloudflare R2 storage error occurred while saving your photo.",
+        errFirestoreFailed: "Your photo was uploaded, but saving the URL to your profile failed. Click Retry to save without re-uploading.",
+        errDocMissing: "Your profile document was not found.",
+        errPermissionDenied: "Permission denied. You do not have access to perform this action."
+      },
+      bangla: {
+        docTitle: "প্রোফাইল ছবি — FeedKooz",
+        slogan: "Your Feed, Your World",
+        pageTitle: "প্রোফাইল ছবি",
+        pageSubtitle: "FeedKooz-এর জন্য আপনার গোলাকার প্রোফাইল ছবি কাস্টমাইজ করুন",
+        badgeHasPhoto: "সক্রিয় প্রোফাইল ছবি",
+        badgeNoPhoto: "কোনো ছবি সেট করা নেই",
+        descHasPhoto: "আপনার বর্তমান গোলাকার প্রোফাইল ছবি FeedKooz-এ সক্রিয় আছে। পরিবর্তন করতে নিচে ক্লিক করুন।",
+        descNoPhoto: "আপনার এখনো কোনো প্রোফাইল ছবি নেই। ছবি নির্বাচন করে ক্রপ, কম্প্রেস ও আপলোড করুন।",
+        editPhoto: "ছবি এডিট করুন",
+        uploadNewPhoto: "নতুন ছবি আপলোড করুন",
+        specFormatLabel: "আউটপুট ফরম্যাট",
+        specSizeLabel: "টার্গেট সাইজ",
+        specShapeLabel: "ক্রপ স্টাইল",
+        specShapeVal: "গোলাকার অ্যাভাটার",
+        editorTitle: "প্রোফাইল ছবি এডিট করুন",
+        pickPromptTitle: "ডিভাইস থেকে একটি ছবি নির্বাচন করুন",
+        pickPromptHint: "JPG, JPEG, PNG এবং WEBP সাপোর্টেড। ড্র্যাগ করে পজিশন ঠিক করুন এবং জুম ও রোটেট ব্যবহার করুন।",
+        selectPhoto: "ছবি নির্বাচন করুন",
+        livePreview: "লাইভ প্রিভিউ",
+        zoomLabel: "জুম",
+        rotateLeft: "বামে ঘোরান",
+        rotateRight: "ডানে ঘোরান",
+        resetEditing: "রিসেট করুন",
+        cancel: "বাতিল",
+        uploadPhoto: "ছবি আপলোড করুন",
+        retryUpload: "আবার চেষ্টা করুন",
+        close: "বন্ধ করুন",
+        errorTitle: "একটি সমস্যা হয়েছে",
+        successUpdated: "Your profile photo has been successfully updated!",
+        stepPreparing: "ছবি প্রস্তুত করা হচ্ছে",
+        stepCropping: "ছবি ক্রপ করা হচ্ছে",
+        stepCompressing: "ছবি কম্প্রেস করা হচ্ছে",
+        stepValidating: "ছবি যাচাই করা হচ্ছে",
+        stepUploading: "সিকিউর স্টোরেজে আপলোড হচ্ছে",
+        stepSaving: "প্রোফাইল ছবি সেভ হচ্ছে",
+        stepCompleted: "সম্পন্ন হয়েছে",
+        errNoInternet: "ইন্টারনেট সংযোগ পাওয়া যায়নি। দয়া করে সংযোগ যাচাই করে আবার চেষ্টা করুন।",
+        errAuthExpired: "আপনার অথেনটিকেশন সেশনের মেয়াদ শেষ হয়েছে। অনুগ্রহ করে আবার লগইন করুন।",
+        errEmailNotVerified: "আপনার ইমেইল ভেরিফাইড নয়। ছবি আপলোড করার আগে ইমেইল ভেরিফাই করুন।",
+        errInvalidImage: "নির্বাচিত ফাইলটি ক্ষতিগ্রস্ত অথবা বৈধ ছবি নয়।",
+        errUnsupportedFormat: "অসমর্থিত ছবির ফরম্যাট। অনুগ্রহ করে JPG, JPEG, PNG অথবা WEBP ছবি নির্বাচন করুন।",
+        errImageTooLarge: "নির্বাচিত ছবির ফাইলটি অনেক বড় (প্রসেসিংয়ের আগে সর্বোচ্চ ১৫ MB)।",
+        errCompressionFailed: "ছবির মান ঠিক রেখে ৮০–১০০ KB সাইজের মধ্যে আনা সম্ভব হয়নি। অনুগ্রহ করে অন্য একটি ছবি নির্বাচন করুন।",
+        errWorkerFailed: "সার্ভারে প্রোফাইল ছবি আপলোড করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+        errR2Storage: "Cloudflare R2 স্টোরেজে ছবি সংরক্ষণের সময় সমস্যা হয়েছে।",
+        errFirestoreFailed: "ছবি সফলভাবে আপলোড হয়েছে, কিন্তু প্রোফাইলে URL সেভ করতে সমস্যা হয়েছে। নতুন করে আপলোড না করে সরাসরি সেভ করতে Retry চাপুন।",
+        errDocMissing: "আপনার প্রোফাইল ডকুমেন্ট পাওয়া যায়নি।",
+        errPermissionDenied: "অনুমতি নেই। এই কাজটি করার অধিকার আপনার নেই।"
+      }
+    };
+
+    function getStoredLanguage() {
+      const saved = localStorage.getItem("language");
+      return saved === "bangla" ? "bangla" : "english";
+    }
+
+    let currentLang = getStoredLanguage();
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.english[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "bangla" ? "bangla" : "english";
+      localStorage.setItem("language", currentLang);
+      document.documentElement.lang = currentLang === "bangla" ? "bn" : "en";
+      document.title = t("docTitle");
+
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "english");
+      document.getElementById("btnLangBn").classList.toggle("active", currentLang === "bangla");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.textContent = t(key);
+      });
+
+      syncProfileDisplayState();
+      if (isUploading) {
+        updateProgressUI(currentProgressStepKey, currentProgressPct);
+      }
+    }
+
+    // =========================================================================
+    // FIREBASE INIT & STRICT AUTH / PROFILE GUARD
+    // =========================================================================
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let activeUser = null;
+    let currentProfilePhotoUrl = "";
+    let isUploading = false;
+    let cachedUploadedUrl = "";
+    let preparedBlobCache = null;
+    let currentProgressStepKey = "stepPreparing";
+    let currentProgressPct = 0;
+
+    // DOM References
+    const loadingSkeleton = document.getElementById("loadingSkeleton");
+    const profilePhotoSection = document.getElementById("profilePhotoSection");
+    const currentProfileImg = document.getElementById("currentProfileImg");
+    const fallbackAvatar = document.getElementById("fallbackAvatar");
+    const photoStatusBadge = document.getElementById("photoStatusBadge");
+    const photoStatusDesc = document.getElementById("photoStatusDesc");
+    const editBtnLabel = document.getElementById("editBtnLabel");
+    const btnOpenEditor = document.getElementById("btnOpenEditor");
+
+    const photoFileInput = document.getElementById("photoFileInput");
+    const editorModalBackdrop = document.getElementById("editorModalBackdrop");
+    const btnCloseEditor = document.getElementById("btnCloseEditor");
+    const btnCancelEditor = document.getElementById("btnCancelEditor");
+    const btnSelectPhotoEmpty = document.getElementById("btnSelectPhotoEmpty");
+    const btnSelectPhotoChange = document.getElementById("btnSelectPhotoChange");
+    const emptyCropState = document.getElementById("emptyCropState");
+    const activeCropWorkspace = document.getElementById("activeCropWorkspace");
+
+    const cropStageWrap = document.getElementById("cropStageWrap");
+    const cropCanvas = document.getElementById("cropCanvas");
+    const cropCtx = cropCanvas.getContext("2d");
+    const livePreviewCanvas = document.getElementById("livePreviewCanvas");
+    const liveCtx = livePreviewCanvas.getContext("2d");
+
+    const zoomSlider = document.getElementById("zoomSlider");
+    const zoomPercent = document.getElementById("zoomPercent");
+    const btnZoomIn = document.getElementById("btnZoomIn");
+    const btnZoomOut = document.getElementById("btnZoomOut");
+    const btnRotateLeft = document.getElementById("btnRotateLeft");
+    const btnRotateRight = document.getElementById("btnRotateRight");
+    const btnResetCrop = document.getElementById("btnResetCrop");
+
+    const uploadProgressBox = document.getElementById("uploadProgressBox");
+    const progressStepText = document.getElementById("progressStepText");
+    const progressPercentText = document.getElementById("progressPercentText");
+    const progressBarFill = document.getElementById("progressBarFill");
+    const btnUploadPhoto = document.getElementById("btnUploadPhoto");
+    const btnRetryUpload = document.getElementById("btnRetryUpload");
+
+    const errorModalBackdrop = document.getElementById("errorModalBackdrop");
+    const errorModalMessage = document.getElementById("errorModalMessage");
+    const btnCloseErrorModal = document.getElementById("btnCloseErrorModal");
+    const successToast = document.getElementById("successToast");
+    const successToastText = document.getElementById("successToastText");
+
+    function redirectTo(path) {
+      window.location.replace(path);
+    }
+
+    function showErrorModal(message) {
+      errorModalMessage.textContent = message;
+      errorModalBackdrop.classList.remove("hidden");
+    }
+
+    function hideErrorModal() {
+      errorModalBackdrop.classList.add("hidden");
+    }
+
+    let toastTimer = null;
+    function showSuccessToast(message) {
+      successToastText.textContent = message || t("successUpdated");
+      successToast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        successToast.classList.add("hidden");
+      }, 4500);
+    }
+
+    function isNetworkError(err) {
+      if (!navigator.onLine) return true;
+      const code = String((err && err.code) || "").toLowerCase();
+      const msg = String((err && err.message) || "").toLowerCase();
+      return (
+        code.includes("unavailable") ||
+        code.includes("network-request-failed") ||
+        msg.includes("network") ||
+        msg.includes("failed to fetch") ||
+        msg.includes("offline")
+      );
+    }
+
+    function syncProfileDisplayState() {
+      const hasPhoto = Boolean(currentProfilePhotoUrl && currentProfilePhotoUrl.trim().length > 0);
+      if (hasPhoto) {
+        currentProfileImg.src = currentProfilePhotoUrl;
+        currentProfileImg.classList.remove("hidden");
+        fallbackAvatar.classList.add("hidden");
+        photoStatusBadge.textContent = t("badgeHasPhoto");
+        photoStatusDesc.textContent = t("descHasPhoto");
+        editBtnLabel.textContent = t("editPhoto");
+      } else {
+        currentProfileImg.removeAttribute("src");
+        currentProfileImg.classList.add("hidden");
+        fallbackAvatar.classList.remove("hidden");
+        photoStatusBadge.textContent = t("badgeNoPhoto");
+        photoStatusDesc.textContent = t("descNoPhoto");
+        editBtnLabel.textContent = t("uploadNewPhoto");
+      }
+    }
+
+    currentProfileImg.addEventListener("error", () => {
+      currentProfileImg.classList.add("hidden");
+      fallbackAvatar.classList.remove("hidden");
+    });
+
+    currentProfileImg.addEventListener("load", () => {
+      if (currentProfilePhotoUrl) {
+        currentProfileImg.classList.remove("hidden");
+        fallbackAvatar.classList.add("hidden");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      try {
+        // Case 1: Not Logged In
+        if (!user) {
+          redirectTo("/login");
+          return;
+        }
+
+        // Refresh user state to verify current emailVerified status
+        try {
+          await user.reload();
+        } catch (reloadErr) {
+          if (isNetworkError(reloadErr)) {
+            showErrorModal(t("errNoInternet"));
+            return;
+          }
+        }
+
+        const refreshedUser = auth.currentUser || user;
+
+        // Case 3: Email Not Verified
+        if (!refreshedUser.emailVerified) {
+          redirectTo("/signup1");
+          return;
+        }
+
+        // Case 2 & Case 4: Check Firestore users/{uid}
+        const userDocRef = doc(db, "users", refreshedUser.uid);
+        let snap;
+        try {
+          snap = await getDoc(userDocRef);
+        } catch (fsErr) {
+          if (isNetworkError(fsErr)) {
+            showErrorModal(t("errNoInternet"));
+            return;
+          }
+          showErrorModal(t("errFirestoreFailed"));
+          return;
+        }
+
+        if (!snap.exists()) {
+          redirectTo("/signup1");
+          return;
+        }
+
+        const userData = snap.data() || {};
+        if (userData.suspended === true) {
+          redirectTo("/suspend");
+          return;
+        }
+
+        // Case 5: All Checks Passed
+        activeUser = refreshedUser;
+        currentProfilePhotoUrl = typeof userData.profilePhoto === "string" ? userData.profilePhoto : "";
+        syncProfileDisplayState();
+
+        loadingSkeleton.classList.add("hidden");
+        profilePhotoSection.classList.remove("hidden");
+      } catch (err) {
+        if (isNetworkError(err)) {
+          showErrorModal(t("errNoInternet"));
+        } else {
+          showErrorModal(t("errFirestoreFailed"));
+        }
+      }
+    });
+
+    // =========================================================================
+    // CIRCULAR CROPPER & IMAGE EDITOR STATE
+    // =========================================================================
+    const STAGE_SIZE = 300;
+    const CROP_RADIUS = 116;
+
+    let loadedImage = null;
+    let scale = 1;
+    let rotationDeg = 0; // 0, 90, 180, 270
+    let offsetX = 0;
+    let offsetY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+
+    function resetEditorState(keepImage = true) {
+      scale = 1;
+      rotationDeg = 0;
+      offsetX = 0;
+      offsetY = 0;
+      cachedUploadedUrl = "";
+      preparedBlobCache = null;
+      btnRetryUpload.classList.add("hidden");
+      uploadProgressBox.classList.add("hidden");
+      zoomSlider.value = "1";
+      zoomPercent.textContent = "100%";
+
+      if (!keepImage) {
+        loadedImage = null;
+        photoFileInput.value = "";
+        emptyCropState.classList.remove("hidden");
+        activeCropWorkspace.classList.add("hidden");
+        btnUploadPhoto.disabled = true;
+      } else if (loadedImage) {
+        emptyCropState.classList.add("hidden");
+        activeCropWorkspace.classList.remove("hidden");
+        btnUploadPhoto.disabled = false;
+        renderCropCanvases();
+      }
+    }
+
+    function openEditorModal() {
+      if (isUploading) return;
+      resetEditorState(false);
+      editorModalBackdrop.classList.remove("hidden");
+    }
+
+    function closeEditorModal() {
+      if (isUploading) return;
+      editorModalBackdrop.classList.add("hidden");
+      resetEditorState(false);
+    }
+
+    function triggerPhotoPicker() {
+      if (isUploading) return;
+      photoFileInput.click();
+    }
+
+    function getBaseFitScale(imgW, imgH, rotDeg) {
+      const rad = (rotDeg * Math.PI) / 180;
+      const cos = Math.abs(Math.cos(rad));
+      const sin = Math.abs(Math.sin(rad));
+      const rotW = imgW * cos + imgH * sin;
+      const rotH = imgW * sin + imgH * cos;
+      const diameter = CROP_RADIUS * 2;
+      return Math.max(diameter / rotW, diameter / rotH);
+    }
+
+    function clampOffsets() {
+      if (!loadedImage) return;
+      const baseScale = getBaseFitScale(loadedImage.naturalWidth, loadedImage.naturalHeight, rotationDeg);
+      const totalScale = baseScale * scale;
+      const rad = (rotationDeg * Math.PI) / 180;
+      const cos = Math.abs(Math.cos(rad));
+      const sin = Math.abs(Math.sin(rad));
+      const drawnW = (loadedImage.naturalWidth * cos + loadedImage.naturalHeight * sin) * totalScale;
+      const drawnH = (loadedImage.naturalWidth * sin + loadedImage.naturalHeight * cos) * totalScale;
+
+      const maxOffsetX = Math.max(0, (drawnW - CROP_RADIUS * 2) / 2);
+      const maxOffsetY = Math.max(0, (drawnH - CROP_RADIUS * 2) / 2);
+
+      offsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, offsetX));
+      offsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, offsetY));
+    }
+
+    function drawTransformedImage(ctx, canvasWidth, canvasHeight, centerX, centerY, zoomMultiplier) {
+      if (!loadedImage) return;
+      const baseScale = getBaseFitScale(loadedImage.naturalWidth, loadedImage.naturalHeight, rotationDeg);
+      const totalScale = baseScale * scale * zoomMultiplier;
+
+      ctx.save();
+      ctx.translate(centerX + offsetX * zoomMultiplier, centerY + offsetY * zoomMultiplier);
+      ctx.rotate((rotationDeg * Math.PI) / 180);
+      ctx.scale(totalScale, totalScale);
+      ctx.drawImage(
+        loadedImage,
+        -loadedImage.naturalWidth / 2,
+        -loadedImage.naturalHeight / 2
+      );
+      ctx.restore();
+    }
+
+    function renderCropCanvases() {
+      if (!loadedImage) return;
+      clampOffsets();
+
+      // 1. Main Crop Stage
+      cropCtx.clearRect(0, 0, STAGE_SIZE, STAGE_SIZE);
+      cropCtx.fillStyle = "#121524";
+      cropCtx.fillRect(0, 0, STAGE_SIZE, STAGE_SIZE);
+
+      drawTransformedImage(cropCtx, STAGE_SIZE, STAGE_SIZE, STAGE_SIZE / 2, STAGE_SIZE / 2, 1);
+
+      // Dark overlay outside circular crop boundary
+      cropCtx.save();
+      cropCtx.beginPath();
+      cropCtx.rect(0, 0, STAGE_SIZE, STAGE_SIZE);
+      cropCtx.arc(STAGE_SIZE / 2, STAGE_SIZE / 2, CROP_RADIUS, 0, Math.PI * 2, true);
+      cropCtx.closePath();
+      cropCtx.fillStyle = "rgba(10, 12, 24, 0.62)";
+      cropCtx.fill();
+
+      // Circular boundary ring
+      cropCtx.beginPath();
+      cropCtx.arc(STAGE_SIZE / 2, STAGE_SIZE / 2, CROP_RADIUS, 0, Math.PI * 2);
+      cropCtx.strokeStyle = "#FFFFFF";
+      cropCtx.lineWidth = 2.5;
+      cropCtx.stroke();
+      cropCtx.restore();
+
+      // 2. Live Circular Preview Canvas
+      const prevSize = livePreviewCanvas.width;
+      const prevRadius = prevSize / 2;
+      const ratio = prevRadius / CROP_RADIUS;
+
+      liveCtx.clearRect(0, 0, prevSize, prevSize);
+      liveCtx.save();
+      liveCtx.beginPath();
+      liveCtx.arc(prevRadius, prevRadius, prevRadius, 0, Math.PI * 2);
+      liveCtx.clip();
+
+      const baseScale = getBaseFitScale(loadedImage.naturalWidth, loadedImage.naturalHeight, rotationDeg);
+      const totalScale = baseScale * scale * ratio;
+
+      liveCtx.translate(prevRadius + offsetX * ratio, prevRadius + offsetY * ratio);
+      liveCtx.rotate((rotationDeg * Math.PI) / 180);
+      liveCtx.scale(totalScale, totalScale);
+      liveCtx.drawImage(
+        loadedImage,
+        -loadedImage.naturalWidth / 2,
+        -loadedImage.naturalHeight / 2
+      );
+      liveCtx.restore();
+    }
+
+    // Pointer / Touch Dragging
+    cropStageWrap.addEventListener("pointerdown", (e) => {
+      if (!loadedImage || isUploading) return;
+      isDragging = true;
+      dragStartX = e.clientX - offsetX;
+      dragStartY = e.clientY - offsetY;
+      cropStageWrap.setPointerCapture(e.pointerId);
+    });
+
+    cropStageWrap.addEventListener("pointermove", (e) => {
+      if (!isDragging || !loadedImage) return;
+      offsetX = e.clientX - dragStartX;
+      offsetY = e.clientY - dragStartY;
+      renderCropCanvases();
+    });
+
+    cropStageWrap.addEventListener("pointerup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      try {
+        cropStageWrap.releasePointerCapture(e.pointerId);
+      } catch (_) {}
+    });
+
+    cropStageWrap.addEventListener("pointercancel", () => {
+      isDragging = false;
+    });
+
+    // Zoom & Rotate Controls
+    function setZoomValue(nextScale) {
+      const clamped = Math.max(1, Math.min(3.5, nextScale));
+      scale = clamped;
+      cachedUploadedUrl = "";
+      preparedBlobCache = null;
+      zoomSlider.value = String(clamped);
+      zoomPercent.textContent = `${Math.round(clamped * 100)}%`;
+      renderCropCanvases();
+    }
+
+    zoomSlider.addEventListener("input", () => {
+      setZoomValue(parseFloat(zoomSlider.value));
+    });
+
+    btnZoomIn.addEventListener("click", () => {
+      setZoomValue(scale + 0.15);
+    });
+
+    btnZoomOut.addEventListener("click", () => {
+      setZoomValue(scale - 0.15);
+    });
+
+    btnRotateLeft.addEventListener("click", () => {
+      rotationDeg = (rotationDeg - 90 + 360) % 360;
+      offsetX = 0;
+      offsetY = 0;
+      cachedUploadedUrl = "";
+      preparedBlobCache = null;
+      renderCropCanvases();
+    });
+
+    btnRotateRight.addEventListener("click", () => {
+      rotationDeg = (rotationDeg + 90) % 360;
+      offsetX = 0;
+      offsetY = 0;
+      cachedUploadedUrl = "";
+      preparedBlobCache = null;
+      renderCropCanvases();
+    });
+
+    btnResetCrop.addEventListener("click", () => {
+      if (!loadedImage || isUploading) return;
+      resetEditorState(true);
+    });
+
+    // File Selection Validation & Loading
+    photoFileInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      if (!ALLOWED_MIME_TYPES.has(file.type.toLowerCase())) {
+        showErrorModal(t("errUnsupportedFormat"));
+        photoFileInput.value = "";
+        return;
+      }
+
+      if (file.size === 0 || file.size > MAX_RAW_FILE_BYTES) {
+        showErrorModal(t("errImageTooLarge"));
+        photoFileInput.value = "";
+        return;
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        if (!img.naturalWidth || !img.naturalHeight) {
+          showErrorModal(t("errInvalidImage"));
+          return;
+        }
+        loadedImage = img;
+        resetEditorState(true);
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        showErrorModal(t("errInvalidImage"));
+      };
+      img.src = objectUrl;
+    });
+
+    // =========================================================================
+    // IMAGE PROCESSING & 80–100 KB JPEG COMPRESSION ALGORITHM
+    // Step 1: Adjust dimensions first, then adjust JPEG quality to target 80–100 KB
+    // =========================================================================
+    function canvasToJpegBlob(canvas, quality) {
+      return new Promise((resolve) => {
+        canvas.toBlob(
+          (blob) => resolve(blob || null),
+          "image/jpeg",
+          quality
+        );
+      });
+    }
+
+    function buildCroppedCanvas(outputSize) {
+      const outCanvas = document.createElement("canvas");
+      outCanvas.width = outputSize;
+      outCanvas.height = outputSize;
+      const ctx = outCanvas.getContext("2d");
+
+      // White background behind circular avatar so JPEG has clean edges without black artifacts
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, outputSize, outputSize);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(outputSize / 2, outputSize / 2, outputSize / 2, 0, Math.PI * 2);
+      ctx.clip();
+
+      const ratio = (outputSize / 2) / CROP_RADIUS;
+      const baseScale = getBaseFitScale(loadedImage.naturalWidth, loadedImage.naturalHeight, rotationDeg);
+      const totalScale = baseScale * scale * ratio;
+
+      ctx.translate(outputSize / 2 + offsetX * ratio, outputSize / 2 + offsetY * ratio);
+      ctx.rotate((rotationDeg * Math.PI) / 180);
+      ctx.scale(totalScale, totalScale);
+      ctx.drawImage(
+        loadedImage,
+        -loadedImage.naturalWidth / 2,
+        -loadedImage.naturalHeight / 2
+      );
+      ctx.restore();
+
+      return outCanvas;
+    }
+
+    async function compressToTargetRange() {
+      // Candidate output dimensions (largest quality first, shrinking dimensions if too large)
+      const dimensionSteps = [1024, 800, 640, 512, 400, 320, 256];
+      const qualitySteps = [0.92, 0.86, 0.80, 0.74, 0.68, 0.60, 0.52, 0.44];
+
+      let bestFallbackBlob = null;
+
+      for (const dim of dimensionSteps) {
+        const workCanvas = buildCroppedCanvas(dim);
+
+        for (const q of qualitySteps) {
+          const blob = await canvasToJpegBlob(workCanvas, q);
+          if (!blob || blob.type !== "image/jpeg") continue;
+
+          // Exact 80–100 KB sweet spot
+          if (blob.size >= TARGET_MIN_BYTES && blob.size <= TARGET_MAX_BYTES) {
+            return blob;
+          }
+
+          // Keep closest candidate in case exact 80-100KB is unreachable for a complex photo
+          if (!bestFallbackBlob) {
+            bestFallbackBlob = blob;
+          } else {
+            const prevDist =
+              bestFallbackBlob.size < TARGET_MIN_BYTES
+                ? TARGET_MIN_BYTES - bestFallbackBlob.size
+                : bestFallbackBlob.size - TARGET_MAX_BYTES;
+            const currDist =
+              blob.size < TARGET_MIN_BYTES
+                ? TARGET_MIN_BYTES - blob.size
+                : blob.size - TARGET_MAX_BYTES;
+            if (currDist < prevDist) {
+              bestFallbackBlob = blob;
+            }
+          }
+        }
+      }
+
+      // Accept fallback only if reasonably close to target range (e.g., 45 KB to 140 KB)
+      if (bestFallbackBlob && bestFallbackBlob.size >= 45 * 1024 && bestFallbackBlob.size <= 140 * 1024) {
+        return bestFallbackBlob;
+      }
+
+      throw new Error("COMPRESSION_FAILED");
+    }
+
+    // =========================================================================
+    // UPLOAD PROGRESS & WORKER + FIRESTORE SAVE FLOW
+    // =========================================================================
+    function updateProgressUI(stepKey, pct) {
+      currentProgressStepKey = stepKey;
+      currentProgressPct = pct;
+      progressStepText.textContent = t(stepKey);
+      progressPercentText.textContent = `${Math.round(pct)}%`;
+      progressBarFill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+    }
+
+    function setEditorLocked(locked) {
+      isUploading = locked;
+      btnUploadPhoto.disabled = locked || !loadedImage;
+      btnCancelEditor.disabled = locked;
+      btnCloseEditor.disabled = locked;
+      btnSelectPhotoEmpty.disabled = locked;
+      btnSelectPhotoChange.disabled = locked;
+      btnRotateLeft.disabled = locked;
+      btnRotateRight.disabled = locked;
+      btnResetCrop.disabled = locked;
+      btnZoomIn.disabled = locked;
+      btnZoomOut.disabled = locked;
+      zoomSlider.disabled = locked;
+    }
+
+    async function executeUploadPipeline(isRetry = false) {
+      if (!loadedImage || isUploading) return;
+      if (!navigator.onLine) {
+        showErrorModal(t("errNoInternet"));
+        return;
+      }
+
+      setEditorLocked(true);
+      btnRetryUpload.classList.add("hidden");
+      uploadProgressBox.classList.remove("hidden");
+
+      try {
+        // Step 2: Refresh Auth & Email Verification
+        updateProgressUI("stepPreparing", 12);
+        const user = auth.currentUser || activeUser;
+        if (!user) {
+          throw new Error("AUTH_EXPIRED");
+        }
+
+        try {
+          await user.reload();
+        } catch (reloadErr) {
+          if (isNetworkError(reloadErr)) throw new Error("NO_INTERNET");
+          throw new Error("AUTH_EXPIRED");
+        }
+
+        const refreshedUser = auth.currentUser || user;
+        if (!refreshedUser.emailVerified) {
+          throw new Error("EMAIL_NOT_VERIFIED");
+        }
+
+        let idToken;
+        try {
+          idToken = await refreshedUser.getIdToken(true);
+        } catch (tokErr) {
+          if (isNetworkError(tokErr)) throw new Error("NO_INTERNET");
+          throw new Error("AUTH_EXPIRED");
+        }
+
+        // Reuse already-uploaded URL if Worker succeeded earlier and only Firestore failed
+        let finalImageUrl = cachedUploadedUrl;
+
+        if (!finalImageUrl) {
+          // Step 1: Crop, Convert to JPEG, Compress to 80–100 KB, Validate
+          updateProgressUI("stepCropping", 28);
+          updateProgressUI("stepCompressing", 48);
+
+          const jpegBlob = preparedBlobCache || (await compressToTargetRange());
+          preparedBlobCache = jpegBlob;
+
+          updateProgressUI("stepValidating", 64);
+          if (!jpegBlob || jpegBlob.size === 0 || jpegBlob.type !== "image/jpeg") {
+            throw new Error("COMPRESSION_FAILED");
+          }
+
+          // Step 3: Upload to Cloudflare Worker -> R2
+          updateProgressUI("stepUploading", 78);
+          const formData = new FormData();
+          formData.append("profilePhoto", jpegBlob, "profile.jpg");
+
+          let workerRes;
+          try {
+            workerRes = await fetch(WORKER_UPLOAD_URL, {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${idToken}`
+              },
+              body: formData
+            });
+          } catch (netErr) {
+            throw new Error("NO_INTERNET");
+          }
+
+          let workerJson = {};
+          try {
+            workerJson = await workerRes.json();
+          } catch (_) {
+            workerJson = {};
+          }
+
+          if (!workerRes.ok || !workerJson.success || !workerJson.url) {
+            if (workerRes.status === 401) throw new Error("AUTH_EXPIRED");
+            if (workerRes.status === 403) throw new Error("EMAIL_NOT_VERIFIED");
+            if (workerRes.status === 415 || workerRes.status === 422) throw new Error("INVALID_IMAGE");
+            if (workerRes.status === 413) throw new Error("IMAGE_TOO_LARGE");
+            if (workerJson.code === "R2_ERROR" || workerRes.status >= 502) throw new Error("R2_STORAGE");
+            throw new Error("WORKER_FAILED");
+          }
+
+          finalImageUrl = workerJson.url;
+          cachedUploadedUrl = finalImageUrl;
+        }
+
+        // Step 4: Firestore Update (ONLY profilePhoto field)
+        updateProgressUI("stepSaving", 92);
+        const userDocRef = doc(db, "users", refreshedUser.uid);
+        try {
+          await updateDoc(userDocRef, {
+            profilePhoto: finalImageUrl
+          });
+        } catch (fsErr) {
+          if (isNetworkError(fsErr)) throw new Error("NO_INTERNET");
+          if (String(fsErr.code || "").includes("permission-denied")) throw new Error("PERMISSION_DENIED");
+          if (String(fsErr.code || "").includes("not-found")) throw new Error("DOC_MISSING");
+          throw new Error("FIRESTORE_FAILED");
+        }
+
+        // Step 5: Update UI, Close Modal, Show Toast
+        updateProgressUI("stepCompleted", 100);
+        currentProfilePhotoUrl = finalImageUrl;
+        syncProfileDisplayState();
+
+        setEditorLocked(false);
+        editorModalBackdrop.classList.add("hidden");
+        resetEditorState(false);
+        showSuccessToast(t("successUpdated"));
+      } catch (err) {
+        setEditorLocked(false);
+        const code = err && err.message ? err.message : "WORKER_FAILED";
+
+        // Offer Retry button on failure; if Worker upload already succeeded, Retry will skip re-uploading
+        btnRetryUpload.classList.remove("hidden");
+
+        const mapErr = {
+          NO_INTERNET: t("errNoInternet"),
+          AUTH_EXPIRED: t("errAuthExpired"),
+          EMAIL_NOT_VERIFIED: t("errEmailNotVerified"),
+          INVALID_IMAGE: t("errInvalidImage"),
+          IMAGE_TOO_LARGE: t("errImageTooLarge"),
+          COMPRESSION_FAILED: t("errCompressionFailed"),
+          WORKER_FAILED: t("errWorkerFailed"),
+          R2_STORAGE: t("errR2Storage"),
+          FIRESTORE_FAILED: t("errFirestoreFailed"),
+          DOC_MISSING: t("errDocMissing"),
+          PERMISSION_DENIED: t("errPermissionDenied")
+        };
+
+        showErrorModal(mapErr[code] || t("errWorkerFailed"));
+      }
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS
+    // =========================================================================
+    document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("english"));
+    document.getElementById("btnLangBn").addEventListener("click", () => applyLanguage("bangla"));
+
+    btnOpenEditor.addEventListener("click", openEditorModal);
+    btnCloseEditor.addEventListener("click", closeEditorModal);
+    btnCancelEditor.addEventListener("click", closeEditorModal);
+    btnSelectPhotoEmpty.addEventListener("click", triggerPhotoPicker);
+    btnSelectPhotoChange.addEventListener("click", triggerPhotoPicker);
+
+    btnUploadPhoto.addEventListener("click", () => executeUploadPipeline(false));
+    btnRetryUpload.addEventListener("click", () => executeUploadPipeline(true));
+    btnCloseErrorModal.addEventListener("click", hideErrorModal);
+
+    // Initialize language on load
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
