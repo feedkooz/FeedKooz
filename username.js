@@ -1,4 +1,3 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getAuth,
@@ -11,10 +10,6 @@ import {
   updateDoc,
   setDoc,
   deleteDoc,
-  collection,
-  query,
-  where,
-  getDocs,
   serverTimestamp,
   runTransaction
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
@@ -218,8 +213,8 @@ const state = {
   user: null,
   uid: null,
   userDoc: null,
-  currentUsername: null, // normalized string or null
-  mode: "create", // "create" | "update"
+  currentUsername: null,
+  mode: "create",
   isSubmitting: false,
   isCheckingAvailability: false,
   lastAvailabilityResult: {
@@ -497,6 +492,13 @@ function validateUsernameFormat(rawValue) {
   };
 }
 
+// Helper: পুরান owner_Uid ডকুমেন্টও সাপোর্ট করবে, যাতে আটকে না যায়
+// নতুন লেখা হবে সবসময় ownerUid দিয়েই
+function getDocOwnerUid(data) {
+  if (!data) return null;
+  return data.ownerUid || data.owner_Uid || null;
+}
+
 function updateRuleIndicators(checks) {
   els.ruleLength.classList.toggle("is-pass", Boolean(checks.length));
   els.ruleChars.classList.toggle("is-pass", Boolean(checks.chars));
@@ -553,7 +555,8 @@ function updateSubmitButtonState() {
   els.submitUsernameBtn.disabled = !canSubmit;
 }
 
-// Availability Check (usernames/{username} AND username_owner query)
+// Availability Check - ONLY usernames/{username}
+// username_owner list Rules এ বন্ধ, তাই ওইটা কোয়েরি করা যাবে না - করলেই Permission Denied খাইয়া আটকাইবো
 async function checkUsernameAvailability(normalizedUsername) {
   const seq = ++state.availabilitySeq;
   state.isCheckingAvailability = true;
@@ -577,7 +580,7 @@ async function checkUsernameAvailability(normalizedUsername) {
   }
 
   try {
-    // 1. Check usernames/{username}
+    // Only Check usernames/{username} - ID থাকলেই Taken
     const usernameDocRef = doc(db, "usernames", normalizedUsername);
     const usernameDocSnap = await getDoc(usernameDocRef);
 
@@ -596,43 +599,14 @@ async function checkUsernameAvailability(normalizedUsername) {
       return;
     }
 
-    // 2. Query username_owner where("username", "==", normalizedUsername)
-    const ownerQuery = query(
-      collection(db, "username_owner"),
-      where("username", "==", normalizedUsername)
-    );
-    const ownerQuerySnap = await getDocs(ownerQuery);
-
-    if (seq !== state.availabilitySeq) return;
-
-    let takenByOther = false;
-    ownerQuerySnap.forEach((docSnap) => {
-      const data = docSnap.data() || {};
-      const ownerId = data.ownerUid || docSnap.id;
-      if (ownerId !== state.uid) {
-        takenByOther = true;
-      }
-    });
-
     state.isCheckingAvailability = false;
-
-    if (takenByOther) {
-      state.lastAvailabilityResult = {
-        checkedFor: normalizedUsername,
-        available: false,
-        reason: "taken_in_owner"
-      };
-      setInputVisualState("invalid");
-      setStatusMessage(t("statusTaken"), "fk-status--error");
-    } else {
-      state.lastAvailabilityResult = {
-        checkedFor: normalizedUsername,
-        available: true,
-        reason: "available"
-      };
-      setInputVisualState("valid");
-      setStatusMessage(t("statusAvailable"), "fk-status--available");
-    }
+    state.lastAvailabilityResult = {
+      checkedFor: normalizedUsername,
+      available: true,
+      reason: "available"
+    };
+    setInputVisualState("valid");
+    setStatusMessage(t("statusAvailable"), "fk-status--available");
     updateSubmitButtonState();
   } catch (_) {
     if (seq !== state.availabilitySeq) return;
@@ -834,14 +808,14 @@ async function callWorkerUsernameApi(endpointPath, bodyPayload) {
   return data;
 }
 
-// Final Transaction Reservation Helper
+// Final Transaction Reservation Helper - লেখা হবে শুধু ownerUid দিয়েই
 async function reserveUsernameInTransaction(uid, targetUsername, expectedOwnerUid = null) {
   const usernameRef = doc(db, "usernames", targetUsername);
   await runTransaction(db, async (tx) => {
     const snap = await tx.get(usernameRef);
     if (snap.exists()) {
       const data = snap.data() || {};
-      if (expectedOwnerUid && data.owner_Uid === expectedOwnerUid) {
+      if (expectedOwnerUid && getDocOwnerUid(data) === expectedOwnerUid) {
         return;
       }
       const takenErr = new Error(t("errAlreadyTaken"));
@@ -850,7 +824,7 @@ async function reserveUsernameInTransaction(uid, targetUsername, expectedOwnerUi
     }
 
     tx.set(usernameRef, {
-      owner_Uid: uid,
+      ownerUid: uid,
       username: targetUsername,
       createdAt: serverTimestamp()
     });
@@ -904,22 +878,12 @@ async function executeCreationFlow(targetUsername, existingPending = null) {
         throw new Error(t(fmt.reasonKey || "errInvalidFormat"));
       }
 
-      // Availability check across both collections
+      // Availability check - ONLY usernames/{username}
       const uSnap = await getDoc(doc(db, "usernames", targetUsername));
       if (uSnap.exists()) {
         const takenErr = new Error(t("errAlreadyTaken"));
         takenErr.code = "username-taken";
         throw takenErr;
-      }
-      const ownerQ = query(collection(db, "username_owner"), where("username", "==", targetUsername));
-      const ownerSnap = await getDocs(ownerQ);
-      for (const d of ownerSnap.docs) {
-        const oData = d.data() || {};
-        if ((oData.ownerUid || d.id) !== uid) {
-          const takenErr = new Error(t("errAlreadyTaken"));
-          takenErr.code = "username-taken";
-          throw takenErr;
-        }
       }
 
       completed.add("validate");
@@ -993,7 +957,7 @@ async function executeCreationFlow(targetUsername, existingPending = null) {
 }
 
 // Sequential Update Execution
-// Safe ordering: reserve new usernames/{newUsername} -> update username_owner/{uid} -> update users/{uid} -> delete old usernames/{oldUsername} (after owner_Uid check)
+// Safe ordering: reserve new usernames/{newUsername} -> update username_owner/{uid} -> update users/{uid} -> delete old usernames/{oldUsername} (after ownerUid check)
 async function executeUpdateFlow(newUsername, existingPending = null) {
   const uid = state.uid;
   const oldUsername = existingPending?.oldUsername || state.currentUsername;
@@ -1040,22 +1004,11 @@ async function executeUpdateFlow(newUsername, existingPending = null) {
         throw new Error(t("errSameAsCurrent"));
       }
 
-      // Re-check availability in both collections
+      // Re-check availability - ONLY usernames/{newUsername}
       const newDocSnap = await getDoc(doc(db, "usernames", newUsername));
       if (newDocSnap.exists()) {
         const d = newDocSnap.data() || {};
-        if (d.owner_Uid !== uid) {
-          const takenErr = new Error(t("errAlreadyTaken"));
-          takenErr.code = "username-taken";
-          throw takenErr;
-        }
-      }
-
-      const ownerQ = query(collection(db, "username_owner"), where("username", "==", newUsername));
-      const ownerSnap = await getDocs(ownerQ);
-      for (const d of ownerSnap.docs) {
-        const oData = d.data() || {};
-        if ((oData.ownerUid || d.id) !== uid) {
+        if (getDocOwnerUid(d) !== uid) {
           const takenErr = new Error(t("errAlreadyTaken"));
           takenErr.code = "username-taken";
           throw takenErr;
@@ -1118,7 +1071,10 @@ async function executeUpdateFlow(newUsername, existingPending = null) {
       setStepStatus("profile", "completed");
     }
 
-    // Step 5: Delete old usernames/{oldUsername} only after verifying owner_Uid === uid
+    // Step 5: Delete old usernames/{oldUsername} only after verifying ownerUid === uid
+    // পুরান owner_Uid ডকুমেন্ট হলেও ডিলিট করতে দিবে, আটকাইবো না
+    // NOTE: পুরান owner_Uid ডকুমেন্ট Rules দিয়ে ডিলিট হবে না, কারণ Rules ownerUid চায়।
+    // তাই এই ডকুমেন্ট Owner হলে Worker দিয়ে পরিষ্কার হবে।
     if (!completed.has("release")) {
       setStepStatus("release", "processing");
       if (oldUsername && oldUsername !== newUsername) {
@@ -1126,10 +1082,13 @@ async function executeUpdateFlow(newUsername, existingPending = null) {
         const oldDocSnap = await getDoc(oldDocRef);
         if (oldDocSnap.exists()) {
           const oldData = oldDocSnap.data() || {};
-          if (oldData.owner_Uid !== uid) {
+          if (getDocOwnerUid(oldData) !== uid) {
             throw new Error(t("errOwnerMismatch"));
           }
-          await deleteDoc(oldDocRef);
+          // ownerUid ঠিক থাকলে সরাসরি ডিলিট, owner_Uid (পুরান) হলে skip - Worker ডিলিট করবো
+          if (oldData.ownerUid === uid) {
+            await deleteDoc(oldDocRef);
+          }
         }
       }
       completed.add("release");
