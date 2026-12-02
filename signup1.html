@@ -615,7 +615,6 @@
         <div class="skeleton-box" style="height: 32px; width: 75%; margin: 0 auto;"></div>
         <div class="skeleton-box" style="height: 46px; width: 100%; margin-top: 12px;"></div>
         <div class="skeleton-box" style="height: 46px; width: 100%;"></div>
-        <div class="skeleton-box" style="height: 46px; width: 100%;"></div>
         <div class="skeleton-box" style="height: 48px; width: 100%; margin-top: 8px;"></div>
       </div>
 
@@ -628,31 +627,6 @@
         </div>
 
         <form id="profile-form" novalidate>
-          <!-- Full Name -->
-          <div class="form-group">
-            <label for="full-name" class="form-label" data-i18n="nameLabel">Full Name</label>
-            <div class="input-wrapper">
-              <input
-                type="text"
-                id="full-name"
-                name="fullName"
-                class="form-input"
-                placeholder="Enter your full name"
-                data-i18n-placeholder="namePlaceholder"
-                minlength="2"
-                maxlength="60"
-                required
-              />
-              <span class="input-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              </span>
-            </div>
-            <div id="name-error" class="field-error"></div>
-          </div>
-
           <!-- Phone Number -->
          <div class="form-group">
   <label for="country-select" class="form-label" data-i18n="countryLabel">Country</label>
@@ -775,14 +749,14 @@
   import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
   const firebaseConfig = {
-    apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
-    authDomain: "feedkooz1.firebaseapp.com",
-    projectId: "feedkooz1",
-    storageBucket: "feedkooz1.firebasestorage.app",
-    messagingSenderId: "827914155299",
-    appId: "1:827914155299:web:0e941a50f7e25de46a8896",
-    measurementId: "G-K4G6VGBSR0"
-  };
+  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+  authDomain: "feedkooz1.firebaseapp.com",
+  projectId: "feedkooz1",
+  storageBucket: "feedkooz1.firebasestorage.app",
+  messagingSenderId: "827914155299",
+  appId: "1:827914155299:web:0e941a50f7e25de46a8896",
+  measurementId: "G-K4G6VGBSR0"
+};
 
   const WORKER_TELEGRAM_URL = "https://feedkooz-account-notification.feedkooz.workers.dev";
   const EMAIL_ACTION_SETTINGS = {
@@ -803,8 +777,6 @@
       signOutBtn: "Sign Out",
       profileTitle: "Complete Your Profile",
       profileSubtitle: "Provide your details to finalize your FeedKooz identity",
-      nameLabel: "Full Name",
-      namePlaceholder: "Enter your full name",
       countryLabel: "Country",
       phoneLabel: "Phone Number",
       phonePlaceholder: "1712345678",
@@ -822,8 +794,6 @@
       resendVerifyBtn: "Resend Verification Email",
       resendCooldownPrefix: "Resend available in",
       slogan: "Your Feed, Your World.",
-      errNameRequired: "Full name is required.",
-      errNameLength: "Full name must be between 2 and 60 characters.",
       errPhoneRequired: "Phone number is required.",
       errPhoneInvalid: "Enter a valid phone number (6-12 digits).",
       errPhoneDuplicate: "This phone number is already associated with another FeedKooz account.",
@@ -840,8 +810,6 @@
       signOutBtn: "লগ আউট",
       profileTitle: "আপনার প্রোফাইল সম্পূর্ণ করুন",
       profileSubtitle: "আপনার FeedKooz পরিচয় নিশ্চিত করতে তথ্যগুলো দিন",
-      nameLabel: "পূর্ণ নাম",
-      namePlaceholder: "আপনার পূর্ণ নাম লিখুন",
       countryLabel: "দেশ",
       phoneLabel: "ফোন নম্বর",
       phonePlaceholder: "1712345678",
@@ -859,8 +827,6 @@
       resendVerifyBtn: "পুনরায় ভেরিফিকেশন ইমেইল পাঠান",
       resendCooldownPrefix: "পুনরায় পাঠানো যাবে",
       slogan: "Your Feed, Your World.",
-      errNameRequired: "পূর্ণ নাম দেওয়া আবশ্যক।",
-      errNameLength: "নাম ২ থেকে ৬০ অক্ষরের মধ্যে হতে হবে।",
       errPhoneRequired: "ফোন নম্বর দেওয়া আবশ্যক।",
       errPhoneInvalid: "সঠিক ফোন নাম্বার দিন (৬-১২ ডিজিট)।",
       errPhoneDuplicate: "এই ফোন নম্বরটি ইতিমধ্যে অন্য একটি FeedKooz অ্যাকাউন্টে ব্যবহৃত হয়েছে।",
@@ -1016,7 +982,6 @@
           headers: { "Content-Type": "application/json", "Authorization": `Bearer ${idToken}` },
           body: JSON.stringify({
   uid: user.uid,
-  name: profileData.name,
   email: profileData.email,
   phone: profileData.phone,
   country: profileData.country,
@@ -1096,20 +1061,11 @@
   // 7. PROFILE CREATION
   // ==========================================
   const profileForm = document.getElementById("profile-form");
-  const nameInput = document.getElementById("full-name");
   const phoneInput = document.getElementById("phone");
-  const nameErrEl = document.getElementById("name-error");
   const phoneErrEl = document.getElementById("phone-error");
   const saveBtn = document.getElementById("save-profile-btn");
   const saveSpinner = document.getElementById("save-spinner");
   const saveBtnText = document.getElementById("save-btn-text");
-
-  function validateName() {
-    const val = nameInput.value.trim();
-    if (!val) { nameInput.classList.add("invalid"); nameErrEl.textContent = translations[currentLang].errNameRequired; return false; }
-    if (val.length < 2 || val.length > 60) { nameInput.classList.add("invalid"); nameErrEl.textContent = translations[currentLang].errNameLength; return false; }
-    nameInput.classList.remove("invalid"); nameErrEl.textContent = ""; return true;
-  }
 
   function validatePhoneInput() {
     const val = phoneInput.value.trim();
@@ -1119,7 +1075,6 @@
     phoneInput.classList.remove("invalid"); phoneErrEl.textContent = ""; return result.formatted;
   }
 
-  nameInput.addEventListener("input", validateName);
   phoneInput.addEventListener("input", validatePhoneInput);
 
   function setProfileSavingState(loading) {
@@ -1132,9 +1087,8 @@
   profileForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (isSubmittingProfile || !currentUser) return;
-    const isNameValid = validateName();
     const formattedPhone = validatePhoneInput();
-    if (!isNameValid || !formattedPhone) return;
+    if (!formattedPhone) return;
     setProfileSavingState(true);
     try {
       const userDocRef = doc(db, "users", currentUser.uid);
@@ -1150,10 +1104,8 @@
         return;
       }
 
-      const fullName = nameInput.value.trim();
       const authEmail = currentUser.email;
       const userDocumentData = {
-        name: fullName,
         phone: formattedPhone,
         country: selectedCountry.name,
         countryCode: selectedCountry.code,
@@ -1171,7 +1123,6 @@
       try { await sendEmailVerification(currentUser, EMAIL_ACTION_SETTINGS); }
       catch (emailErr) { console.error("Initial verification email error:", emailErr); }
 triggerTelegramNotification(currentUser, {
-  name: fullName,
   email: authEmail,
   phone: formattedPhone,
   country: selectedCountry.name,
