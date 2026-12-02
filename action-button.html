@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Action Button Setup — FeedKooz</title>
+  <meta name="description" content="Configure your custom profile action button and HTTPS destination link on FeedKooz." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2705BE" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+
+  <style>
+    :root {
+      --primary: #2705BE;
+      --primary-hover: #1e0496;
+      --primary-light: #f0edff;
+      --primary-border: rgba(39, 5, 190, 0.25);
+      --bg-page: #F8F9FC;
+      --bg-surface: #FFFFFF;
+      --text-main: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --border-color: #E2E8F0;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 32px -8px rgba(15, 23, 42, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 8px;
+      background-color: var(--primary-light);
+    }
+
+    .brand-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand-slogan {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lang-btn:not(.active):hover {
+      color: var(--text-main);
+    }
+
+    /* Full Page Auth Gate Loader */
+    .auth-loader-screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 16px;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      display: none;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .main-wrapper.visible {
+      display: flex;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page Top Bar */
+    .page-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .back-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid rgba(5, 150, 105, 0.2);
+    }
+
+    .status-badge.inactive {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border-color: var(--border-color);
+    }
+
+    /* Card Containers */
+    .setup-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Warning Banner for Invalid Existing Button */
+    .alert-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--warning-bg);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      color: #92400E;
+      font-size: 0.875rem;
+      margin-bottom: 20px;
+    }
+
+    .alert-banner.visible {
+      display: flex;
+    }
+
+    .alert-banner svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Button Selection Grid */
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+      gap: 14px;
+    }
+
+    .choice-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px 16px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      text-align: left;
+      transition: var(--transition);
+      user-select: none;
+      min-height: 58px;
+    }
+
+    .choice-card:hover {
+      border-color: var(--primary-border);
+      background: #FAFAFF;
+      transform: translateY(-1px);
+    }
+
+    .choice-card:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .choice-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 4px 14px rgba(39, 5, 190, 0.12);
+    }
+
+    .choice-label {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .choice-card.selected .choice-label {
+      color: var(--primary);
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .choice-card.selected .check-circle {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      transform: scale(1.06);
+    }
+
+    .check-circle svg {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: var(--transition);
+    }
+
+    .choice-card.selected .check-circle svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Skeleton Loader */
+    .skeleton-card {
+      height: 58px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Empty & Error States inside Grid */
+    .state-box {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .state-box p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      max-width: 380px;
+    }
+
+    .retry-btn {
+      margin-top: 4px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--primary);
+      background: var(--bg-surface);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .retry-btn:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Link Input Section */
+    .link-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: var(--transition);
+    }
+
+    .link-section.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .input-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .input-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .selected-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .url-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .url-icon-left {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      display: flex;
+      pointer-events: none;
+      transition: var(--transition);
+    }
+
+    .url-input {
+      width: 100%;
+      padding: 13px 42px 13px 42px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .url-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .url-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(39, 5, 190, 0.12);
+    }
+
+    .url-input.valid {
+      border-color: var(--success);
+    }
+
+    .url-input.valid:focus {
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    .url-input.invalid {
+      border-color: var(--danger);
+    }
+
+    .url-input.invalid:focus {
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+    }
+
+    .url-status-icon {
+      position: absolute;
+      right: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 22px;
+    }
+
+    .validation-msg {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .validation-msg.error {
+      color: var(--danger);
+    }
+
+    .validation-msg.success {
+      color: var(--success);
+    }
+
+    .char-counter {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      margin-left: auto;
+    }
+
+    .char-counter.limit-near {
+      color: var(--warning);
+    }
+
+    .char-counter.limit-max {
+      color: var(--danger);
+    }
+
+    /* Live Preview Box */
+    .preview-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .preview-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .preview-btn-mock {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(39, 5, 190, 0.25);
+    }
+
+    /* Action Bar */
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-secondary {
+      padding: 11px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 26px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(39, 5, 190, 0.28);
+      transition: var(--transition);
+      min-width: 156px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn-primary.loading .btn-spinner {
+      display: inline-block;
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 410px;
+      width: 100%;
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-icon-wrap.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .modal-icon-wrap.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .modal-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .modal-message {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 110;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--text-main);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      max-width: 340px;
+      animation: slideUp 0.25s ease-out;
+    }
+
+    .toast.success {
+      background: #065F46;
+      border-left: 4px solid #34D399;
+    }
+
+    .toast.error {
+      background: #991B1B;
+      border-left: 4px solid #F87171;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 600px) {
+      .setup-card {
+        padding: 20px 16px;
+      }
+
+      .button-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .action-bar {
+        flex-direction: column-reverse;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+
+      .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .toast {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="/profile" class="brand-link" aria-label="FeedKooz Home">
+        <img src="images/logo.png" alt="FeedKooz Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-info">
+          <span class="brand-name">FeedKooz</span>
+          <span class="brand-slogan" data-i18n="slogan">Your Feed, Your World</span>
+        </div>
+      </a>
+
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" id="langEnBtn" data-lang="english">English</button>
+        <button type="button" class="lang-btn" id="langBnBtn" data-lang="bangla">বাংলা</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Initial Auth Verification Loader -->
+  <div id="authLoader" class="auth-loader-screen" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p id="authLoaderText" style="font-size: 0.9rem; color: var(--text-secondary); font-weight: 500;" data-i18n="verifyingAccount">
+      Verifying your FeedKooz account...
+    </p>
+  </div>
+
+  <!-- Main Setup Content -->
+  <main id="mainApp" class="main-wrapper">
+    <nav class="page-nav" aria-label="Breadcrumb">
+      <a href="/settings" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span data-i18n="backToSettings">Back to Settings</span>
+      </a>
+
+      <div id="activeStatusBadge" class="status-badge inactive">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span id="statusBadgeText" data-i18n="noButtonConfigured">No active button</span>
+      </div>
+    </nav>
+
+    <!-- Step 1: Choose Action Button -->
+    <section class="setup-card" aria-labelledby="headingChooseButton">
+      <div class="section-header">
+        <h1 id="headingChooseButton" class="section-title" data-i18n="chooseHeading">Choose Your Action Button</h1>
+        <p class="section-desc" data-i18n="chooseDesc">Select the action button you want to display on your FeedKooz profile.</p>
+      </div>
+
+      <!-- Warning if previously saved button was removed from Firestore -->
+      <div id="invalidExistingBanner" class="alert-banner" role="alert">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div>
+          <strong id="invalidExistingTitle" data-i18n="invalidExistingTitle">Previous button unavailable</strong>
+          <p id="invalidExistingDesc" style="margin-top: 2px;" data-i18n="invalidExistingDesc">Your previously saved action button is no longer available. Please select a new button below.</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Button List -->
+      <div id="buttonGrid" class="button-grid" role="radiogroup" aria-labelledby="headingChooseButton">
+        <!-- Skeletons rendered initially -->
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- Step 2: Add Action Link -->
+    <section id="linkSection" class="setup-card link-section" aria-labelledby="headingAddLink">
+      <div class="section-header">
+        <h2 id="headingAddLink" class="section-title" data-i18n="addLinkHeading">Add Your Action Link</h2>
+        <p class="section-desc" data-i18n="addLinkDesc">Enter the HTTPS link where visitors will be redirected when they click your action button.</p>
+      </div>
+
+      <div class="input-group">
+        <div class="input-label-row">
+          <label for="actionLinkInput" class="input-label" data-i18n="inputLabel">Action Button URL</label>
+          <span id="selectedButtonPill" class="selected-pill"></span>
+        </div>
+
+        <div class="url-input-wrapper">
+          <span class="url-icon-left" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+
+          <input
+            type="url"
+            id="actionLinkInput"
+            class="url-input"
+            maxlength="50"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="https://example.com"
+            aria-describedby="validationFeedback charCounter"
+          />
+
+          <span id="urlStatusIcon" class="url-status-icon" aria-hidden="true"></span>
+        </div>
+
+        <div class="input-meta-row">
+          <span id="validationFeedback" class="validation-msg" role="status" aria-live="polite"></span>
+          <span id="charCounter" class="char-counter">0 / 50</span>
+        </div>
+      </div>
+
+      <!-- Live Profile Button Preview -->
+      <div class="preview-box">
+        <span class="preview-label" data-i18n="profilePreviewLabel">Profile Button Preview</span>
+        <div class="preview-btn-mock">
+          <span id="previewButtonName">Action</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Save & Cancel Actions -->
+      <div class="action-bar">
+        <button type="button" id="cancelBtn" class="btn-secondary" data-i18n="cancelBtn">Cancel</button>
+        <button type="button" id="saveBtn" class="btn-primary">
+          <span class="btn-spinner" aria-hidden="true"></span>
+          <span id="saveBtnText" data-i18n="saveChangesBtn">Save Changes</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Modal (Success & Error) -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+    <div class="modal-card">
+      <div id="modalIconWrap" class="modal-icon-wrap success"></div>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalMessage" class="modal-message"></p>
+      <button type="button" id="modalCloseBtn" class="modal-close-btn" data-i18n="modalOkBtn">OK</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Firebase Modular SDK (v10.14.1) & Application Logic -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      updateDoc
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+  authDomain: "feedkooz1.firebaseapp.com",
+  projectId: "feedkooz1",
+  storageBucket: "feedkooz1.firebasestorage.app",
+  messagingSenderId: "827914155299",
+  appId: "1:827914155299:web:0e941a50f7e25de46a8896",
+  measurementId: "G-K4G6VGBSR0"
+};
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    /* =========================================================================
+       1. TRANSLATIONS (ENGLISH & BANGLA)
+       ========================================================================= */
+    const TRANSLATIONS = {
+      english: {
+        slogan: "Your Feed, Your World",
+        verifyingAccount: "Verifying your FeedKooz account...",
+        backToSettings: "Back to Settings",
+        noButtonConfigured: "No active button",
+        activeButtonStatus: "Active: {btn}",
+        chooseHeading: "Choose Your Action Button",
+        chooseDesc: "Select the action button you want to display on your FeedKooz profile.",
+        invalidExistingTitle: "Previous button unavailable",
+        invalidExistingDesc: "Your previously saved action button is no longer available. Please select a new button below.",
+        addLinkHeading: "Add Your Action Link",
+        addLinkDesc: "Enter the HTTPS link where visitors will be redirected when they click your action button.",
+        inputLabel: "Action Button URL",
+        placeholderUrl: "https://example.com",
+        profilePreviewLabel: "Profile Button Preview",
+        cancelBtn: "Cancel",
+        saveChangesBtn: "Save Changes",
+        savingBtn: "Saving...",
+        modalOkBtn: "Got it",
+        modalSuccessTitle: "Success",
+        modalErrorTitle: "Action Required",
+        retryBtn: "Retry",
+        emptyButtonsState: "No action buttons are currently available.",
+        firestoreReadErrorProfile: "Unable to verify your profile right now. Please check your connection and try again.",
+        validUrlHint: "Valid HTTPS link",
+
+        // Required Exact Error & Success Messages
+        errSelectButton: "Please select an action button.",
+        errEnterLink: "Please enter your action link.",
+        errHttpsOnly: "Only HTTPS links are allowed.",
+        errMaxChars: "Link cannot exceed 50 characters.",
+        errValidUrl: "Please enter a valid URL.",
+        errButtonUnavailable: "Selected button is no longer available.",
+        errLoadButtons: "Unable to load action buttons.",
+        errSessionExpired: "Your session has expired.",
+        errUnableToSave: "Unable to save your action button.",
+        msgSaveSuccess: "Your action button has been successfully updated."
+      },
+      bangla: {
+        slogan: "আপনার ফিড, আপনার পৃথিবী",
+        verifyingAccount: "আপনার FeedKooz অ্যাকাউন্ট যাচাই করা হচ্ছে...",
+        backToSettings: "সেটিংসে ফিরে যান",
+        noButtonConfigured: "কোনো বাটন সক্রিয় নেই",
+        activeButtonStatus: "সক্রিয়: {btn}",
+        chooseHeading: "আপনার অ্যাকশন বাটন নির্বাচন করুন",
+        chooseDesc: "আপনার FeedKooz প্রোফাইলে যে অ্যাকশন বাটনটি দেখাতে চান তা নির্বাচন করুন।",
+        invalidExistingTitle: "পূর্বের বাটনটি আর উপলব্ধ নেই",
+        invalidExistingDesc: "আপনার পূর্বে সেভ করা অ্যাকশন বাটনটি আর পাওয়া যাচ্ছে না। অনুগ্রহ করে নিচ থেকে নতুন একটি বাটন নির্বাচন করুন।",
+        addLinkHeading: "আপনার অ্যাকশন লিংক যুক্ত করুন",
+        addLinkDesc: "ভিজিটররা আপনার অ্যাকশন বাটনে ক্লিক করলে যে HTTPS লিংকে যাবে তা লিখুন।",
+        inputLabel: "অ্যাকশন বাটন URL",
+        placeholderUrl: "https://example.com",
+        profilePreviewLabel: "প্রোফাইল বাটন প্রিভিউ",
+        cancelBtn: "বাতিল করুন",
+        saveChangesBtn: "পরিবর্তন সেভ করুন",
+        savingBtn: "সেভ হচ্ছে...",
+        modalOkBtn: "ঠিক আছে",
+        modalSuccessTitle: "সফল হয়েছে",
+        modalErrorTitle: "ত্রুটি ঘটেছে",
+        retryBtn: "আবার চেষ্টা করুন",
+        emptyButtonsState: "বর্তমানে কোনো অ্যাকশন বাটন উপলব্ধ নেই।",
+        firestoreReadErrorProfile: "এই মুহূর্তে আপনার প্রোফাইল তথ্য লোড করা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+        validUrlHint: "সঠিক HTTPS লিংক",
+
+        // Translated Required Error & Success Messages
+        errSelectButton: "অনুগ্রহ করে একটি অ্যাকশন বাটন নির্বাচন করুন।",
+        errEnterLink: "অনুগ্রহ করে আপনার অ্যাকশন লিংক লিখুন।",
+        errHttpsOnly: "শুধুমাত্র HTTPS লিংক অনুমোদিত।",
+        errMaxChars: "লিংক ৫০ অক্ষরের বেশি হতে পারবে না।",
+        errValidUrl: "অনুগ্রহ করে একটি সঠিক URL লিখুন।",
+        errButtonUnavailable: "নির্বাচিত বাটনটি আর উপলব্ধ নেই।",
+        errLoadButtons: "অ্যাকশন বাটনগুলো লোড করা সম্ভব হয়নি।",
+        errSessionExpired: "আপনার সেশনের মেয়াদ শেষ হয়ে গেছে।",
+        errUnableToSave: "আপনার অ্যাকশন বাটন সেভ করা সম্ভব হয়নি।",
+        msgSaveSuccess: "আপনার অ্যাকশন বাটন সফলভাবে আপডেট করা হয়েছে।"
+      }
+    };
+
+    /* =========================================================================
+       2. APPLICATION STATE
+       ========================================================================= */
+    const state = {
+      lang: localStorage.getItem("language") === "bangla" ? "bangla" : "english",
+      currentUser: null,
+      uid: null,
+      availableButtons: [],      // Array of valid document IDs sorted alphabetically
+      selectedButton: null,      // Currently selected button ID in UI
+      savedButton: null,         // Existing button ID stored in users/{uid}
+      savedLink: "",             // Existing clickLink stored in users/{uid}
+      isSaving: false,
+      buttonsLoaded: false
+    };
+
+    /* =========================================================================
+       3. DOM REFERENCES
+       ========================================================================= */
+    const dom = {
+      authLoader: document.getElementById("authLoader"),
+      authLoaderText: document.getElementById("authLoaderText"),
+      mainApp: document.getElementById("mainApp"),
+      langEnBtn: document.getElementById("langEnBtn"),
+      langBnBtn: document.getElementById("langBnBtn"),
+      activeStatusBadge: document.getElementById("activeStatusBadge"),
+      statusBadgeText: document.getElementById("statusBadgeText"),
+      invalidExistingBanner: document.getElementById("invalidExistingBanner"),
+      buttonGrid: document.getElementById("buttonGrid"),
+      linkSection: document.getElementById("linkSection"),
+      selectedButtonPill: document.getElementById("selectedButtonPill"),
+      actionLinkInput: document.getElementById("actionLinkInput"),
+      urlStatusIcon: document.getElementById("urlStatusIcon"),
+      validationFeedback: document.getElementById("validationFeedback"),
+      charCounter: document.getElementById("charCounter"),
+      previewButtonName: document.getElementById("previewButtonName"),
+      cancelBtn: document.getElementById("cancelBtn"),
+      saveBtn: document.getElementById("saveBtn"),
+      saveBtnText: document.getElementById("saveBtnText"),
+      customModal: document.getElementById("customModal"),
+      modalIconWrap: document.getElementById("modalIconWrap"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalMessage: document.getElementById("modalMessage"),
+      modalCloseBtn: document.getElementById("modalCloseBtn"),
+      toastContainer: document.getElementById("toastContainer")
+    };
+
+    /* =========================================================================
+       4. LANGUAGE SYSTEM
+       ========================================================================= */
+    function t(key, vars = {}) {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.english;
+      let text = dict[key] || TRANSLATIONS.english[key] || key;
+      Object.keys(vars).forEach((k) => {
+        text = text.replace(`{${k}}`, vars[k]);
+      });
+      return text;
+    }
+
+    function applyLanguage(lang) {
+      state.lang = lang === "bangla" ? "bangla" : "english";
+      localStorage.setItem("language", state.lang);
+      document.documentElement.lang = state.lang === "bangla" ? "bn" : "en";
+
+      dom.langEnBtn.classList.toggle("active", state.lang === "english");
+      dom.langBnBtn.classList.toggle("active", state.lang === "bangla");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.textContent = t(key);
+      });
+
+      dom.actionLinkInput.placeholder = t("placeholderUrl");
+      dom.saveBtnText.textContent = state.isSaving ? t("savingBtn") : t("saveChangesBtn");
+
+      updateStatusBadge();
+      if (dom.actionLinkInput.value.length > 0) {
+        handleLinkInputValidation(false);
+      } else {
+        dom.validationFeedback.textContent = "";
+      }
+    }
+
+    dom.langEnBtn.addEventListener("click", () => applyLanguage("english"));
+    dom.langBnBtn.addEventListener("click", () => applyLanguage("bangla"));
+
+    /* =========================================================================
+       5. CUSTOM MODAL & TOAST SYSTEM (NO NATIVE ALERT/CONFIRM)
+       ========================================================================= */
+    function showModal(type, messageKey) {
+      const isSuccess = type === "success";
+      dom.modalIconWrap.className = `modal-icon-wrap ${isSuccess ? "success" : "error"}`;
+      dom.modalIconWrap.innerHTML = isSuccess
+        ? `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+      dom.modalTitle.textContent = isSuccess ? t("modalSuccessTitle") : t("modalErrorTitle");
+      dom.modalMessage.textContent = t(messageKey);
+      dom.customModal.classList.add("open");
+      dom.modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      dom.customModal.classList.remove("open");
+    }
+
+    dom.modalCloseBtn.addEventListener("click", closeModal);
+    dom.customModal.addEventListener("click", (e) => {
+      if (e.target === dom.customModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && dom.customModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    function showToast(type, messageKey) {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+
+      const iconSvg = type === "success"
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+      const iconWrapper = document.createElement("span");
+      iconWrapper.style.display = "flex";
+      iconWrapper.innerHTML = iconSvg;
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = t(messageKey);
+
+      toast.appendChild(iconWrapper);
+      toast.appendChild(textSpan);
+      dom.toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3600);
+    }
+
+    /* =========================================================================
+       6. STRICT HTTPS URL VALIDATION & SECURITY
+       ========================================================================= */
+    function validateActionUrl(rawInput) {
+      if (typeof rawInput !== "string") {
+        return { valid: false, errorKey: "errEnterLink", cleanUrl: "" };
+      }
+
+      const trimmed = rawInput.trim();
+
+      if (!trimmed) {
+        return { valid: false, errorKey: "errEnterLink", cleanUrl: "" };
+      }
+
+      if (trimmed.length > 50) {
+        return { valid: false, errorKey: "errMaxChars", cleanUrl: trimmed };
+      }
+
+      // Block dangerous schemes explicitly before parsing
+      const lower = trimmed.toLowerCase();
+      if (
+        lower.startsWith("javascript:") ||
+        lower.startsWith("data:") ||
+        lower.startsWith("file:") ||
+        lower.startsWith("vbscript:") ||
+        lower.startsWith("blob:")
+      ) {
+        return { valid: false, errorKey: "errHttpsOnly", cleanUrl: trimmed };
+      }
+
+      if (!lower.startsWith("https://")) {
+        return { valid: false, errorKey: "errHttpsOnly", cleanUrl: trimmed };
+      }
+
+      // Parse with URL constructor
+      let parsed;
+      try {
+        parsed = new URL(trimmed);
+      } catch (_) {
+        return { valid: false, errorKey: "errValidUrl", cleanUrl: trimmed };
+      }
+
+      if (parsed.protocol !== "https:") {
+        return { valid: false, errorKey: "errHttpsOnly", cleanUrl: trimmed };
+      }
+
+      // Must have a non-empty valid hostname with at least one dot (e.g. example.com) and no spaces
+      if (
+        !parsed.hostname ||
+        parsed.hostname.length < 3 ||
+        !parsed.hostname.includes(".") ||
+        parsed.hostname.startsWith(".") ||
+        parsed.hostname.endsWith(".") ||
+        /\s/.test(trimmed)
+      ) {
+        return { valid: false, errorKey: "errValidUrl", cleanUrl: trimmed };
+      }
+
+      return { valid: true, errorKey: null, cleanUrl: trimmed };
+    }
+
+    function handleLinkInputValidation(enforceLimit = true) {
+      let val = dom.actionLinkInput.value;
+
+      // Hard enforce 50 character ceiling
+      if (enforceLimit && val.length > 50) {
+        val = val.slice(0, 50);
+        dom.actionLinkInput.value = val;
+      }
+
+      const len = val.length;
+      dom.charCounter.textContent = `${len} / 50`;
+      dom.charCounter.classList.remove("limit-near", "limit-max");
+      if (len >= 50) {
+        dom.charCounter.classList.add("limit-max");
+      } else if (len >= 42) {
+        dom.charCounter.classList.add("limit-near");
+      }
+
+      if (len === 0) {
+        dom.actionLinkInput.classList.remove("valid", "invalid");
+        dom.urlStatusIcon.innerHTML = "";
+        dom.validationFeedback.textContent = "";
+        dom.validationFeedback.className = "validation-msg";
+        return false;
+      }
+
+      const check = validateActionUrl(val);
+      if (check.valid) {
+        dom.actionLinkInput.classList.remove("invalid");
+        dom.actionLinkInput.classList.add("valid");
+        dom.urlStatusIcon.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        dom.validationFeedback.textContent = t("validUrlHint");
+        dom.validationFeedback.className = "validation-msg success";
+        return true;
+      } else {
+        dom.actionLinkInput.classList.remove("valid");
+        dom.actionLinkInput.classList.add("invalid");
+        dom.urlStatusIcon.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+        dom.validationFeedback.textContent = t(check.errorKey);
+        dom.validationFeedback.className = "validation-msg error";
+        return false;
+      }
+    }
+
+    dom.actionLinkInput.addEventListener("input", () => handleLinkInputValidation(true));
+    dom.actionLinkInput.addEventListener("blur", () => {
+      dom.actionLinkInput.value = dom.actionLinkInput.value.trim();
+      handleLinkInputValidation(true);
+    });
+
+    /* =========================================================================
+       7. DYNAMIC BUTTON COLLECTION LOADING & RENDERING
+       ========================================================================= */
+    function renderSkeletons() {
+      dom.buttonGrid.innerHTML = "";
+      for (let i = 0; i < 6; i++) {
+        const sk = document.createElement("div");
+        sk.className = "skeleton-card";
+        dom.buttonGrid.appendChild(sk);
+      }
+    }
+
+    function renderButtonCards() {
+      dom.buttonGrid.innerHTML = "";
+
+      if (state.availableButtons.length === 0) {
+        const emptyBox = document.createElement("div");
+        emptyBox.className = "state-box";
+        emptyBox.innerHTML = `
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+          </svg>
+        `;
+        const msg = document.createElement("p");
+        msg.textContent = t("emptyButtonsState");
+        emptyBox.appendChild(msg);
+        dom.buttonGrid.appendChild(emptyBox);
+        return;
+      }
+
+      state.availableButtons.forEach((buttonId) => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "choice-card";
+        card.setAttribute("role", "radio");
+        const isSelected = state.selectedButton === buttonId;
+        card.setAttribute("aria-checked", isSelected ? "true" : "false");
+        if (isSelected) card.classList.add("selected");
+
+        // Safe textContent rendering (prevents XSS)
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "choice-label";
+        labelSpan.textContent = buttonId;
+
+        const checkSpan = document.createElement("span");
+        checkSpan.className = "check-circle";
+        checkSpan.innerHTML = `
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        `;
+
+        card.appendChild(labelSpan);
+        card.appendChild(checkSpan);
+
+        card.addEventListener("click", () => selectActionButton(buttonId));
+        dom.buttonGrid.appendChild(card);
+      });
+    }
+
+    function selectActionButton(buttonId) {
+      if (!buttonId || !state.availableButtons.includes(buttonId)) return;
+
+      state.selectedButton = buttonId;
+      dom.invalidExistingBanner.classList.remove("visible");
+
+      // Update card selection states cleanly
+      const cards = dom.buttonGrid.querySelectorAll(".choice-card");
+      cards.forEach((card) => {
+        const label = card.querySelector(".choice-label").textContent;
+        const active = label === buttonId;
+        card.classList.toggle("selected", active);
+        card.setAttribute("aria-checked", active ? "true" : "false");
+      });
+
+      // Reveal & update Link Input section
+      dom.selectedButtonPill.textContent = buttonId;
+      dom.previewButtonName.textContent = buttonId;
+      dom.linkSection.classList.add("visible");
+    }
+
+    function updateStatusBadge() {
+      if (state.savedButton && state.savedLink) {
+        dom.activeStatusBadge.classList.remove("inactive");
+        dom.activeStatusBadge.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>${t("activeButtonStatus", { btn: "" })}</span>
+        `;
+        // Append button name safely via textContent
+        dom.activeStatusBadge.querySelector("span").textContent = t("activeButtonStatus", { btn: state.savedButton });
+      } else {
+        dom.activeStatusBadge.classList.add("inactive");
+        dom.activeStatusBadge.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>${t("noButtonConfigured")}</span>
+        `;
+      }
+    }
+
+    async function loadActionButtonsFromFirestore() {
+      renderSkeletons();
+      state.buttonsLoaded = false;
+
+      try {
+        // getDocs on collection fetches all documents in the "button" collection
+        const buttonsColRef = collection(db, "button");
+        const snapshot = await getDocs(buttonsColRef);
+
+        const ids = [];
+        snapshot.forEach((docSnap) => {
+          const cleanId = typeof docSnap.id === "string" ? docSnap.id.trim() : "";
+          if (cleanId.length > 0) {
+            ids.push(cleanId);
+          }
+        });
+
+        // Alphabetical sorting (case-insensitive)
+        ids.sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+
+        state.availableButtons = ids;
+        state.buttonsLoaded = true;
+        renderButtonCards();
+
+        // Sync existing user selection if present
+        if (state.savedButton) {
+          if (state.availableButtons.includes(state.savedButton)) {
+            selectActionButton(state.savedButton);
+            dom.actionLinkInput.value = state.savedLink || "";
+            handleLinkInputValidation(true);
+          } else {
+            // Saved button no longer exists in Firestore "button" collection
+            state.selectedButton = null;
+            dom.invalidExistingBanner.classList.add("visible");
+            dom.actionLinkInput.value = state.savedLink || "";
+            handleLinkInputValidation(true);
+          }
+        }
+      } catch (error) {
+        console.error("Error loading button collection:", error);
+        state.buttonsLoaded = false;
+        dom.buttonGrid.innerHTML = "";
+
+        const errBox = document.createElement("div");
+        errBox.className = "state-box";
+        errBox.innerHTML = `
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        `;
+        const errMsg = document.createElement("p");
+        errMsg.textContent = t("errLoadButtons");
+        const retryButton = document.createElement("button");
+        retryButton.type = "button";
+        retryButton.className = "retry-btn";
+        retryButton.textContent = t("retryBtn");
+        retryButton.addEventListener("click", loadActionButtonsFromFirestore);
+
+        errBox.appendChild(errMsg);
+        errBox.appendChild(retryButton);
+        dom.buttonGrid.appendChild(errBox);
+
+        showToast("error", "errLoadButtons");
+      }
+    }
+
+    /* =========================================================================
+       8. CANCEL / RESET TO SAVED DATA
+       ========================================================================= */
+    dom.cancelBtn.addEventListener("click", () => {
+      if (state.savedButton && state.availableButtons.includes(state.savedButton)) {
+        selectActionButton(state.savedButton);
+        dom.actionLinkInput.value = state.savedLink || "";
+        handleLinkInputValidation(true);
+      } else {
+        state.selectedButton = null;
+        dom.actionLinkInput.value = "";
+        dom.charCounter.textContent = "0 / 50";
+        dom.charCounter.className = "char-counter";
+        dom.actionLinkInput.classList.remove("valid", "invalid");
+        dom.urlStatusIcon.innerHTML = "";
+        dom.validationFeedback.textContent = "";
+        dom.linkSection.classList.remove("visible");
+
+        const cards = dom.buttonGrid.querySelectorAll(".choice-card");
+        cards.forEach((card) => {
+          card.classList.remove("selected");
+          card.setAttribute("aria-checked", "false");
+        });
+      }
+    });
+
+    /* =========================================================================
+       9. SAVE ACTION BUTTON TO FIRESTORE (WITH FULL RE-VERIFICATION)
+       ========================================================================= */
+    function setSavingState(saving) {
+      state.isSaving = saving;
+      dom.saveBtn.disabled = saving;
+      dom.cancelBtn.disabled = saving;
+      dom.saveBtn.classList.toggle("loading", saving);
+      dom.saveBtnText.textContent = saving ? t("savingBtn") : t("saveChangesBtn");
+    }
+
+    dom.saveBtn.addEventListener("click", async () => {
+      if (state.isSaving) return;
+
+      // 1. Verify Auth & UID
+      const user = auth.currentUser;
+      if (!user || !user.uid) {
+        showModal("error", "errSessionExpired");
+        setTimeout(() => { window.location.replace("/login"); }, 1500);
+        return;
+      }
+
+      // 2. Verify Email Verification
+      if (!user.emailVerified) {
+        window.location.replace("/signup1");
+        return;
+      }
+
+      // 3. Verify Button Selection
+      if (!state.selectedButton || typeof state.selectedButton !== "string" || !state.selectedButton.trim()) {
+        showModal("error", "errSelectButton");
+        return;
+      }
+
+      // 4. Validate Link (HTTPS, <=50 chars, valid URL structure)
+      const urlCheck = validateActionUrl(dom.actionLinkInput.value);
+      if (!urlCheck.valid) {
+        handleLinkInputValidation(true);
+        showModal("error", urlCheck.errorKey);
+        return;
+      }
+
+      setSavingState(true);
+
+      try {
+        // 5. Re-check users/{uid} document status (existence & suspension)
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          setSavingState(false);
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const userData = userSnap.data() || {};
+        if (userData.suspended === true) {
+          setSavingState(false);
+          window.location.replace("/suspend");
+          return;
+        }
+
+        // 6. Re-verify Selected Button Document exists in Firestore "button" collection
+        const selectedButtonRef = doc(db, "button", state.selectedButton);
+        const selectedButtonSnap = await getDoc(selectedButtonRef);
+
+        if (!selectedButtonSnap.exists()) {
+          setSavingState(false);
+          showModal("error", "errButtonUnavailable");
+          await loadActionButtonsFromFirestore();
+          return;
+        }
+
+        // 7. Update ONLY button and clickLink in users/{uid}
+        await updateDoc(userRef, {
+          button: state.selectedButton,
+          clickLink: urlCheck.cleanUrl
+        });
+
+        // 8. Sync local saved state after Firestore confirms success
+        state.savedButton = state.selectedButton;
+        state.savedLink = urlCheck.cleanUrl;
+        dom.actionLinkInput.value = urlCheck.cleanUrl;
+        handleLinkInputValidation(true);
+        updateStatusBadge();
+
+        setSavingState(false);
+        showModal("success", "msgSaveSuccess");
+        showToast("success", "msgSaveSuccess");
+
+      } catch (error) {
+        console.error("Failed to save action button:", error);
+        setSavingState(false);
+        showModal("error", "errUnableToSave");
+      }
+    });
+
+    /* =========================================================================
+       10. AUTHENTICATION & ACCOUNT PROTECTION GUARD (ON LOAD)
+       ========================================================================= */
+    applyLanguage(state.lang);
+
+    onAuthStateChanged(auth, async (user) => {
+      // Rule 1: Not logged in -> /login
+      if (!user) {
+        window.location.replace("/login");
+        return;
+      }
+
+      // Rule 2: Email not verified -> /signup1
+      if (!user.emailVerified) {
+        window.location.replace("/signup1");
+        return;
+      }
+
+      state.currentUser = user;
+      state.uid = user.uid;
+
+      try {
+        // Rule 3: Check users/{uid} document
+        const userDocRef = doc(db, "users", user.uid);
+        const userDocSnap = await getDoc(userDocRef);
+
+        // Document missing -> /signup1
+        if (!userDocSnap.exists()) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const userData = userDocSnap.data() || {};
+
+        // Suspended account -> /suspend
+        if (userData.suspended === true) {
+          window.location.replace("/suspend");
+          return;
+        }
+
+        // Extract existing action button fields if present
+        state.savedButton = typeof userData.button === "string" && userData.button.trim() !== ""
+          ? userData.button.trim()
+          : null;
+        state.savedLink = typeof userData.clickLink === "string"
+          ? userData.clickLink.trim()
+          : "";
+
+        // Show main interface
+        dom.authLoader.style.display = "none";
+        dom.mainApp.classList.add("visible");
+        updateStatusBadge();
+
+        // Load dynamic buttons from Firestore
+        await loadActionButtonsFromFirestore();
+
+      } catch (firestoreReadError) {
+        // IMPORTANT: Do NOT redirect to /signup1 on Firestore network/permission errors
+        console.error("Firestore read error during account verification:", firestoreReadError);
+        dom.authLoader.innerHTML = `
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p style="max-width: 380px; text-align: center; color: var(--text-main); font-weight: 500; font-size: 0.95rem;">
+            ${t("firestoreReadErrorProfile")}
+          </p>
+          <button type="button" class="retry-btn" onclick="window.location.reload()">${t("retryBtn")}</button>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
