@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Set your location on FeedKooz — Your Feed, Your World. Complete your profile setup securely." />
+  <meta name="theme-color" content="#2705BE" />
+  <title>Set Your Location — FeedKooz</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+
+  <!-- Google Fonts: Inter & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #2705BE;
+      --primary-hover: #1e0396;
+      --primary-light: rgba(39, 5, 190, 0.08);
+      --primary-glow: rgba(39, 5, 190, 0.22);
+      --bg-page: #F6F7FB;
+      --bg-card: #FFFFFF;
+      --text-main: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 20px 40px -15px rgba(17, 24, 39, 0.07), 0 4px 12px -2px rgba(17, 24, 39, 0.04);
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(39, 5, 190, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(39, 5, 190, 0.06) 0%, transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Language Switcher */
+    .top-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--primary);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px 48px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid rgba(229, 231, 235, 0.8);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      animation: cardSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes cardSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), #5433FF);
+    }
+
+    /* Loader State */
+    .state-panel {
+      display: none;
+    }
+
+    .state-panel.active {
+      display: block;
+    }
+
+    .loader-box {
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 3px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-text {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Icon Badge */
+    .icon-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .icon-badge.locked {
+      background: #EEF2FF;
+      color: var(--primary);
+    }
+
+    .icon-badge.error-badge {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    /* Form Styling */
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .form-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .char-counter {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      pointer-events: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 13px 16px 13px 44px;
+      font-size: 0.9375rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #FAFAFC;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .form-input::placeholder {
+      color: #9CA3AF;
+    }
+
+    .form-input:hover {
+      border-color: #CBD5E1;
+      background: #FFFFFF;
+    }
+
+    .form-input:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    .input-wrapper:focus-within .input-icon {
+      color: var(--primary);
+      transform: scale(1.05);
+    }
+
+    .form-input.invalid {
+      border-color: var(--danger);
+      background: #FFFBFB;
+    }
+
+    .form-input.invalid:focus {
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.12);
+    }
+
+    .inline-error {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--danger);
+    }
+
+    .inline-error.visible {
+      display: flex;
+    }
+
+    .helper-text {
+      margin-top: 10px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: 0 6px 16px -4px var(--primary-glow);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -4px rgba(39, 5, 190, 0.32);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .btn-primary.loading .btn-spinner {
+      display: inline-block;
+    }
+
+    /* Already Set Info Box */
+    .security-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: #F8FAFC;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .security-note svg {
+      flex-shrink: 0;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    /* Custom Modal System */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transform: scale(0.94);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .modal-icon.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .modal-icon.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .top-bar {
+        padding: 16px;
+      }
+      .card {
+        padding: 28px 20px;
+        border-radius: 16px;
+      }
+      .card-title {
+        font-size: 1.3125rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="top-bar">
+    <a href="/" class="brand-link" aria-label="FeedKooz Home">
+      <img src="images/logo.png" alt="FeedKooz Logo" class="brand-logo" onerror="this.style.display='none'" />
+      <span class="brand-name">FeedKooz</span>
+    </a>
+
+    <div class="lang-switcher" role="group" aria-label="Language Switcher">
+      <button type="button" class="lang-btn active" id="btnLangEn" data-lang="english">English</button>
+      <button type="button" class="lang-btn" id="btnLangBn" data-lang="bangla">বাংলা</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    <section class="card" aria-live="polite">
+      <div class="card-accent"></div>
+
+      <!-- State 1: Initial Auth & Firestore Verification Loader -->
+      <div id="stateLoading" class="state-panel active">
+        <div class="loader-box">
+          <div class="spinner" role="status" aria-hidden="true"></div>
+          <p class="loader-text" data-i18n="loadingAccount">Verifying your FeedKooz account...</p>
+        </div>
+      </div>
+
+      <!-- State 2: Firestore Network/Permission Error (Never treats as missing doc) -->
+      <div id="stateFetchError" class="state-panel">
+        <div class="icon-badge error-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        </div>
+        <h1 class="card-title" data-i18n="connectionErrorTitle">Connection Issue</h1>
+        <p class="card-subtitle" data-i18n="connectionErrorDesc">We could not verify your profile data right now. Please check your internet connection and try again.</p>
+        <button type="button" class="btn-primary" id="btnRetryFetch">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span data-i18n="retryBtn">Try Again</span>
+        </button>
+      </div>
+
+      <!-- State 3: Location Already Exists (Read-Only Locked View, Saved Location Hidden) -->
+      <div id="stateAlreadySet" class="state-panel">
+        <div class="icon-badge locked">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+        <h1 class="card-title" data-i18n="alreadySetTitle">Your Location Is Already Set</h1>
+        <p class="card-subtitle" data-i18n="alreadySetDesc">Your location has already been added to your FeedKooz account. You cannot change it from this page.</p>
+
+        <div class="security-note">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span data-i18n="alreadySetSecurityNote">For account integrity and regional authenticity, location setup is locked after initial submission.</span>
+        </div>
+
+        <a href="/" class="btn-primary" style="text-decoration: none;">
+          <span data-i18n="goHomeBtn">Go to FeedKooz Home</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <!-- State 4: One-Time Location Setup Form -->
+      <div id="stateSetupForm" class="state-panel">
+        <div class="icon-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </div>
+
+        <h1 class="card-title" data-i18n="setupTitle">Set Your Location</h1>
+        <p class="card-subtitle" data-i18n="setupSubtitle">Add your permanent location once to personalize your FeedKooz experience.</p>
+
+        <form id="locationForm" novalidate>
+          <div class="form-group">
+            <div class="form-label-row">
+              <label for="locationInput" class="form-label" data-i18n="inputLabel">Your Full Location</label>
+              <span class="char-counter" id="charCounter">0 / 200</span>
+            </div>
+
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="locationInput"
+                class="form-input"
+                maxlength="200"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Enter your complete location"
+                data-i18n-placeholder="inputPlaceholder"
+                aria-describedby="locationHelper locationInlineError"
+                required
+              />
+            </div>
+
+            <div id="locationInlineError" class="inline-error" role="alert">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span id="inlineErrorText"></span>
+            </div>
+
+            <p id="locationHelper" class="helper-text" data-i18n="helperText">
+              Enter your city, district, region and country to help people understand where you are from.
+            </p>
+          </div>
+
+          <button type="submit" id="saveLocationBtn" class="btn-primary">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span id="saveBtnText" data-i18n="saveBtn">Save Location</span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <span>FeedKooz &mdash; Your Feed, Your World</span>
+  </footer>
+
+  <!-- Custom Success Modal -->
+  <div id="successModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-icon success">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2 id="successModalTitle" class="modal-title" data-i18n="successTitle">Location Saved Successfully</h2>
+      <p id="successModalDesc" class="modal-desc" data-i18n="successDesc">Your location has been permanently linked to your FeedKooz account.</p>
+      <button type="button" id="successModalBtn" class="btn-primary" data-i18n="continueBtn">Continue</button>
+    </div>
+  </div>
+
+  <!-- Custom Error Modal -->
+  <div id="errorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-icon error">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </div>
+      <h2 id="errorModalTitle" class="modal-title" data-i18n="errorTitle">Action Failed</h2>
+      <p id="errorModalDesc" class="modal-desc">Something went wrong.</p>
+      <button type="button" id="errorModalBtn" class="btn-primary" data-i18n="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Firebase Modular SDK & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+  authDomain: "feedkooz1.firebaseapp.com",
+  projectId: "feedkooz1",
+  storageBucket: "feedkooz1.firebasestorage.app",
+  messagingSenderId: "827914155299",
+  appId: "1:827914155299:web:0e941a50f7e25de46a8896",
+  measurementId: "G-K4G6VGBSR0"
+};
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // =========================================================================
+    // 2. BILINGUAL DICTIONARY (English Default & Bangla)
+    // =========================================================================
+    const translations = {
+      english: {
+        loadingAccount: "Verifying your FeedKooz account...",
+        connectionErrorTitle: "Connection Issue",
+        connectionErrorDesc: "We could not verify your profile data right now. Please check your internet connection and try again.",
+        retryBtn: "Try Again",
+        alreadySetTitle: "Your Location Is Already Set",
+        alreadySetDesc: "Your location has already been added to your FeedKooz account. You cannot change it from this page.",
+        alreadySetSecurityNote: "For account integrity and regional authenticity, location setup is locked after initial submission.",
+        goHomeBtn: "Go to FeedKooz Home",
+        setupTitle: "Set Your Location",
+        setupSubtitle: "Add your permanent location once to personalize your FeedKooz experience.",
+        inputLabel: "Your Full Location",
+        inputPlaceholder: "Enter your complete location",
+        helperText: "Enter your city, district, region and country to help people understand where you are from.",
+        saveBtn: "Save Location",
+        savingBtn: "Saving...",
+        successTitle: "Location Saved Successfully",
+        successDesc: "Your location has been permanently linked to your FeedKooz account.",
+        continueBtn: "Continue",
+        errorTitle: "Unable to Save Location",
+        closeBtn: "Close",
+        valRequired: "Full location is required.",
+        valMinLength: "Location must be at least 5 characters long.",
+        valMaxLength: "Location cannot exceed 200 characters.",
+        valInvalidChars: "Please enter a valid location with readable letters.",
+        errAlreadyExists: "Your location is already set and cannot be modified.",
+        errAuthLost: "Your session has expired. Redirecting to login...",
+        errPermission: "Permission denied. Your account may be restricted or location is already locked.",
+        errGeneric: "Failed to save location due to a server or network error. Please try again."
+      },
+      bangla: {
+        loadingAccount: "আপনার FeedKooz অ্যাকাউন্ট যাচাই করা হচ্ছে...",
+        connectionErrorTitle: "সংযোগ সমস্যা",
+        connectionErrorDesc: "এই মুহূর্তে আপনার প্রোফাইল তথ্য যাচাই করা সম্ভব হচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+        retryBtn: "আবার চেষ্টা করুন",
+        alreadySetTitle: "আপনার লোকেশন ইতিমধ্যে সেট করা আছে",
+        alreadySetDesc: "আপনার FeedKooz অ্যাকাউন্টে ইতিমধ্যে লোকেশন যুক্ত করা হয়েছে। এই পেজ থেকে এটি আর পরিবর্তন করা যাবে না।",
+        alreadySetSecurityNote: "অ্যাকাউন্টের নিরাপত্তা ও সঠিক তথ্যের স্বার্থে একবার লোকেশন সেট করার পর তা স্থায়ীভাবে লক থাকে।",
+        goHomeBtn: "FeedKooz হোমে যান",
+        setupTitle: "আপনার লোকেশন সেট করুন",
+        setupSubtitle: "আপনার FeedKooz অভিজ্ঞতা আরও সমৃদ্ধ করতে একবার আপনার স্থায়ী লোকেশন যুক্ত করুন।",
+        inputLabel: "আপনার সম্পূর্ণ লোকেশন",
+        inputPlaceholder: "আপনার সম্পূর্ণ লোকেশন লিখুন",
+        helperText: "মানুষ যেন বুঝতে পারে আপনি কোথা থেকে যুক্ত হয়েছেন, সেজন্য আপনার শহর, জেলা, অঞ্চল এবং দেশের নাম লিখুন।",
+        saveBtn: "লোকেশন সেভ করুন",
+        savingBtn: "সেভ হচ্ছে...",
+        successTitle: "লোকেশন সফলভাবে সেভ হয়েছে",
+        successDesc: "আপনার লোকেশন স্থায়ীভাবে আপনার FeedKooz অ্যাকাউন্টের সাথে যুক্ত করা হয়েছে।",
+        continueBtn: "চালিয়ে যান",
+        errorTitle: "লোকেশন সেভ করা যায়নি",
+        closeBtn: "বন্ধ করুন",
+        valRequired: "সম্পূর্ণ লোকেশন দেওয়া আবশ্যক।",
+        valMinLength: "লোকেশন কমপক্ষে ৫ অক্ষরের হতে হবে।",
+        valMaxLength: "লোকেশন ২০০ অক্ষরের বেশি হতে পারবে না।",
+        valInvalidChars: "অনুগ্রহ করে সঠিক অক্ষর ব্যবহার করে বৈধ লোকেশন লিখুন।",
+        errAlreadyExists: "আপনার লোকেশন ইতিমধ্যে সেট করা আছে এবং তা পরিবর্তন করা যাবে না।",
+        errAuthLost: "আপনার লগইন সেশন শেষ হয়ে গেছে। লগইন পেজে নেওয়া হচ্ছে...",
+        errPermission: "অনুমতি প্রত্যাখ্যান করা হয়েছে। আপনার লোকেশন ইতিমধ্যে লক করা থাকতে পারে।",
+        errGeneric: "সার্ভার বা নেটওয়ার্ক সমস্যার কারণে লোকেশন সেভ করা যায়নি। আবার চেষ্টা করুন।"
+      }
+    };
+
+    // =========================================================================
+    // 3. LANGUAGE MANAGEMENT (LocalStorage: language = "english" | "bangla")
+    // =========================================================================
+    let currentLang = localStorage.getItem("language") === "bangla" ? "bangla" : "english";
+    if (!localStorage.getItem("language")) {
+      localStorage.setItem("language", "english");
+    }
+
+    function t(key) {
+      return translations[currentLang][key] || translations.english[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "bangla" ? "bangla" : "english";
+      localStorage.setItem("language", currentLang);
+      document.documentElement.lang = currentLang === "bangla" ? "bn" : "en";
+
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "english");
+      document.getElementById("btnLangBn").classList.toggle("active", currentLang === "bangla");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (translations[currentLang][key]) {
+          el.setAttribute("placeholder", translations[currentLang][key]);
+        }
+      });
+
+      // Refresh inline error text if visible
+      if (inlineError.classList.contains("visible") && lastValidationKey) {
+        inlineErrorText.textContent = t(lastValidationKey);
+      }
+    }
+
+    document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("english"));
+    document.getElementById("btnLangBn").addEventListener("click", () => applyLanguage("bangla"));
+
+    // =========================================================================
+    // 4. DOM REFERENCES & UI HELPERS
+    // =========================================================================
+    const panels = {
+      loading: document.getElementById("stateLoading"),
+      fetchError: document.getElementById("stateFetchError"),
+      alreadySet: document.getElementById("stateAlreadySet"),
+      setupForm: document.getElementById("stateSetupForm")
+    };
+
+    const locationForm = document.getElementById("locationForm");
+    const locationInput = document.getElementById("locationInput");
+    const charCounter = document.getElementById("charCounter");
+    const inlineError = document.getElementById("locationInlineError");
+    const inlineErrorText = document.getElementById("inlineErrorText");
+    const saveLocationBtn = document.getElementById("saveLocationBtn");
+    const saveBtnText = document.getElementById("saveBtnText");
+
+    const successModal = document.getElementById("successModal");
+    const errorModal = document.getElementById("errorModal");
+    const errorModalDesc = document.getElementById("errorModalDesc");
+
+    let currentUser = null;
+    let isSubmitting = false;
+    let lastValidationKey = null;
+
+    function showPanel(panelKey) {
+      Object.keys(panels).forEach((key) => {
+        panels[key].classList.toggle("active", key === panelKey);
+      });
+    }
+
+    function showInlineError(translationKey) {
+      lastValidationKey = translationKey;
+      inlineErrorText.textContent = t(translationKey);
+      inlineError.classList.add("visible");
+      locationInput.classList.add("invalid");
+    }
+
+    function clearInlineError() {
+      lastValidationKey = null;
+      inlineError.classList.remove("visible");
+      locationInput.classList.remove("invalid");
+    }
+
+    function openSuccessModal() {
+      successModal.classList.add("open");
+      document.getElementById("successModalBtn").focus();
+    }
+
+    function openErrorModal(message) {
+      errorModalDesc.textContent = message;
+      errorModal.classList.add("open");
+      document.getElementById("errorModalBtn").focus();
+    }
+
+    document.getElementById("errorModalBtn").addEventListener("click", () => {
+      errorModal.classList.remove("open");
+    });
+
+    document.getElementById("successModalBtn").addEventListener("click", () => {
+      successModal.classList.remove("open");
+      showPanel("alreadySet");
+    });
+
+    // =========================================================================
+    // 5. VALIDATION LOGIC
+    // =========================================================================
+    function hasValidExistingLocation(userData) {
+      return (
+        userData &&
+        typeof userData.location === "string" &&
+        userData.location.trim().length >= 5
+      );
+    }
+
+    function validateLocationInput(rawValue) {
+      if (typeof rawValue !== "string") {
+        return { valid: false, errorKey: "valRequired" };
+      }
+
+      const trimmed = rawValue.trim().replace(/\s+/g, " ");
+
+      if (trimmed.length === 0) {
+        return { valid: false, errorKey: "valRequired" };
+      }
+      if (trimmed.length < 5) {
+        return { valid: false, errorKey: "valMinLength" };
+      }
+      if (trimmed.length > 200) {
+        return { valid: false, errorKey: "valMaxLength" };
+      }
+      // Must contain at least two letter characters (supports Unicode/Bangla/English/Global scripts)
+      const letterMatches = trimmed.match(/\p{L}/gu);
+      if (!letterMatches || letterMatches.length < 2) {
+        return { valid: false, errorKey: "valInvalidChars" };
+      }
+
+      return { valid: true, value: trimmed };
+    }
+
+    locationInput.addEventListener("input", () => {
+      const len = locationInput.value.length;
+      charCounter.textContent = `${len} / 200`;
+      if (inlineError.classList.contains("visible")) {
+        clearInlineError();
+      }
+    });
+
+    // =========================================================================
+    // 6. AUTHENTICATION PROTECTION & INITIAL DOCUMENT CHECK
+    // =========================================================================
+    async function verifyUserProfile(user) {
+      showPanel("loading");
+
+      try {
+        await user.reload();
+        if (!user.emailVerified) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        if (!userSnap.exists()) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const userData = userSnap.data();
+
+        if (userData.suspended === true) {
+          window.location.replace("/suspend");
+          return;
+        }
+
+        // Case 1: Location already exists -> Hide form & saved value, show locked info card
+        if (hasValidExistingLocation(userData)) {
+          showPanel("alreadySet");
+          return;
+        }
+
+        // Case 2: Location does not exist -> Show setup form
+        showPanel("setupForm");
+      } catch (error) {
+        // IMPORTANT: Do NOT redirect on Firestore/Network errors
+        console.error("Firestore verification error:", error);
+        showPanel("fetchError");
+      }
+    }
+
+    document.getElementById("btnRetryFetch").addEventListener("click", () => {
+      if (currentUser) {
+        verifyUserProfile(currentUser);
+      } else {
+        window.location.replace("/login");
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.replace("/login");
+        return;
+      }
+
+      if (!user.emailVerified) {
+        window.location.replace("/signup1");
+        return;
+      }
+
+      currentUser = user;
+      verifyUserProfile(user);
+    });
+
+    // =========================================================================
+    // 7. ATOMIC SAVE LOCATION (TRANSACTION + SECURITY RULES ENFORCED)
+    // =========================================================================
+    locationForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSubmitting) return;
+
+      // Client-side validation first
+      const validation = validateLocationInput(locationInput.value);
+      if (!validation.valid) {
+        showInlineError(validation.errorKey);
+        locationInput.focus();
+        return;
+      }
+
+      // Re-verify Auth state before database write
+      const activeUser = auth.currentUser;
+      if (!activeUser) {
+        openErrorModal(t("errAuthLost"));
+        setTimeout(() => window.location.replace("/login"), 1500);
+        return;
+      }
+
+      isSubmitting = true;
+      saveLocationBtn.disabled = true;
+      saveLocationBtn.classList.add("loading");
+      saveBtnText.textContent = t("savingBtn");
+
+      try {
+        await activeUser.reload();
+        if (!activeUser.emailVerified) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const userRef = doc(db, "users", activeUser.uid);
+
+        // Atomic Firestore Transaction prevents concurrent overwrite / race conditions
+        await runTransaction(db, async (transaction) => {
+          const freshSnap = await transaction.get(userRef);
+
+          if (!freshSnap.exists()) {
+            throw new Error("DOC_MISSING");
+          }
+
+          const freshData = freshSnap.data();
+
+          if (freshData.suspended === true) {
+            throw new Error("ACCOUNT_SUSPENDED");
+          }
+
+          if (hasValidExistingLocation(freshData)) {
+            throw new Error("LOCATION_ALREADY_EXISTS");
+          }
+
+          // Only update the 'location' field; preserve all other user fields untouched
+          transaction.update(userRef, {
+            location: validation.value
+          });
+        });
+
+        // Clear input from memory/DOM so saved value is never displayed
+        locationInput.value = "";
+        charCounter.textContent = "0 / 200";
+        openSuccessModal();
+
+      } catch (err) {
+        console.error("Save Location Error:", err);
+
+        if (err.message === "DOC_MISSING") {
+          window.location.replace("/signup1");
+          return;
+        }
+        if (err.message === "ACCOUNT_SUSPENDED") {
+          window.location.replace("/suspend");
+          return;
+        }
+        if (err.message === "LOCATION_ALREADY_EXISTS") {
+          showPanel("alreadySet");
+          openErrorModal(t("errAlreadyExists"));
+          return;
+        }
+        if (err.code === "permission-denied") {
+          openErrorModal(t("errPermission"));
+          return;
+        }
+
+        openErrorModal(t("errGeneric"));
+      } finally {
+        isSubmitting = false;
+        saveLocationBtn.disabled = false;
+        saveLocationBtn.classList.remove("loading");
+        saveBtnText.textContent = t("saveBtn");
+      }
+    });
+
+    // Initialize default or saved language on load
+    applyLanguage(currentLang);
+  </script>
+</body>
+</html>
