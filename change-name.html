@@ -3,39 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FeedKooz — Manage Personal or Business Name</title>
-  <meta name="description" content="Create or update your FeedKooz personal or business display name securely." />
-  <meta name="robots" content="noindex, nofollow" />
+  <title>FeedKooz — Name Management</title>
   <link rel="icon" type="image/png" href="images/favicon.png" />
-
   <style>
     :root {
       --primary: #2705BE;
-      --primary-hover: #1e0399;
-      --primary-light: rgba(39, 5, 190, 0.08);
+      --primary-hover: #1d0490;
+      --primary-soft: rgba(39, 5, 190, 0.08);
       --primary-border: rgba(39, 5, 190, 0.22);
-      --bg-page: #F7F8FC;
+      --bg-page: #F8F8FC;
       --bg-card: #FFFFFF;
-      --text-main: #11131E;
-      --text-secondary: #525866;
-      --text-muted: #868C98;
-      --border-color: #E2E4E9;
-      --danger: #D92D20;
-      --danger-bg: #FEF3F2;
-      --danger-border: #FECDCA;
-      --success: #039855;
-      --success-bg: #ECFDF3;
-      --success-border: #ABEFC6;
-      --warning: #B54708;
-      --warning-bg: #FFFAEB;
-      --warning-border: #FEDF89;
-      --shadow-sm: 0 2px 6px rgba(17, 19, 30, 0.04);
-      --shadow-md: 0 12px 32px rgba(17, 19, 30, 0.07);
-      --shadow-lg: 0 20px 48px rgba(17, 19, 30, 0.12);
-      --radius-sm: 8px;
-      --radius-md: 14px;
+      --bg-subtle: #F2F1F8;
+      --text-main: #121024;
+      --text-muted: #565270;
+      --border-color: #E3E0F0;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --danger-border: #FECACA;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --success-border: #A7F3D0;
       --radius-lg: 20px;
-      --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 14px 36px rgba(18, 16, 36, 0.06);
+      --shadow-modal: 0 24px 60px rgba(18, 16, 36, 0.18);
+      --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -45,29 +38,32 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", Helvetica, Arial, sans-serif;
-      background-color: var(--bg-page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--bg-page) 100%);
       color: var(--text-main);
-      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    .hidden {
+      display: none !important;
     }
 
     /* Header */
     .topbar {
       background: var(--bg-card);
       border-bottom: 1px solid var(--border-color);
-      padding: 14px 24px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 20;
     }
 
     .topbar-inner {
-      max-width: 760px;
+      max-width: 820px;
       margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -87,365 +83,295 @@
       height: 38px;
       object-fit: contain;
       border-radius: 10px;
-      background: var(--primary-light);
+      background: var(--bg-subtle);
       padding: 4px;
     }
 
-    .brand-text h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.12rem;
+      font-weight: 700;
       color: var(--primary);
-      line-height: 1.15;
+      letter-spacing: -0.01em;
     }
 
-    .brand-text span {
+    .brand-slogan {
       font-size: 0.76rem;
-      color: var(--text-secondary);
-      display: block;
+      color: var(--text-muted);
     }
 
-    .lang-switcher {
+    .lang-switch {
       display: inline-flex;
-      background: var(--bg-page);
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 999px;
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 4px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
-      padding: 6px 12px;
+      color: var(--text-muted);
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--text-secondary);
-      border-radius: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
       cursor: pointer;
-      transition: var(--transition);
+      transition: all var(--transition);
     }
 
     .lang-btn.active {
       background: var(--primary);
       color: #FFFFFF;
-      box-shadow: var(--shadow-sm);
     }
 
     /* Main Container */
-    .main-wrapper {
+    .main-wrap {
       flex: 1;
       max-width: 640px;
       width: 100%;
-      margin: 40px auto;
-      padding: 0 20px;
+      margin: 36px auto;
+      padding: 0 20px 48px;
     }
 
-    /* Loader Screen */
-    .state-card {
+    /* Guard / Loading Card */
+    .status-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      padding: 48px 32px;
+      padding: 40px 28px;
       text-align: center;
-      box-shadow: var(--shadow-md);
+      box-shadow: var(--shadow-card);
     }
 
     .spinner {
-      width: 42px;
-      height: 42px;
-      border: 3.5px solid var(--primary-light);
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--primary-soft);
       border-top-color: var(--primary);
       border-radius: 50%;
-      animation: spin 0.85s linear infinite;
-      margin: 0 auto 18px;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 14px;
+    }
+
+    .btn-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
-    /* Main Card */
+    /* Name Card */
     .name-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      overflow: hidden;
-      animation: fadeSlideUp 0.35s ease;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition), box-shadow var(--transition);
     }
 
     .card-header {
-      padding: 28px 32px 22px;
-      border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .card-title-group {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-
-    .header-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--primary-light);
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-header h2 {
-      font-size: 1.3rem;
+    .card-title {
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--text-main);
-      letter-spacing: -0.015em;
+      margin-bottom: 6px;
     }
 
-    .card-header p {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      margin-top: 4px;
+    .card-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
     }
 
-    .card-body {
-      padding: 28px 32px 32px;
-    }
-
-    /* Block List Status Pill */
-    .policy-status {
+    .badge-protected {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 6px 11px;
       border-radius: 999px;
-      margin-bottom: 22px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
-    .policy-status.loading {
-      background: var(--warning-bg);
-      color: var(--warning);
-      border: 1px solid var(--warning-border);
-    }
-
-    .policy-status.ready {
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid var(--success-border);
-    }
-
-    .policy-status.error {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid var(--danger-border);
-    }
-
-    /* Existing Name View */
+    /* Existing Name Display */
     .current-name-box {
-      background: var(--bg-page);
+      background: var(--bg-subtle);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-md);
-      padding: 20px 22px;
+      padding: 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      flex-wrap: wrap;
-      transition: var(--transition);
+      margin-bottom: 20px;
     }
 
-    .current-name-label {
+    .current-label {
       font-size: 0.78rem;
-      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       color: var(--text-muted);
+      font-weight: 600;
       margin-bottom: 4px;
     }
 
-    .current-name-value {
+    .current-value {
       font-size: 1.25rem;
       font-weight: 700;
       color: var(--text-main);
       word-break: break-word;
     }
 
-    /* Form Controls */
-    .form-section {
-      animation: fadeSlideUp 0.25s ease;
+    /* Form & Animated Input */
+    .form-panel {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: max-height 0.35s ease, opacity 0.28s ease, transform 0.28s ease;
     }
 
-    .form-label {
-      display: block;
-      font-size: 0.9rem;
+    .form-panel.open {
+      max-height: 520px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-main);
       margin-bottom: 8px;
+      color: var(--text-main);
     }
 
-    .input-wrapper {
-      position: relative;
+    .char-counter {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
     }
 
     .name-input {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 15px;
       font-size: 1rem;
-      font-family: inherit;
       color: var(--text-main);
       background: #FFFFFF;
       border: 1.5px solid var(--border-color);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       outline: none;
-      transition: var(--transition);
+      transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
     }
 
     .name-input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--primary-light);
+      box-shadow: 0 0 0 4px var(--primary-soft);
     }
 
-    .name-input.has-error {
+    .name-input.invalid {
       border-color: var(--danger);
-      box-shadow: 0 0 0 4px rgba(217, 45, 32, 0.1);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
     }
 
-    .name-input.is-valid {
-      border-color: var(--success);
-    }
-
-    .input-hints {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-      align-items: center;
-    }
-
-    .hint-label {
+    .examples-hint {
       font-size: 0.8rem;
       color: var(--text-muted);
+      margin-top: 7px;
     }
 
-    .example-chip {
-      font-size: 0.78rem;
-      background: var(--bg-page);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      padding: 3px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .example-chip:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    /* Live Validation Feedback */
-    .validation-panel {
-      margin-top: 18px;
-    }
-
-    .valid-banner {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--success-bg);
-      border: 1px solid var(--success-border);
-      color: var(--success);
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .blocked-container {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-    }
-
-    .blocked-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--danger);
-      font-weight: 700;
-      font-size: 0.95rem;
-      margin-bottom: 12px;
-    }
-
-    .blocked-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .blocked-item {
-      background: #FFFFFF;
-      border: 1px solid var(--danger-border);
-      border-left: 4px solid var(--danger);
+    /* Preview & Validation Boxes */
+    .preview-box {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .blocked-word-badge {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--danger);
+    .preview-label {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .preview-value {
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .feedback-box {
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      border: 1px solid transparent;
+    }
+
+    .feedback-error {
       background: var(--danger-bg);
-      padding: 2px 10px;
-      border-radius: 6px;
-    }
-
-    .blocked-item-msg {
-      font-size: 0.86rem;
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .blocked-footer {
-      font-size: 0.84rem;
+      border-color: var(--danger-border);
       color: var(--danger);
+    }
+
+    .blocked-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .blocked-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
       font-weight: 500;
+      background: #FFFFFF;
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
     }
 
     /* Buttons */
-    .btn-group {
+    .btn-row {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-top: 24px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -454,21 +380,18 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
-      font-size: 0.94rem;
+      padding: 11px 18px;
+      font-size: 0.92rem;
       font-weight: 600;
-      font-family: inherit;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-md);
       border: 1px solid transparent;
       cursor: pointer;
-      transition: var(--transition);
-      text-decoration: none;
+      transition: all var(--transition);
     }
 
     .btn:disabled {
-      opacity: 0.52;
+      opacity: 0.6;
       cursor: not-allowed;
-      pointer-events: none;
     }
 
     .btn-primary {
@@ -479,7 +402,6 @@
     .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(39, 5, 190, 0.25);
     }
 
     .btn-secondary {
@@ -489,53 +411,23 @@
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: var(--bg-page);
-      border-color: #CBD0D9;
+      background: var(--bg-subtle);
     }
 
-    .btn-spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-top-color: #FFFFFF;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-
-    /* Security Transparency Notice */
-    .security-note {
-      margin-top: 24px;
-      padding: 14px 16px;
-      background: var(--bg-page);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .security-note svg {
-      flex-shrink: 0;
-      color: var(--primary);
-      margin-top: 2px;
-    }
-
-    /* Custom Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(17, 19, 30, 0.55);
-      backdrop-filter: blur(4px);
+      background: rgba(18, 16, 36, 0.5);
+      backdrop-filter: blur(3px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 50;
       opacity: 0;
       visibility: hidden;
-      transition: var(--transition);
+      transition: opacity var(--transition), visibility var(--transition);
     }
 
     .modal-backdrop.open {
@@ -543,256 +435,228 @@
       visibility: visible;
     }
 
-    .modal-box {
+    .modal-card {
       background: var(--bg-card);
+      border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
-      max-width: 420px;
+      max-width: 440px;
       width: 100%;
-      padding: 32px 28px;
-      text-align: center;
-      box-shadow: var(--shadow-lg);
-      transform: scale(0.94);
-      transition: var(--transition);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-modal);
+      transform: scale(0.96) translateY(8px);
+      transition: transform var(--transition);
     }
 
-    .modal-backdrop.open .modal-box {
-      transform: scale(1);
+    .modal-backdrop.open .modal-card {
+      transform: scale(1) translateY(0);
     }
 
-    .modal-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
+    .modal-header {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin: 0 auto 18px;
+      gap: 12px;
+      margin-bottom: 12px;
     }
 
-    .modal-icon.success {
+    .icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-circle.success {
       background: var(--success-bg);
       color: var(--success);
+      border: 1px solid var(--success-border);
     }
 
-    .modal-icon.error {
+    .icon-circle.error {
       background: var(--danger-bg);
       color: var(--danger);
+      border: 1px solid var(--danger-border);
     }
 
-    .modal-box h3 {
-      font-size: 1.2rem;
+    .modal-title {
+      font-size: 1.12rem;
       font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-main);
     }
 
-    .modal-box p {
+    .modal-body {
       font-size: 0.92rem;
-      color: var(--text-secondary);
-      margin-bottom: 24px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
     }
 
-    .hidden {
-      display: none !important;
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
     }
 
-    @media (max-width: 540px) {
-      .card-header, .card-body {
-        padding: 22px 20px;
+    @media (max-width: 560px) {
+      .name-card {
+        padding: 24px 18px;
       }
-      .topbar {
-        padding: 12px 16px;
+      .current-name-box {
+        flex-direction: column;
+        align-items: flex-start;
       }
-      .btn-group .btn {
-        width: 100%;
+      .card-header {
+        flex-direction: column;
       }
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="/" class="brand" aria-label="FeedKooz Home">
-        <img src="images/logo.png" alt="FeedKooz Logo" class="brand-logo" onerror="this.style.display='none'" />
-        <div class="brand-text">
-          <h1>FeedKooz</h1>
-          <span data-i18n="slogan">Your Feed, Your World</span>
-        </div>
+      <a class="brand" href="/">
+        <img src="images/logo.png" alt="FeedKooz Logo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">FeedKooz</span>
+          <span class="brand-slogan">Your Feed, Your World</span>
+        </span>
       </a>
 
-      <div class="lang-switcher" role="group" aria-label="Language Switcher">
-        <button type="button" class="lang-btn" id="btn-lang-en" data-lang="english">English</button>
-        <button type="button" class="lang-btn" id="btn-lang-bn" data-lang="bangla">বাংলা</button>
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" id="langEnBtn" class="lang-btn active" data-lang="english">English</button>
+        <button type="button" id="langBnBtn" class="lang-btn" data-lang="bangla">বাংলা</button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="main-wrapper">
-
-    <!-- Initial Auth & Data Loading State -->
-    <section id="loading-state" class="state-card" aria-live="polite">
+  <main class="main-wrap">
+    <!-- Loading / Auth Verification State -->
+    <section id="loadingState" class="status-card">
       <div class="spinner" aria-hidden="true"></div>
-      <h2 id="loading-title" data-i18n="verifyingAccount">Verifying your account...</h2>
-      <p id="loading-desc" style="color: var(--text-secondary); margin-top: 6px;" data-i18n="pleaseWait">
-        Please wait while we load your profile and name policy.
-      </p>
-    </section>
-
-    <!-- Firestore Read Error State (Prevents Wrong Redirect) -->
-    <section id="fatal-error-state" class="state-card hidden" role="alert">
-      <div class="modal-icon error">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"></circle>
-          <line x1="12" y1="8" x2="12" y2="12"></line>
-          <line x1="12" y1="16" x2="12.01" y2="16"></line>
-        </svg>
-      </div>
-      <h2 data-i18n="connectionErrorTitle">Unable to Load Profile Data</h2>
-      <p id="fatal-error-detail" style="color: var(--text-secondary); margin: 10px 0 22px;" data-i18n="connectionErrorDesc">
-        A network or permission error occurred while reading Firestore. Please check your connection and retry.
-      </p>
-      <button type="button" class="btn btn-primary" id="btn-retry-init">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="23 4 23 10 17 10"></polyline>
-          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-        </svg>
-        <span data-i18n="retryBtn">Retry</span>
-      </button>
+      <p id="loadingText">Verifying your session...</p>
     </section>
 
     <!-- Main Name Management Card -->
-    <section id="management-card" class="name-card hidden">
+    <section id="nameManagementCard" class="name-card hidden">
       <div class="card-header">
-        <div class="card-title-group">
-          <div class="header-icon" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-          </div>
-          <div>
-            <h2 id="card-heading" data-i18n="manageNameTitle">Personal or Business Name</h2>
-            <p id="card-subheading" data-i18n="manageNameSubtitle">
-              Set the official name displayed across your FeedKooz profile and posts.
-            </p>
-          </div>
+        <div>
+          <h1 id="pageHeading" class="card-title">Profile &amp; Business Name</h1>
+          <p id="pageSubtitle" class="card-subtitle">Create or update your personal name or business name securely.</p>
+        </div>
+        <div class="badge-protected">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+          <span id="verifiedBadgeText">Worker Verified</span>
         </div>
       </div>
 
-      <div class="card-body">
-        <!-- Block Policy Verification Status -->
-        <div id="policy-badge" class="policy-status loading" aria-live="polite">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-          <span id="policy-badge-text" data-i18n="loadingBlockList">Loading restricted word rules...</span>
-        </div>
-
-        <!-- VIEW MODE: Displayed when user already has a name and is not editing -->
-        <div id="view-mode-section" class="hidden">
-          <div class="current-name-box">
-            <div>
-              <div class="current-name-label" data-i18n="currentNameLabel">Current Active Name</div>
-              <div class="current-name-value" id="display-current-name"></div>
-            </div>
-            <button type="button" class="btn btn-primary" id="btn-enter-edit">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-              </svg>
-              <span data-i18n="editNameBtn">Edit Name</span>
-            </button>
+      <!-- Existing Name View -->
+      <div id="existingNameSection" class="hidden">
+        <div class="current-name-box">
+          <div>
+            <div id="currentNameLabel" class="current-label">Current Name</div>
+            <div id="currentNameValue" class="current-value"></div>
           </div>
+          <button type="button" id="editNameBtn" class="btn btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+            </svg>
+            <span id="editBtnText">Edit Name</span>
+          </button>
         </div>
+      </div>
 
-        <!-- CREATE / EDIT FORM MODE -->
-        <form id="name-form" class="form-section hidden" novalidate>
-          <label for="name-input" class="form-label" id="input-label" data-i18n="inputLabel">
-            Full Name or Business Name
-          </label>
-          <div class="input-wrapper">
+      <!-- Create / Edit Form Panel -->
+      <div id="formPanel" class="form-panel">
+        <form id="nameForm" novalidate>
+          <div class="input-group">
+            <div class="input-label">
+              <label id="nameInputLabel" for="nameInput">Name</label>
+              <span id="charCounter" class="char-counter">0 / 80</span>
+            </div>
             <input
               type="text"
-              id="name-input"
+              id="nameInput"
               class="name-input"
               maxlength="80"
               autocomplete="name"
               placeholder="Enter your full name or business name"
             />
+            <p id="examplesHint" class="examples-hint">Examples: Nazrul Islam, ABC Technology, Creative Digital Agency</p>
           </div>
 
-          <div class="input-hints">
-            <span class="hint-label" data-i18n="examplesLabel">Examples:</span>
-            <button type="button" class="example-chip" data-example="Nazrul Islam">Nazrul Islam</button>
-            <button type="button" class="example-chip" data-example="ABC Technology">ABC Technology</button>
-            <button type="button" class="example-chip" data-example="Creative Digital Agency">Creative Digital Agency</button>
+          <!-- Sanitized Name Preview -->
+          <div id="sanitizedPreviewBox" class="preview-box hidden">
+            <span id="previewLabelText" class="preview-label">Sanitized Preview:</span>
+            <span id="sanitizedPreviewValue" class="preview-value"></span>
           </div>
 
-          <!-- Live Validation Output -->
-          <div id="validation-panel" class="validation-panel hidden" aria-live="polite"></div>
+          <!-- Inline Validation & Blocked Words Feedback -->
+          <div id="validationFeedback" class="feedback-box feedback-error hidden" role="alert">
+            <div id="validationMessage"></div>
+            <ul id="blockedWordsList" class="blocked-list hidden"></ul>
+          </div>
 
-          <!-- Action Buttons -->
-          <div class="btn-group">
-            <button type="submit" class="btn btn-primary" id="btn-save-name" disabled>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span id="save-btn-text" data-i18n="saveNameBtn">Save Name</span>
+          <div class="btn-row">
+            <button type="submit" id="saveNameBtn" class="btn btn-primary">
+              <span id="saveBtnSpinner" class="btn-spinner hidden" aria-hidden="true"></span>
+              <span id="saveBtnText">Save Name</span>
             </button>
-
-            <button type="button" class="btn btn-secondary hidden" id="btn-cancel-edit">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-              <span data-i18n="cancelBtn">Cancel</span>
+            <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">
+              <span id="cancelBtnText">Cancel</span>
             </button>
           </div>
         </form>
-
-        <!-- Client-Side Security Architecture Disclosure -->
-        <div class="security-note">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-          </svg>
-          <span data-i18n="securityDisclosure">
-            Name validation checks every word against FeedKooz's restricted policy directly in your browser. Please note that without a backend server, client-side checks are paired with Firestore Security Rules to protect account ownership.
-          </span>
-        </div>
       </div>
     </section>
   </main>
 
-  <!-- Custom Modal (Replaces native alert/confirm) -->
-  <div id="custom-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box">
-      <div id="modal-icon-container" class="modal-icon success"></div>
-      <h3 id="modal-title"></h3>
-      <p id="modal-message"></p>
-      <button type="button" class="btn btn-primary" id="btn-close-modal" style="width: 100%;" data-i18n="okBtn">
-        Done
-      </button>
+  <!-- Success Modal -->
+  <div id="successModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="icon-circle success">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h2 id="successModalTitle" class="modal-title">Success</h2>
+      </div>
+      <p id="successModalMessage" class="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" id="closeSuccessModalBtn" class="btn btn-primary">OK</button>
+      </div>
     </div>
   </div>
 
-  <!-- Firebase Modular SDK & Application Logic -->
+  <!-- Error Modal -->
+  <div id="errorModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="icon-circle error">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+        </div>
+        <h2 id="errorModalTitle" class="modal-title">Error</h2>
+      </div>
+      <p id="errorModalMessage" class="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" id="closeErrorModalBtn" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      updateDoc,
-      collection,
-      getDocs
-    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-const firebaseConfig = {
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
   apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
   authDomain: "feedkooz1.firebaseapp.com",
   projectId: "feedkooz1",
@@ -802,95 +666,118 @@ const firebaseConfig = {
   measurementId: "G-K4G6VGBSR0"
 };
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
+    const WORKER_ENDPOINT = "https://feedkooz-name-worker.feedkooz.workers.dev/api/name/update";
 
-    /* =========================================================================
-       1. BILINGUAL LOCALIZATION SYSTEM (english / bangla)
-       ========================================================================= */
-    const TRANSLATIONS = {
+    const I18N = {
       english: {
-        slogan: "Your Feed, Your World",
-        verifyingAccount: "Verifying your account...",
-        pleaseWait: "Please wait while we load your profile and name policy.",
-        connectionErrorTitle: "Unable to Load Profile Data",
-        connectionErrorDesc: "A network or permission error occurred while reading Firestore. Please check your connection and retry.",
-        retryBtn: "Retry",
-        manageNameTitle: "Personal or Business Name",
-        manageNameSubtitle: "Set the official name displayed across your FeedKooz profile and posts.",
-        loadingBlockList: "Loading restricted word rules...",
-        blockListReady: "Name policy active and verified",
-        blockListError: "Failed to load restricted word list. Saving is disabled.",
-        currentNameLabel: "Current Active Name",
-        editNameBtn: "Edit Name",
-        inputLabel: "Full Name or Business Name",
-        inputPlaceholder: "Enter your full name or business name",
-        examplesLabel: "Examples:",
-        saveNameBtn: "Save Name",
-        updateNameBtn: "Update Name",
+        loading: "Verifying your session...",
+        pageHeading: "Profile & Business Name",
+        pageSubtitle: "Create or update your personal name or business name securely.",
+        verifiedBadge: "Worker Protected",
+        currentNameLabel: "Current Name",
+        editBtn: "Edit Name",
+        nameInputLabel: "Name",
+        placeholder: "Enter your full name or business name",
+        examplesHint: "Examples: Nazrul Islam, ABC Technology, Creative Digital Agency",
+        previewLabel: "Sanitized Name:",
+        saveBtn: "Save Name",
         savingBtn: "Saving...",
         cancelBtn: "Cancel",
-        okBtn: "Done",
-        restrictedHeader: "Name contains restricted words",
-        wordNotAllowed: "This word is not allowed.",
-        removeWordsInstruction: "Please remove these words and try again.",
-        nameAvailable: "This name is available and meets FeedKooz guidelines.",
-        emptyNameError: "Please enter a valid personal or business name.",
-        minLengthError: "Name must be at least 2 characters long.",
-        unchangedNameInfo: "This is already your current active name.",
-        successCreateTitle: "Name Created Successfully",
-        successUpdateTitle: "Name Updated Successfully",
-        successMsgPrefix: "Your FeedKooz name is now set to:",
-        saveErrorTitle: "Update Failed",
-        saveErrorMsg: "Could not save your name due to a network or permission error. Please try again.",
-        securityDisclosure: "Name validation checks every word against FeedKooz's restricted policy directly in your browser. Please note that without a backend server, client-side checks are paired with Firestore Security Rules to protect account ownership."
+        errMinChars: "Name must be at least 2 characters long.",
+        errMaxChars: "Name cannot exceed 80 characters.",
+        errEmptyOrSpace: "Please enter a valid name. Empty or space-only names are not allowed.",
+        errBlockedPrefix: "Name contains restricted words:",
+        errBlockedItemSuffix: "This word is not allowed.",
+        errGeneric: "Unable to process your request right now.",
+        successTitle: "Updated",
+        successUpdated: "Name updated successfully.",
+        successEmojiRemoved: "Emoji removed and name updated successfully.",
+        errorTitle: "Action Required",
+        okBtn: "OK",
+        closeBtn: "Close"
       },
       bangla: {
-        slogan: "আপনার ফিড, আপনার পৃথিবী",
-        verifyingAccount: "আপনার অ্যাকাউন্ট যাচাই করা হচ্ছে...",
-        pleaseWait: "অনুগ্রহ করে অপেক্ষা করুন, আপনার প্রোফাইল এবং নামের নীতিমালা লোড হচ্ছে।",
-        connectionErrorTitle: "প্রোফাইল তথ্য লোড করা সম্ভব হয়নি",
-        connectionErrorDesc: "Firestore থেকে তথ্য পড়ার সময় নেটওয়ার্ক বা পারমিশন ত্রুটি হয়েছে। অনুগ্রহ করে সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
-        retryBtn: "আবার চেষ্টা করুন",
-        manageNameTitle: "ব্যক্তিগত বা ব্যবসায়িক নাম",
-        manageNameSubtitle: "আপনার FeedKooz প্রোফাইল এবং পোস্টে প্রদর্শিত অফিসিয়াল নাম নির্ধারণ করুন।",
-        loadingBlockList: "নিষিদ্ধ শব্দের তালিকা লোড হচ্ছে...",
-        blockListReady: "নামের নীতিমালা সক্রিয় এবং যাচাইকৃত",
-        blockListError: "নিষিদ্ধ শব্দের তালিকা লোড হয়নি। নাম সংরক্ষণ বন্ধ রাখা হয়েছে।",
-        currentNameLabel: "বর্তমান সক্রিয় নাম",
-        editNameBtn: "নাম পরিবর্তন করুন",
-        inputLabel: "পূর্ণ নাম অথবা ব্যবসার নাম",
-        inputPlaceholder: "আপনার পূর্ণ নাম বা ব্যবসার নাম লিখুন",
-        examplesLabel: "উদাহরণ:",
-        saveNameBtn: "নাম সংরক্ষণ করুন",
-        updateNameBtn: "নাম আপডেট করুন",
+        loading: "আপনার সেশন যাচাই করা হচ্ছে...",
+        pageHeading: "ব্যক্তিগত ও বিজনেস নাম",
+        pageSubtitle: "আপনার Personal Name অথবা Business Name নিরাপদভাবে তৈরি বা পরিবর্তন করুন।",
+        verifiedBadge: "ওয়ার্কার সুরক্ষিত",
+        currentNameLabel: "বর্তমান নাম",
+        editBtn: "নাম পরিবর্তন করুন",
+        nameInputLabel: "নাম",
+        placeholder: "Enter your full name or business name",
+        examplesHint: "উদাহরণ: Nazrul Islam, ABC Technology, Creative Digital Agency",
+        previewLabel: "স্যানিটাইজড নাম:",
+        saveBtn: "নাম সংরক্ষণ করুন",
         savingBtn: "সংরক্ষণ হচ্ছে...",
-        cancelBtn: "বাতিল করুন",
+        cancelBtn: "বাতিল",
+        errMinChars: "নাম কমপক্ষে ২ অক্ষরের হতে হবে।",
+        errMaxChars: "নাম ৮০ অক্ষরের বেশি হতে পারবে না।",
+        errEmptyOrSpace: "অনুগ্রহ করে একটি বৈধ নাম লিখুন। খালি বা শুধু স্পেস গ্রহণযোগ্য নয়।",
+        errBlockedPrefix: "নামে নিষিদ্ধ শব্দ রয়েছে:",
+        errBlockedItemSuffix: "এই শব্দটি অনুমোদিত নয়।",
+        errGeneric: "এই মুহূর্তে অনুরোধটি সম্পন্ন করা যাচ্ছে না।",
+        successTitle: "সফল হয়েছে",
+        successUpdated: "নাম সফলভাবে আপডেট হয়েছে।",
+        successEmojiRemoved: "ইমোজি সরিয়ে নাম সফলভাবে আপডেট হয়েছে।",
+        errorTitle: "ত্রুটি",
         okBtn: "ঠিক আছে",
-        restrictedHeader: "নামের মধ্যে নিষিদ্ধ শব্দ পাওয়া গেছে",
-        wordNotAllowed: "এই শব্দটি অনুমোদিত নয়।",
-        removeWordsInstruction: "অনুগ্রহ করে এই শব্দগুলো সরিয়ে আবার চেষ্টা করুন।",
-        nameAvailable: "নামটি ব্যবহারযোগ্য এবং FeedKooz নীতিমালা অনুসরণ করেছে।",
-        emptyNameError: "অনুগ্রহ করে একটি সঠিক ব্যক্তিগত বা ব্যবসার নাম লিখুন।",
-        minLengthError: "নাম কমপক্ষে ২ অক্ষরের হতে হবে।",
-        unchangedNameInfo: "এটি ইতিমধ্যেই আপনার বর্তমান সক্রিয় নাম।",
-        successCreateTitle: "নাম সফলভাবে তৈরি হয়েছে",
-        successUpdateTitle: "নাম সফলভাবে আপডেট হয়েছে",
-        successMsgPrefix: "আপনার FeedKooz নাম এখন নির্ধারিত হয়েছে:",
-        saveErrorTitle: "আপডেট ব্যর্থ হয়েছে",
-        saveErrorMsg: "নেটওয়ার্ক বা পারমিশন ত্রুটির কারণে নাম সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
-        securityDisclosure: "নামের প্রতিটি শব্দ সরাসরি আপনার ব্রাউজারে FeedKooz-এর নিষিদ্ধ তালিকার সাথে যাচাই করা হয়। ব্যাকএন্ড সার্ভার ছাড়া ক্লায়েন্ট-সাইড যাচাইয়ের পাশাপাশি অ্যাকাউন্টের নিরাপত্তা নিশ্চিত করতে Firestore Security Rules ব্যবহৃত হয়েছে।"
+        closeBtn: "বন্ধ করুন"
       }
     };
 
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
     let currentLang = localStorage.getItem("language") === "bangla" ? "bangla" : "english";
-    if (!localStorage.getItem("language")) {
-      localStorage.setItem("language", "english");
-    }
+    let currentUser = null;
+    let existingName = "";
+    let hasExistingName = false;
+    let isSubmitting = false;
+
+    const els = {
+      langEnBtn: document.getElementById("langEnBtn"),
+      langBnBtn: document.getElementById("langBnBtn"),
+      loadingState: document.getElementById("loadingState"),
+      loadingText: document.getElementById("loadingText"),
+      nameManagementCard: document.getElementById("nameManagementCard"),
+      pageHeading: document.getElementById("pageHeading"),
+      pageSubtitle: document.getElementById("pageSubtitle"),
+      verifiedBadgeText: document.getElementById("verifiedBadgeText"),
+      existingNameSection: document.getElementById("existingNameSection"),
+      currentNameLabel: document.getElementById("currentNameLabel"),
+      currentNameValue: document.getElementById("currentNameValue"),
+      editNameBtn: document.getElementById("editNameBtn"),
+      editBtnText: document.getElementById("editBtnText"),
+      formPanel: document.getElementById("formPanel"),
+      nameForm: document.getElementById("nameForm"),
+      nameInputLabel: document.getElementById("nameInputLabel"),
+      charCounter: document.getElementById("charCounter"),
+      nameInput: document.getElementById("nameInput"),
+      examplesHint: document.getElementById("examplesHint"),
+      sanitizedPreviewBox: document.getElementById("sanitizedPreviewBox"),
+      previewLabelText: document.getElementById("previewLabelText"),
+      sanitizedPreviewValue: document.getElementById("sanitizedPreviewValue"),
+      validationFeedback: document.getElementById("validationFeedback"),
+      validationMessage: document.getElementById("validationMessage"),
+      blockedWordsList: document.getElementById("blockedWordsList"),
+      saveNameBtn: document.getElementById("saveNameBtn"),
+      saveBtnSpinner: document.getElementById("saveBtnSpinner"),
+      saveBtnText: document.getElementById("saveBtnText"),
+      cancelEditBtn: document.getElementById("cancelEditBtn"),
+      cancelBtnText: document.getElementById("cancelBtnText"),
+      successModal: document.getElementById("successModal"),
+      successModalTitle: document.getElementById("successModalTitle"),
+      successModalMessage: document.getElementById("successModalMessage"),
+      closeSuccessModalBtn: document.getElementById("closeSuccessModalBtn"),
+      errorModal: document.getElementById("errorModal"),
+      errorModalTitle: document.getElementById("errorModalTitle"),
+      errorModalMessage: document.getElementById("errorModalMessage"),
+      closeErrorModalBtn: document.getElementById("closeErrorModalBtn")
+    };
 
     function t(key) {
-      return TRANSLATIONS[currentLang][key] || TRANSLATIONS.english[key] || key;
+      return I18N[currentLang][key] || I18N.english[key] || key;
     }
 
     function applyLanguage(lang) {
@@ -898,566 +785,302 @@ const firebaseConfig = {
       localStorage.setItem("language", currentLang);
       document.documentElement.lang = currentLang === "bangla" ? "bn" : "en";
 
-      document.getElementById("btn-lang-en").classList.toggle("active", currentLang === "english");
-      document.getElementById("btn-lang-bn").classList.toggle("active", currentLang === "bangla");
+      els.langEnBtn.classList.toggle("active", currentLang === "english");
+      els.langBnBtn.classList.toggle("active", currentLang === "bangla");
 
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (TRANSLATIONS[currentLang][key]) {
-          el.textContent = TRANSLATIONS[currentLang][key];
+      els.loadingText.textContent = t("loading");
+      els.pageHeading.textContent = t("pageHeading");
+      els.pageSubtitle.textContent = t("pageSubtitle");
+      els.verifiedBadgeText.textContent = t("verifiedBadge");
+      els.currentNameLabel.textContent = t("currentNameLabel");
+      els.editBtnText.textContent = t("editBtn");
+      els.nameInputLabel.textContent = t("nameInputLabel");
+      els.nameInput.placeholder = t("placeholder");
+      els.examplesHint.textContent = t("examplesHint");
+      els.previewLabelText.textContent = t("previewLabel");
+      els.saveBtnText.textContent = isSubmitting ? t("savingBtn") : t("saveBtn");
+      els.cancelBtnText.textContent = t("cancelBtn");
+      els.successModalTitle.textContent = t("successTitle");
+      els.closeSuccessModalBtn.textContent = t("okBtn");
+      els.errorModalTitle.textContent = t("errorTitle");
+      els.closeErrorModalBtn.textContent = t("closeBtn");
+
+      updateCharCounter();
+    }
+
+    function updateCharCounter() {
+      const len = [...els.nameInput.value].length;
+      els.charCounter.textContent = `${len} / 80`;
+    }
+
+    function openModal(modalEl, message) {
+      if (modalEl === els.successModal) {
+        els.successModalMessage.textContent = message;
+      } else if (modalEl === els.errorModal) {
+        els.errorModalMessage.textContent = message;
+      }
+      modalEl.classList.add("open");
+    }
+
+    function closeModal(modalEl) {
+      modalEl.classList.remove("open");
+    }
+
+    function clearValidationFeedback() {
+      els.nameInput.classList.remove("invalid");
+      els.validationFeedback.classList.add("hidden");
+      els.validationMessage.textContent = "";
+      els.blockedWordsList.innerHTML = "";
+      els.blockedWordsList.classList.add("hidden");
+    }
+
+    function showInlineError(message, blockedWords = []) {
+      els.nameInput.classList.add("invalid");
+      els.validationFeedback.classList.remove("hidden");
+      els.validationMessage.textContent = message;
+      els.blockedWordsList.innerHTML = "";
+
+      if (Array.isArray(blockedWords) && blockedWords.length > 0) {
+        els.blockedWordsList.classList.remove("hidden");
+        for (const word of blockedWords) {
+          const li = document.createElement("li");
+          li.className = "blocked-item";
+
+          const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          icon.setAttribute("width", "15");
+          icon.setAttribute("height", "15");
+          icon.setAttribute("viewBox", "0 0 24 24");
+          icon.setAttribute("fill", "none");
+          icon.setAttribute("stroke", "currentColor");
+          icon.setAttribute("stroke-width", "2.2");
+          icon.setAttribute("stroke-linecap", "round");
+          icon.setAttribute("stroke-linejoin", "round");
+          icon.setAttribute("aria-hidden", "true");
+
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", "12");
+          circle.setAttribute("cy", "12");
+          circle.setAttribute("r", "10");
+          const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          line.setAttribute("x1", "12");
+          line.setAttribute("y1", "8");
+          line.setAttribute("x2", "12");
+          line.setAttribute("y2", "12");
+          const dot = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          dot.setAttribute("x1", "12");
+          dot.setAttribute("y1", "16");
+          dot.setAttribute("x2", "12.01");
+          dot.setAttribute("y2", "16");
+
+          icon.appendChild(circle);
+          icon.appendChild(line);
+          icon.appendChild(dot);
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = `${word} — ${t("errBlockedItemSuffix")}`;
+
+          li.appendChild(icon);
+          li.appendChild(textSpan);
+          els.blockedWordsList.appendChild(li);
         }
-      });
-
-      const nameInput = document.getElementById("name-input");
-      if (nameInput) {
-        nameInput.placeholder = t("inputPlaceholder");
-      }
-
-      updatePolicyBadgeUI();
-      updateSaveButtonLabel();
-
-      // Re-render live validation messages in the newly selected language
-      if (!document.getElementById("name-form").classList.contains("hidden")) {
-        runLiveValidation();
-      }
-    }
-
-    /* =========================================================================
-       2. APPLICATION STATE
-       ========================================================================= */
-    const state = {
-      user: null,
-      existingName: "",
-      isEditing: false,
-      isSubmitting: false,
-      blockListLoaded: false,
-      blockListError: false,
-      blockedWordsSet: new Set(),   // Single normalized tokens
-      blockedPhrasesSet: new Set()  // Multi-word normalized phrases
-    };
-
-    /* =========================================================================
-       3. TEXT NORMALIZATION & BLOCK COLLECTION INSPECTION
-       ========================================================================= */
-    function normalizeWord(word) {
-      return String(word)
-        .normalize("NFKC")
-        .trim()
-        .toLowerCase();
-    }
-
-    /**
-     * Strips leading/trailing punctuation while keeping internal apostrophes/hyphens intact,
-     * and splits on whitespace or punctuation boundaries so words like "(Admin)" or "Fake!" are caught,
-     * while substrings inside unrelated words (e.g., "administrator" vs "admin") are NOT falsely matched.
-     */
-    function extractNormalizedTokens(rawText) {
-      const normalized = String(rawText).normalize("NFKC").trim().toLowerCase();
-      if (!normalized) return [];
-
-      // Replace punctuation symbols (except internal word joiners) with spaces
-      const cleaned = normalized.replace(/[^\p{L}\p{N}\s]+/gu, " ");
-      return cleaned.split(/\s+/).filter(Boolean);
-    }
-
-    function normalizeFullPhrase(rawText) {
-      return extractNormalizedTokens(rawText).join(" ");
-    }
-
-    /**
-     * Inspects actual Firestore documents in the `block` collection dynamically without guessing field names.
-     * Supports single string fields, comma/newline separated strings, arrays of strings, or nested maps.
-     */
-    function extractBlockEntriesFromDocument(docData, docId) {
-      const extracted = [];
-      const ignoredMetaKeys = new Set(["createdat", "updatedat", "timestamp", "id", "uid", "by", "createdby"]);
-
-      function scanValue(val, keyName = "") {
-        const lowerKey = keyName.toLowerCase();
-        if (ignoredMetaKeys.has(lowerKey)) return;
-
-        if (typeof val === "string") {
-          const trimmed = val.trim();
-          if (trimmed) {
-            extracted.push(trimmed);
-          }
-        } else if (Array.isArray(val)) {
-          val.forEach((item) => scanValue(item, keyName));
-        } else if (val && typeof val === "object") {
-          // Skip Firestore Timestamp objects
-          if (typeof val.toDate === "function" || ("seconds" in val && "nanoseconds" in val)) {
-            return;
-          }
-          Object.entries(val).forEach(([k, v]) => scanValue(v, k));
-        }
-      }
-
-      if (docData && typeof docData === "object") {
-        scanValue(docData);
-      }
-
-      // Fallback: if document had no string fields, inspect docId if it is not an auto-generated 20-char ID
-      if (extracted.length === 0 && docId && !/^[A-Za-z0-9]{20}$/.test(docId)) {
-        extracted.push(docId);
-      }
-
-      return extracted;
-    }
-
-    async function loadBlockCollection() {
-      state.blockListLoaded = false;
-      state.blockListError = false;
-      state.blockedWordsSet.clear();
-      state.blockedPhrasesSet.clear();
-      updatePolicyBadgeUI();
-
-      try {
-        const blockColRef = collection(db, "block");
-        const snapshot = await getDocs(blockColRef);
-
-        snapshot.forEach((docSnap) => {
-          const rawEntries = extractBlockEntriesFromDocument(docSnap.data(), docSnap.id);
-
-          rawEntries.forEach((entry) => {
-            const phraseTokens = extractNormalizedTokens(entry);
-            if (phraseTokens.length === 1) {
-              state.blockedWordsSet.add(normalizeWord(phraseTokens[0]));
-            } else if (phraseTokens.length > 1) {
-              state.blockedPhrasesSet.add(phraseTokens.join(" "));
-            }
-          });
-        });
-
-        state.blockListLoaded = true;
-        state.blockListError = false;
-      } catch (err) {
-        console.error("Failed to read 'block' collection:", err);
-        state.blockListLoaded = false;
-        state.blockListError = true;
-      }
-
-      updatePolicyBadgeUI();
-      runLiveValidation();
-    }
-
-    /* =========================================================================
-       4. COMPLETE WORD & PHRASE VALIDATION ENGINE
-       ========================================================================= */
-    function findBlockedMatches(rawInput) {
-      const normalized = String(rawInput).normalize("NFKC").trim();
-      if (!normalized) return [];
-
-      // Split raw words preserving user's original casing for clear display in error items
-      const rawSegments = normalized.split(/\s+/);
-      const matchedItems = [];
-      const seenNormalized = new Set();
-
-      // 1. Check every individual word with strict word-boundary normalization
-      rawSegments.forEach((segment) => {
-        const subTokens = extractNormalizedTokens(segment);
-        subTokens.forEach((token) => {
-          const normToken = normalizeWord(token);
-          if (state.blockedWordsSet.has(normToken) && !seenNormalized.has(normToken)) {
-            seenNormalized.add(normToken);
-            // Display cleaned token preserving original capitalization
-            const displayWord = segment.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "") || segment;
-            matchedItems.push(displayWord);
-          }
-        });
-      });
-
-      // 2. Check stored multi-word phrases against normalized token sequence
-      const fullNormalizedTokens = extractNormalizedTokens(normalized);
-      const joinedNormalized = ` ${fullNormalizedTokens.join(" ")} `;
-
-      state.blockedPhrasesSet.forEach((phrase) => {
-        if (joinedNormalized.includes(` ${phrase} `) && !seenNormalized.has(phrase)) {
-          seenNormalized.add(phrase);
-          matchedItems.push(phrase);
-        }
-      });
-
-      return matchedItems;
-    }
-
-    function normalizeNameForStorage(rawInput) {
-      return String(rawInput)
-        .normalize("NFKC")
-        .trim()
-        .replace(/\s+/g, " ");
-    }
-
-    /* =========================================================================
-       5. UI RENDERING & LIVE VALIDATION
-       ========================================================================= */
-    const ui = {
-      loadingState: document.getElementById("loading-state"),
-      fatalErrorState: document.getElementById("fatal-error-state"),
-      managementCard: document.getElementById("management-card"),
-      policyBadge: document.getElementById("policy-badge"),
-      policyBadgeText: document.getElementById("policy-badge-text"),
-      viewModeSection: document.getElementById("view-mode-section"),
-      displayCurrentName: document.getElementById("display-current-name"),
-      btnEnterEdit: document.getElementById("btn-enter-edit"),
-      nameForm: document.getElementById("name-form"),
-      nameInput: document.getElementById("name-input"),
-      validationPanel: document.getElementById("validation-panel"),
-      btnSaveName: document.getElementById("btn-save-name"),
-      saveBtnText: document.getElementById("save-btn-text"),
-      btnCancelEdit: document.getElementById("btn-cancel-edit"),
-      modal: document.getElementById("custom-modal"),
-      modalIcon: document.getElementById("modal-icon-container"),
-      modalTitle: document.getElementById("modal-title"),
-      modalMessage: document.getElementById("modal-message")
-    };
-
-    function updatePolicyBadgeUI() {
-      ui.policyBadge.classList.remove("loading", "ready", "error");
-      if (state.blockListError) {
-        ui.policyBadge.classList.add("error");
-        ui.policyBadgeText.textContent = t("blockListError");
-      } else if (state.blockListLoaded) {
-        ui.policyBadge.classList.add("ready");
-        ui.policyBadgeText.textContent = t("blockListReady");
       } else {
-        ui.policyBadge.classList.add("loading");
-        ui.policyBadgeText.textContent = t("loadingBlockList");
+        els.blockedWordsList.classList.add("hidden");
       }
     }
 
-    function updateSaveButtonLabel() {
-      if (state.isSubmitting) {
-        ui.saveBtnText.textContent = t("savingBtn");
+    function setSanitizedPreview(previewText) {
+      if (typeof previewText === "string" && previewText.trim().length > 0) {
+        els.sanitizedPreviewValue.textContent = previewText.trim();
+        els.sanitizedPreviewBox.classList.remove("hidden");
       } else {
-        ui.saveBtnText.textContent = state.existingName ? t("updateNameBtn") : t("saveNameBtn");
+        els.sanitizedPreviewValue.textContent = "";
+        els.sanitizedPreviewBox.classList.add("hidden");
       }
     }
 
-    function renderMode() {
-      if (state.existingName && !state.isEditing) {
-        ui.displayCurrentName.textContent = state.existingName;
-        ui.viewModeSection.classList.remove("hidden");
-        ui.nameForm.classList.add("hidden");
+    function setSubmitting(state) {
+      isSubmitting = state;
+      els.saveNameBtn.disabled = state;
+      els.cancelEditBtn.disabled = state;
+      els.editNameBtn.disabled = state;
+      els.nameInput.disabled = state;
+      els.saveBtnSpinner.classList.toggle("hidden", !state);
+      els.saveBtnText.textContent = state ? t("savingBtn") : t("saveBtn");
+    }
+
+    function renderNameState(nameVal) {
+      const cleanExisting = typeof nameVal === "string" ? nameVal.trim() : "";
+      hasExistingName = cleanExisting.length > 0;
+      existingName = cleanExisting;
+
+      els.loadingState.classList.add("hidden");
+      els.nameManagementCard.classList.remove("hidden");
+      clearValidationFeedback();
+      setSanitizedPreview("");
+
+      if (hasExistingName) {
+        els.existingNameSection.classList.remove("hidden");
+        els.currentNameValue.textContent = existingName;
+        els.formPanel.classList.remove("open");
+        els.cancelEditBtn.classList.add("hidden");
       } else {
-        ui.viewModeSection.classList.add("hidden");
-        ui.nameForm.classList.remove("hidden");
-        ui.btnCancelEdit.classList.toggle("hidden", !state.existingName);
-        updateSaveButtonLabel();
-        runLiveValidation();
+        els.existingNameSection.classList.add("hidden");
+        els.nameInput.value = "";
+        updateCharCounter();
+        els.cancelEditBtn.classList.add("hidden");
+        els.formPanel.classList.add("open");
       }
     }
 
-    function escapeHTML(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function runLiveValidation() {
-      const rawValue = ui.nameInput.value;
-      const cleanedValue = normalizeNameForStorage(rawValue);
-
-      ui.nameInput.classList.remove("has-error", "is-valid");
-      ui.validationPanel.innerHTML = "";
-      ui.validationPanel.classList.add("hidden");
-
-      // Block list must be successfully loaded before allowing save
-      if (!state.blockListLoaded || state.blockListError) {
-        ui.btnSaveName.disabled = true;
+    function validateClientSideInput(rawValue) {
+      if (!rawValue || rawValue.trim().length === 0) {
+        showInlineError(t("errEmptyOrSpace"));
         return false;
       }
-
-      if (!cleanedValue) {
-        ui.btnSaveName.disabled = true;
+      const len = [...rawValue.trim()].length;
+      if (len < 2) {
+        showInlineError(t("errMinChars"));
         return false;
       }
-
-      if (cleanedValue.length < 2) {
-        ui.nameInput.classList.add("has-error");
-        ui.validationPanel.classList.remove("hidden");
-        ui.validationPanel.innerHTML = `
-          <div class="blocked-container" role="alert">
-            <div class="blocked-header">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              <span>${escapeHTML(t("minLengthError"))}</span>
-            </div>
-          </div>
-        `;
-        ui.btnSaveName.disabled = true;
+      if (len > 80) {
+        showInlineError(t("errMaxChars"));
         return false;
       }
-
-      // Check every word and phrase against loaded block collection
-      const blockedMatches = findBlockedMatches(cleanedValue);
-
-      if (blockedMatches.length > 0) {
-        ui.nameInput.classList.add("has-error");
-        ui.validationPanel.classList.remove("hidden");
-
-        const itemsHTML = blockedMatches
-          .map(
-            (badWord) => `
-            <div class="blocked-item">
-              <span class="blocked-word-badge">${escapeHTML(badWord)}</span>
-              <span class="blocked-item-msg">${escapeHTML(t("wordNotAllowed"))}</span>
-            </div>
-          `
-          )
-          .join("");
-
-        ui.validationPanel.innerHTML = `
-          <div class="blocked-container" role="alert">
-            <div class="blocked-header">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-              <span>${escapeHTML(t("restrictedHeader"))}</span>
-            </div>
-            <div class="blocked-list">${itemsHTML}</div>
-            <div class="blocked-footer">${escapeHTML(t("removeWordsInstruction"))}</div>
-          </div>
-        `;
-        ui.btnSaveName.disabled = true;
-        return false;
-      }
-
-      // Check if unchanged in edit mode
-      if (state.existingName && cleanedValue === state.existingName) {
-        ui.validationPanel.classList.remove("hidden");
-        ui.validationPanel.innerHTML = `
-          <div class="valid-banner" style="background: var(--bg-page); border-color: var(--border-color); color: var(--text-secondary);">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            <span>${escapeHTML(t("unchangedNameInfo"))}</span>
-          </div>
-        `;
-        ui.btnSaveName.disabled = true;
-        return false;
-      }
-
-      // Valid & Allowed Name
-      ui.nameInput.classList.add("is-valid");
-      ui.validationPanel.classList.remove("hidden");
-      ui.validationPanel.innerHTML = `
-        <div class="valid-banner">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-          <span>${escapeHTML(t("nameAvailable"))}</span>
-        </div>
-      `;
-      ui.btnSaveName.disabled = state.isSubmitting;
       return true;
     }
 
-    /* =========================================================================
-       6. CUSTOM MODAL CONTROLLER
-       ========================================================================= */
-    function showModal(type, title, message) {
-      ui.modalIcon.className = `modal-icon ${type}`;
-      if (type === "success") {
-        ui.modalIcon.innerHTML = `
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        `;
-      } else {
-        ui.modalIcon.innerHTML = `
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="15" y1="9" x2="9" y2="15"></line>
-            <line x1="9" y1="9" x2="15" y2="15"></line>
-          </svg>
-        `;
-      }
-      ui.modalTitle.textContent = title;
-      ui.modalMessage.textContent = message;
-      ui.modal.classList.add("open");
-    }
+    els.langEnBtn.addEventListener("click", () => applyLanguage("english"));
+    els.langBnBtn.addEventListener("click", () => applyLanguage("bangla"));
 
-    function hideModal() {
-      ui.modal.classList.remove("open");
-    }
+    els.editNameBtn.addEventListener("click", () => {
+      clearValidationFeedback();
+      setSanitizedPreview("");
+      els.nameInput.value = existingName;
+      updateCharCounter();
+      els.cancelEditBtn.classList.remove("hidden");
+      els.formPanel.classList.add("open");
+      els.nameInput.focus();
+    });
 
-    /* =========================================================================
-       7. SAVE & UPDATE HANDLER (Strict Validation + Duplicate Submit Guard)
-       ========================================================================= */
-    async function handleSaveSubmit(event) {
+    els.cancelEditBtn.addEventListener("click", () => {
+      clearValidationFeedback();
+      setSanitizedPreview("");
+      els.nameInput.value = existingName;
+      updateCharCounter();
+      els.formPanel.classList.remove("open");
+    });
+
+    els.nameInput.addEventListener("input", () => {
+      updateCharCounter();
+      clearValidationFeedback();
+      setSanitizedPreview("");
+    });
+
+    els.nameForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (isSubmitting || !currentUser) return;
 
-      if (state.isSubmitting) return;
-      if (!state.user || !state.user.emailVerified) return;
-      if (!state.blockListLoaded || state.blockListError) return;
+      clearValidationFeedback();
+      setSanitizedPreview("");
 
-      const normalizedName = normalizeNameForStorage(ui.nameInput.value);
-      const isValid = runLiveValidation();
-      if (!isValid || !normalizedName) return;
-
-      // Double-check block matches right before network call
-      if (findBlockedMatches(normalizedName).length > 0) {
-        runLiveValidation();
+      const rawInput = els.nameInput.value;
+      if (!validateClientSideInput(rawInput)) {
         return;
       }
 
-      const wasUpdate = Boolean(state.existingName);
-
+      setSubmitting(true);
       try {
-        state.isSubmitting = true;
-        ui.btnSaveName.disabled = true;
-        ui.btnCancelEdit.disabled = true;
-        updateSaveButtonLabel();
-
-        const userRef = doc(db, "users", state.user.uid);
-        await updateDoc(userRef, {
-          name: normalizedName
+        const idToken = await currentUser.getIdToken(true);
+        const response = await fetch(WORKER_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${idToken}`
+          },
+          body: JSON.stringify({ name: rawInput })
         });
 
-        state.existingName = normalizedName;
-        state.isEditing = false;
-        renderMode();
+        const data = await response.json().catch(() => ({}));
 
-        showModal(
-          "success",
-          wasUpdate ? t("successUpdateTitle") : t("successCreateTitle"),
-          `${t("successMsgPrefix")} "${normalizedName}"`
-        );
-      } catch (error) {
-        console.error("Error updating user name:", error);
-        showModal("error", t("saveErrorTitle"), t("saveErrorMsg"));
+        if (typeof data.sanitizedName === "string") {
+          setSanitizedPreview(data.sanitizedName);
+        }
+
+        if (response.ok && data.success) {
+          const finalName = typeof data.name === "string" ? data.name : data.sanitizedName || rawInput.trim();
+          renderNameState(finalName);
+          openModal(
+            els.successModal,
+            data.removedEmoji ? t("successEmojiRemoved") : t("successUpdated")
+          );
+        } else if (data.code === "BLOCKED_WORDS" && Array.isArray(data.blockedWords)) {
+          showInlineError(t("errBlockedPrefix"), data.blockedWords);
+          openModal(els.errorModal, data.message || t("errBlockedPrefix"));
+        } else {
+          const errMsg = data.message || t("errGeneric");
+          showInlineError(errMsg);
+          openModal(els.errorModal, errMsg);
+        }
+      } catch {
+        showInlineError(t("errGeneric"));
+        openModal(els.errorModal, t("errGeneric"));
       } finally {
-        state.isSubmitting = false;
-        ui.btnCancelEdit.disabled = false;
-        updateSaveButtonLabel();
-        runLiveValidation();
+        setSubmitting(false);
       }
-    }
+    });
 
-    /* =========================================================================
-       8. AUTHENTICATION & FIRESTORE USER GUARD
-       ========================================================================= */
-    async function verifyUserAndInitialize(firebaseUser) {
-      ui.loadingState.classList.remove("hidden");
-      ui.fatalErrorState.classList.add("hidden");
-      ui.managementCard.classList.add("hidden");
+    els.closeSuccessModalBtn.addEventListener("click", () => closeModal(els.successModal));
+    els.closeErrorModalBtn.addEventListener("click", () => closeModal(els.errorModal));
+    els.successModal.addEventListener("click", (e) => {
+      if (e.target === els.successModal) closeModal(els.successModal);
+    });
+    els.errorModal.addEventListener("click", (e) => {
+      if (e.target === els.errorModal) closeModal(els.errorModal);
+    });
 
-      // 1. Check Login
-      if (!firebaseUser) {
+    applyLanguage(currentLang);
+
+    // Strict Auth & Profile Guard on Page Load
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
         window.location.replace("/login");
         return;
       }
 
-      // 2. Check Email Verification
-      if (!firebaseUser.emailVerified) {
+      currentUser = user;
+
+      // Read users/{uid} document first; never assume missing doc on Firestore read error
+      let userSnap;
+      try {
+        const userRef = doc(db, "users", user.uid);
+        userSnap = await getDoc(userRef);
+      } catch {
+        els.loadingState.classList.remove("hidden");
+        els.nameManagementCard.classList.add("hidden");
+        els.loadingText.textContent = t("errGeneric");
+        openModal(els.errorModal, t("errGeneric"));
+        return;
+      }
+
+      if (!userSnap.exists()) {
         window.location.replace("/signup1");
         return;
       }
 
-      try {
-        // 3. Check users/{uid} Document
-        const userDocRef = doc(db, "users", firebaseUser.uid);
-        const userSnap = await getDoc(userDocRef);
+      const userData = userSnap.data() || {};
 
-        if (!userSnap.exists()) {
-          window.location.replace("/signup1");
-          return;
-        }
-
-        const userData = userSnap.data() || {};
-
-        // 4. Check Suspension Status
-        if (userData.suspended === true) {
-          window.location.replace("/suspend");
-          return;
-        }
-
-        // Everything verified — show page and load block collection
-        state.user = firebaseUser;
-        state.existingName = typeof userData.name === "string" ? userData.name.trim() : "";
-        state.isEditing = !state.existingName;
-
-        if (state.existingName) {
-          ui.nameInput.value = state.existingName;
-        }
-
-        ui.loadingState.classList.add("hidden");
-        ui.managementCard.classList.remove("hidden");
-        renderMode();
-
-        await loadBlockCollection();
-      } catch (firestoreErr) {
-        // Do NOT wrongly redirect on Firestore read errors
-        console.error("Firestore read error during user verification:", firestoreErr);
-        ui.loadingState.classList.add("hidden");
-        ui.fatalErrorState.classList.remove("hidden");
+      if (userData.suspended === true) {
+        window.location.replace("/suspend");
+        return;
       }
-    }
 
-    /* =========================================================================
-       9. EVENT LISTENERS & INITIALIZATION
-       ========================================================================= */
-    document.getElementById("btn-lang-en").addEventListener("click", () => applyLanguage("english"));
-    document.getElementById("btn-lang-bn").addEventListener("click", () => applyLanguage("bangla"));
-
-    ui.btnEnterEdit.addEventListener("click", () => {
-      state.isEditing = true;
-      ui.nameInput.value = state.existingName;
-      renderMode();
-      ui.nameInput.focus();
-      ui.nameInput.setSelectionRange(ui.nameInput.value.length, ui.nameInput.value.length);
-    });
-
-    ui.btnCancelEdit.addEventListener("click", () => {
-      state.isEditing = false;
-      ui.nameInput.value = state.existingName;
-      renderMode();
-    });
-
-    // Debounced live validation while typing
-    let validationTimer = null;
-    ui.nameInput.addEventListener("input", () => {
-      clearTimeout(validationTimer);
-      validationTimer = setTimeout(() => {
-        runLiveValidation();
-      }, 120);
-    });
-
-    // Example chips quick-fill
-    document.querySelectorAll(".example-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        ui.nameInput.value = chip.getAttribute("data-example");
-        ui.nameInput.focus();
-        runLiveValidation();
-      });
-    });
-
-    ui.nameForm.addEventListener("submit", handleSaveSubmit);
-    document.getElementById("btn-close-modal").addEventListener("click", hideModal);
-    ui.modal.addEventListener("click", (e) => {
-      if (e.target === ui.modal) hideModal();
-    });
-
-    document.getElementById("btn-retry-init").addEventListener("click", () => {
-      if (auth.currentUser) {
-        verifyUserAndInitialize(auth.currentUser);
-      } else {
-        window.location.reload();
+      await user.reload();
+      if (!auth.currentUser || !auth.currentUser.emailVerified) {
+        window.location.replace("/signup1");
+        return;
       }
-    });
 
-    // Apply initial language & start Auth Listener
-    applyLanguage(currentLang);
-    onAuthStateChanged(auth, (user) => {
-      verifyUserAndInitialize(user);
+      renderNameState(userData.name || "");
     });
   </script>
 </body>
