@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Bio / About Settings | FeedKooz — Your Feed, Your World</title>
+  <meta name="description" content="Manage and update your FeedKooz profile bio and personal description. Express yourself to the FeedKooz community." />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+
+  <!-- Google Fonts: Inter & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #2705BE;
+      --primary-hover: #1E0396;
+      --primary-light: rgba(39, 5, 190, 0.08);
+      --primary-ring: rgba(39, 5, 190, 0.22);
+      --bg-page: #F6F7FB;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1F3F9;
+      --text-main: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 4px 20px -2px rgba(17, 24, 39, 0.06), 0 1px 3px rgba(17, 24, 39, 0.04);
+      --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+      --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Fullscreen Initial Auth Guard Loader */
+    .auth-loader-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-page);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .auth-loader-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 3.5px solid var(--primary-light);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    .spinner-sm {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-logo-img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-fallback-badge {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 22px;
+      background-color: var(--border-color);
+    }
+
+    .page-title-badge {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Language Switcher */
+    .lang-switch-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(39, 5, 190, 0.25);
+    }
+
+    .lang-btn:not(.active):hover {
+      color: var(--text-main);
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      flex: 1;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 48px;
+      display: none;
+    }
+
+    .main-wrapper.visible {
+      display: block;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .content-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        align-items: start;
+      }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 30px;
+      }
+    }
+
+    .card-header {
+      margin-bottom: 22px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.015em;
+    }
+
+    .card-description {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Existing Bio Display Mode */
+    .existing-bio-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .existing-bio-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .existing-bio-content {
+      font-size: 0.98rem;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.65;
+    }
+
+    /* Form & Textarea */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bio-textarea {
+      width: 100%;
+      min-height: 165px;
+      padding: 15px 16px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      resize: vertical;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .bio-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .bio-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-ring);
+    }
+
+    .bio-textarea.limit-reached {
+      border-color: var(--warning);
+    }
+
+    .bio-textarea.limit-reached:focus {
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.18);
+    }
+
+    /* Counter Bar */
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .char-counter {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      transition: var(--transition);
+    }
+
+    .char-counter.warning {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .char-counter.maxed {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .remaining-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Action Buttons */
+    .action-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(39, 5, 190, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #D1D5DB;
+    }
+
+    /* Live Preview Card */
+    .preview-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .preview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .profile-mock {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .profile-cover {
+      height: 68px;
+      background: linear-gradient(135deg, #2705BE 0%, #4E2CE8 100%);
+    }
+
+    .profile-body {
+      padding: 0 20px 22px;
+    }
+
+    .profile-avatar-wrap {
+      margin-top: -28px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .profile-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+
+    .profile-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .profile-handle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .preview-about-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .preview-bio-text {
+      font-size: 0.94rem;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      line-height: 1.65;
+      min-height: 48px;
+    }
+
+    .preview-bio-text.empty-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+      background: var(--bg-card);
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px 24px;
+      box-shadow: var(--shadow-modal);
+      text-align: center;
+      transform: scale(0.95);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-icon.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .modal-icon.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .modal-message {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    .modal-btn {
+      width: 100%;
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: calc(100vw - 48px);
+    }
+
+    .toast-item {
+      background: #111827;
+      color: #FFFFFF;
+      padding: 13px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      animation: slideInRight 0.25s ease;
+    }
+
+    .toast-item.toast-success {
+      border-left: 4px solid #10B981;
+    }
+
+    .toast-item.toast-error {
+      border-left: 4px solid #EF4444;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Utility */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Initial Auth & Firestore Verification Overlay -->
+  <div id="authLoader" class="auth-loader-overlay" role="status" aria-live="polite">
+    <div class="spinner"></div>
+    <p id="loaderText" style="font-size: 0.92rem; font-weight: 500; color: var(--text-secondary);">Verifying your FeedKooz session...</p>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a href="/" class="brand-logo-link" aria-label="FeedKooz Home">
+          <img
+            src="images/logo.png"
+            alt="FeedKooz Logo"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='inline-flex';"
+          />
+          <span id="brandFallback" class="brand-fallback-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+              <path d="M2 17l10 5 10-5"></path>
+              <path d="M2 12l10 5 10-5"></path>
+            </svg>
+            FeedKooz
+          </span>
+        </a>
+        <span class="header-divider" aria-hidden="true"></span>
+        <h1 class="page-title-badge" data-i18n="pageTitle">Bio / About</h1>
+      </div>
+
+      <!-- Language Switcher -->
+      <div class="lang-switch-group" role="group" aria-label="Language Switcher">
+        <button type="button" id="btnLangEn" class="lang-btn active" data-lang="english">English</button>
+        <button type="button" id="btnLangBn" class="lang-btn" data-lang="bangla">বাংলা</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="mainWorkspace" class="main-wrapper">
+    <div class="content-grid">
+
+      <!-- Left Column: Bio Editor / Viewer Card -->
+      <section class="card" aria-labelledby="bioCardHeading">
+        <div class="card-header">
+          <div class="card-title-row">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <h2 id="bioCardHeading" class="card-heading" data-i18n="cardHeading">Tell People About Yourself</h2>
+          </div>
+          <p class="card-description" data-i18n="cardDescription">
+            Write something about yourself, your interests, your work, or your business. Let the FeedKooz community know you better.
+          </p>
+        </div>
+
+        <!-- Case 1: Existing Bio Display View -->
+        <div id="existingBioSection" class="hidden">
+          <div class="existing-bio-box">
+            <div class="existing-bio-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span data-i18n="currentBioLabel">Current Profile Bio</span>
+            </div>
+            <div id="existingBioText" class="existing-bio-content"></div>
+          </div>
+
+          <button type="button" id="btnEditBio" class="btn btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span data-i18n="editBioBtn">Edit Bio</span>
+          </button>
+        </div>
+
+        <!-- Case 2 & Edit Mode: Bio Editor Form -->
+        <form id="bioEditorForm" class="hidden" novalidate>
+          <div class="form-group">
+            <label for="bioTextarea" class="form-label">
+              <span data-i18n="writeBioLabel">Write Your Bio</span>
+            </label>
+            <textarea
+              id="bioTextarea"
+              class="bio-textarea"
+              rows="6"
+              placeholder="Write something about yourself..."
+              aria-describedby="charCounterText remainingHintText"
+            ></textarea>
+
+            <div class="counter-row">
+              <span id="charCounterText" class="char-counter" aria-live="polite">0 / 500 characters</span>
+              <span id="remainingHintText" class="remaining-hint">500 Characters Remaining</span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button type="submit" id="btnSaveBio" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span id="saveBtnLabel" data-i18n="saveBioBtn">Save Bio</span>
+            </button>
+
+            <button type="button" id="btnCancelEdit" class="btn btn-secondary hidden">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              <span data-i18n="cancelBtn">Cancel</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Live Profile Bio Preview -->
+      <aside class="card" aria-labelledby="livePreviewHeading">
+        <div class="preview-header">
+          <h3 id="livePreviewHeading" style="font-size: 1rem; font-weight: 700;" data-i18n="livePreviewTitle">Live Profile Preview</h3>
+          <span class="preview-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-i18n="realTimeBadge">Real-time</span>
+          </span>
+        </div>
+
+        <div class="profile-mock">
+          <div class="profile-cover" aria-hidden="true"></div>
+          <div class="profile-body">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </div>
+            </div>
+
+            <div id="previewDisplayName" class="profile-name">FeedKooz Member</div>
+            <div id="previewUserEmail" class="profile-handle">@feedkooz</div>
+
+            <div class="preview-about-title" data-i18n="aboutSectionLabel">About</div>
+            <div id="liveBioPreviewText" class="preview-bio-text empty-placeholder">
+              Your bio preview will appear here as you type...
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <span>FeedKooz &mdash; Your Feed, Your World</span>
+  </footer>
+
+  <!-- Custom Feedback Modal -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+    <div class="modal-box">
+      <div id="modalIconWrap" class="modal-icon success" aria-hidden="true"></div>
+      <h3 id="modalTitle" class="modal-title">Success</h3>
+      <p id="modalMessage" class="modal-message">Bio Updated Successfully</p>
+      <button type="button" id="modalCloseBtn" class="btn btn-primary modal-btn" data-i18n="modalOkBtn">Continue</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Firebase SDK (Modular v10) & Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+   const firebaseConfig = {
+  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+  authDomain: "feedkooz1.firebaseapp.com",
+  projectId: "feedkooz1",
+  storageBucket: "feedkooz1.firebasestorage.app",
+  messagingSenderId: "827914155299",
+  appId: "1:827914155299:web:0e941a50f7e25de46a8896",
+  measurementId: "G-K4G6VGBSR0"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // =========================================================================
+    // 2. BILINGUAL DICTIONARY (English Default & Bangla)
+    // =========================================================================
+    const MAX_BIO_CHARS = 500;
+
+    const translations = {
+      english: {
+        pageTitle: "Bio / About",
+        loaderText: "Verifying your FeedKooz session...",
+        cardHeading: "Tell People About Yourself",
+        cardDescription: "Write something about yourself, your interests, your work, or your business. Let the FeedKooz community know you better.",
+        currentBioLabel: "Current Profile Bio",
+        editBioBtn: "Edit Bio",
+        writeBioLabel: "Write Your Bio",
+        textareaPlaceholder: "Write something about yourself...",
+        saveBioBtn: "Save Bio",
+        saveChangesBtn: "Save Changes",
+        savingBtn: "Saving...",
+        cancelBtn: "Cancel",
+        livePreviewTitle: "Live Profile Preview",
+        realTimeBadge: "Real-time",
+        aboutSectionLabel: "About",
+        previewPlaceholder: "Your bio preview will appear here as you type...",
+        charactersUnit: "characters",
+        charactersRemaining: "Characters Remaining",
+        modalOkBtn: "Continue",
+        successTitle: "Bio Updated Successfully",
+        successCreateMsg: "Your profile bio has been created and saved to your FeedKooz profile.",
+        successUpdateMsg: "Your profile bio changes have been saved successfully.",
+        errorTitle: "Action Required",
+        errEmptyBio: "Please write at least 1 character before saving. Spaces alone are not allowed.",
+        errTooLong: "Bio cannot exceed 500 characters.",
+        errPermission: "Permission denied. You can only update your own profile bio.",
+        errNetworkOrRead: "Unable to connect to FeedKooz servers. Please check your internet connection and retry.",
+        errSaveFailed: "Failed to save your bio. Please try again.",
+        toastSaved: "Bio Updated Successfully",
+        toastLimitReached: "Maximum 500 characters limit reached."
+      },
+      bangla: {
+        pageTitle: "বায়ো / পরিচিতি",
+        loaderText: "আপনার FeedKooz অ্যাকাউন্ট যাচাই করা হচ্ছে...",
+        cardHeading: "নিজের সম্পর্কে মানুষকে জানান",
+        cardDescription: "আপনার নিজের সম্পর্কে, আপনার আগ্রহ, কাজ বা ব্যবসা সম্পর্কে কিছু লিখুন। FeedKooz কমিউনিটিকে আপনাকে আরও ভালোভাবে জানতে দিন।",
+        currentBioLabel: "বর্তমান প্রোফাইল বায়ো",
+        editBioBtn: "বায়ো এডিট করুন",
+        writeBioLabel: "আপনার পরিচিতি লিখুন",
+        textareaPlaceholder: "আপনার নিজের সম্পর্কে কিছু লিখুন...",
+        saveBioBtn: "বায়ো সংরক্ষণ করুন",
+        saveChangesBtn: "পরিবর্তন সংরক্ষণ করুন",
+        savingBtn: "সংরক্ষণ হচ্ছে...",
+        cancelBtn: "বাতিল করুন",
+        livePreviewTitle: "লাইভ প্রোফাইল প্রিভিউ",
+        realTimeBadge: "রিয়েল-টাইম",
+        aboutSectionLabel: "পরিচিতি",
+        previewPlaceholder: "আপনি লিখতে শুরু করলে এখানে আপনার বায়োর প্রিভিউ দেখা যাবে...",
+        charactersUnit: "অক্ষর",
+        charactersRemaining: "অবশিষ্ট অক্ষর",
+        modalOkBtn: "ঠিক আছে",
+        successTitle: "বায়ো সফলভাবে আপডেট হয়েছে",
+        successCreateMsg: "আপনার প্রোফাইল বায়ো সফলভাবে তৈরি এবং সংরক্ষণ করা হয়েছে।",
+        successUpdateMsg: "আপনার বায়োর পরিবর্তনগুলো সফলভাবে সংরক্ষণ করা হয়েছে।",
+        errorTitle: "ত্রুটি ঘটেছে",
+        errEmptyBio: "সংরক্ষণ করার আগে কমপক্ষে ১টি অক্ষর লিখুন। শুধুমাত্র স্পেস গ্রহণযোগ্য নয়।",
+        errTooLong: "বায়ো সর্বোচ্চ ৫০০ অক্ষরের মধ্যে হতে হবে।",
+        errPermission: "অনুমতি নেই। আপনি শুধুমাত্র আপনার নিজের বায়ো পরিবর্তন করতে পারবেন।",
+        errNetworkOrRead: "সার্ভারের সাথে সংযোগ স্থাপন করা যাচ্ছে না। দয়া করে ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+        errSaveFailed: "বায়ো সংরক্ষণ করা সম্ভব হয়নি। দয়া করে আবার চেষ্টা করুন।",
+        toastSaved: "বায়ো সফলভাবে আপডেট হয়েছে",
+        toastLimitReached: "সর্বোচ্চ ৫০০ অক্ষরের সীমা পূর্ণ হয়েছে।"
+      }
+    };
+
+    // =========================================================================
+    // 3. APPLICATION STATE & DOM REFERENCES
+    // =========================================================================
+    let currentLang = localStorage.getItem("language") === "bangla" ? "bangla" : "english";
+    let currentUser = null;
+    let savedBio = "";
+    let hasExistingBio = false;
+    let isEditingMode = false;
+    let isSaving = false;
+
+    const authLoader = document.getElementById("authLoader");
+    const loaderText = document.getElementById("loaderText");
+    const mainWorkspace = document.getElementById("mainWorkspace");
+
+    const btnLangEn = document.getElementById("btnLangEn");
+    const btnLangBn = document.getElementById("btnLangBn");
+
+    const existingBioSection = document.getElementById("existingBioSection");
+    const existingBioText = document.getElementById("existingBioText");
+    const btnEditBio = document.getElementById("btnEditBio");
+
+    const bioEditorForm = document.getElementById("bioEditorForm");
+    const bioTextarea = document.getElementById("bioTextarea");
+    const charCounterText = document.getElementById("charCounterText");
+    const remainingHintText = document.getElementById("remainingHintText");
+    const btnSaveBio = document.getElementById("btnSaveBio");
+    const saveBtnLabel = document.getElementById("saveBtnLabel");
+    const btnCancelEdit = document.getElementById("btnCancelEdit");
+
+    const previewDisplayName = document.getElementById("previewDisplayName");
+    const previewUserEmail = document.getElementById("previewUserEmail");
+    const liveBioPreviewText = document.getElementById("liveBioPreviewText");
+
+    const customModal = document.getElementById("customModal");
+    const modalIconWrap = document.getElementById("modalIconWrap");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMessage = document.getElementById("modalMessage");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const toastContainer = document.getElementById("toastContainer");
+
+    // =========================================================================
+    // 4. UNICODE CODE POINT UTILITIES (Accurate Bangla & Multi-script Counting)
+    // =========================================================================
+    function getUnicodeLength(str) {
+      return Array.from(str).length;
+    }
+
+    function truncateToUnicodeLimit(str, maxLen) {
+      const codePoints = Array.from(str);
+      if (codePoints.length <= maxLen) return str;
+      return codePoints.slice(0, maxLen).join("");
+    }
+
+    // =========================================================================
+    // 5. LANGUAGE & UI TRANSLATION ENGINE
+    // =========================================================================
+    function t(key) {
+      return translations[currentLang][key] || translations.english[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "bangla" ? "bangla" : "english";
+      localStorage.setItem("language", currentLang);
+      document.documentElement.lang = currentLang === "bangla" ? "bn" : "en";
+
+      btnLangEn.classList.toggle("active", currentLang === "english");
+      btnLangBn.classList.toggle("active", currentLang === "bangla");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key && translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
+      });
+
+      loaderText.textContent = t("loaderText");
+      bioTextarea.placeholder = t("textareaPlaceholder");
+
+      // Update Save button label contextually
+      if (!isSaving) {
+        saveBtnLabel.textContent = hasExistingBio ? t("saveChangesBtn") : t("saveBioBtn");
+      }
+
+      // Refresh counter and preview placeholder
+      updateCharacterCounterAndPreview();
+    }
+
+    btnLangEn.addEventListener("click", () => applyLanguage("english"));
+    btnLangBn.addEventListener("click", () => applyLanguage("bangla"));
+
+    // =========================================================================
+    // 6. CUSTOM MODAL & TOAST SYSTEM (No Native Alerts)
+    // =========================================================================
+    function showModal(type, title, message) {
+      modalIconWrap.className = `modal-icon ${type}`;
+      if (type === "success") {
+        modalIconWrap.innerHTML = `
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        `;
+      } else {
+        modalIconWrap.innerHTML = `
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+        `;
+      }
+
+      modalTitle.textContent = title;
+      modalMessage.textContent = message;
+      customModal.classList.add("open");
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      customModal.classList.remove("open");
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    customModal.addEventListener("click", (e) => {
+      if (e.target === customModal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && customModal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    function showToast(type, message) {
+      const toast = document.createElement("div");
+      toast.className = `toast-item toast-${type}`;
+
+      const iconSvg = type === "success"
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+      const textSpan = document.createElement("span");
+      textSpan.textContent = message;
+
+      toast.innerHTML = iconSvg;
+      toast.appendChild(textSpan);
+      toastContainer.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(20px)";
+        toast.style.transition = "all 0.25s ease";
+        setTimeout(() => toast.remove(), 260);
+      }, 3400);
+    }
+
+    // =========================================================================
+    // 7. LIVE COUNTER & SAFE XSS-FREE PREVIEW
+    // =========================================================================
+    function updateCharacterCounterAndPreview() {
+      const currentVal = bioTextarea.value;
+      const count = getUnicodeLength(currentVal);
+      const remaining = Math.max(0, MAX_BIO_CHARS - count);
+
+      charCounterText.textContent = `${count} / ${MAX_BIO_CHARS} ${t("charactersUnit")}`;
+      remainingHintText.textContent = `${remaining} ${t("charactersRemaining")}`;
+
+      charCounterText.classList.remove("warning", "maxed");
+      bioTextarea.classList.remove("limit-reached");
+
+      if (count >= MAX_BIO_CHARS) {
+        charCounterText.classList.add("maxed");
+        bioTextarea.classList.add("limit-reached");
+      } else if (count >= 450) {
+        charCounterText.classList.add("warning");
+      }
+
+      // Live Preview Update (Strictly textContent for XSS protection)
+      const previewSource = isEditingMode || !hasExistingBio ? currentVal : savedBio;
+      if (previewSource.trim().length > 0) {
+        liveBioPreviewText.textContent = previewSource;
+        liveBioPreviewText.classList.remove("empty-placeholder");
+      } else {
+        liveBioPreviewText.textContent = t("previewPlaceholder");
+        liveBioPreviewText.classList.add("empty-placeholder");
+      }
+    }
+
+    bioTextarea.addEventListener("input", () => {
+      const rawValue = bioTextarea.value;
+      const unicodeLen = getUnicodeLength(rawValue);
+
+      if (unicodeLen > MAX_BIO_CHARS) {
+        bioTextarea.value = truncateToUnicodeLimit(rawValue, MAX_BIO_CHARS);
+        showToast("error", t("toastLimitReached"));
+      }
+
+      updateCharacterCounterAndPreview();
+    });
+
+    // =========================================================================
+    // 8. UI VIEW STATE CONTROLLER (Case 1 vs Case 2)
+    // =========================================================================
+    function renderBioState() {
+      if (hasExistingBio && !isEditingMode) {
+        // Case 1: Bio Exists & Viewing Mode
+        existingBioText.textContent = savedBio;
+        existingBioSection.classList.remove("hidden");
+        bioEditorForm.classList.add("hidden");
+      } else if (hasExistingBio && isEditingMode) {
+        // Case 1: Bio Exists & Editing Mode
+        existingBioSection.classList.add("hidden");
+        bioEditorForm.classList.remove("hidden");
+        bioTextarea.value = savedBio;
+        saveBtnLabel.textContent = t("saveChangesBtn");
+        btnCancelEdit.classList.remove("hidden");
+        bioTextarea.focus();
+      } else {
+        // Case 2: Bio Does Not Exist (Create Mode)
+        existingBioSection.classList.add("hidden");
+        bioEditorForm.classList.remove("hidden");
+        bioTextarea.value = "";
+        saveBtnLabel.textContent = t("saveBioBtn");
+        btnCancelEdit.classList.add("hidden");
+      }
+
+      updateCharacterCounterAndPreview();
+    }
+
+    btnEditBio.addEventListener("click", () => {
+      isEditingMode = true;
+      renderBioState();
+    });
+
+    btnCancelEdit.addEventListener("click", () => {
+      isEditingMode = false;
+      bioTextarea.value = savedBio;
+      renderBioState();
+    });
+
+    // =========================================================================
+    // 9. AUTHENTICATION & ACCOUNT PROTECTION GUARD
+    // =========================================================================
+    applyLanguage(currentLang);
+
+    onAuthStateChanged(auth, async (user) => {
+      // 1. Check Login Status
+      if (!user) {
+        window.location.replace("/login");
+        return;
+      }
+
+      // 2. Check Email Verification
+      if (!user.emailVerified) {
+        window.location.replace("/signup1");
+        return;
+      }
+
+      currentUser = user;
+
+      // 3. Read Firestore User Document
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        // If Document Does Not Exist -> Redirect to /signup1
+        if (!userSnap.exists()) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const userData = userSnap.data();
+
+        // 4. Check Suspension Status
+        if (userData.suspended === true) {
+          window.location.replace("/suspend");
+          return;
+        }
+
+        // Populate Preview Header Info Safely (Without modifying user fields)
+        const displayName = userData.name || userData.fullName || user.displayName || "FeedKooz Member";
+        const usernameHandle = userData.username ? `@${userData.username}` : (user.email || "@feedkooz");
+        previewDisplayName.textContent = displayName;
+        previewUserEmail.textContent = usernameHandle;
+
+        // 5. Check Existing Bio Field
+        const existingBio = typeof userData.bio === "string" ? userData.bio.trim() : "";
+        if (existingBio.length > 0) {
+          savedBio = existingBio;
+          hasExistingBio = true;
+          isEditingMode = false;
+        } else {
+          savedBio = "";
+          hasExistingBio = false;
+          isEditingMode = true;
+        }
+
+        renderBioState();
+
+        // Reveal Main Workspace
+        authLoader.classList.add("hidden");
+        mainWorkspace.classList.add("visible");
+
+      } catch (error) {
+        // IMPORTANT: Do NOT redirect on Firestore read/network error
+        console.error("Firestore read error:", error);
+        authLoader.classList.add("hidden");
+        mainWorkspace.classList.add("visible");
+        showModal("error", t("errorTitle"), t("errNetworkOrRead"));
+      }
+    });
+
+    // =========================================================================
+    // 10. FIRESTORE SAVE & UPDATE HANDLER (Strict Validation & Security)
+    // =========================================================================
+    bioEditorForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Prevent duplicate concurrent requests
+      if (isSaving) return;
+
+      // Re-verify Authentication & Email Status
+      const activeUser = auth.currentUser;
+      if (!activeUser) {
+        window.location.replace("/login");
+        return;
+      }
+      if (!activeUser.emailVerified) {
+        window.location.replace("/signup1");
+        return;
+      }
+
+      // Trim leading/trailing whitespace & validate
+      const cleanedBio = bioTextarea.value.trim();
+      const charCount = getUnicodeLength(cleanedBio);
+
+      if (charCount < 1) {
+        showModal("error", t("errorTitle"), t("errEmptyBio"));
+        bioTextarea.focus();
+        return;
+      }
+
+      if (charCount > MAX_BIO_CHARS) {
+        showModal("error", t("errorTitle"), t("errTooLong"));
+        bioTextarea.focus();
+        return;
+      }
+
+      // Lock UI during save
+      isSaving = true;
+      btnSaveBio.disabled = true;
+      btnCancelEdit.disabled = true;
+      const originalBtnHTML = btnSaveBio.innerHTML;
+      btnSaveBio.innerHTML = `<span class="spinner-sm" aria-hidden="true"></span><span>${t("savingBtn")}</span>`;
+
+      try {
+        const userRef = doc(db, "users", activeUser.uid);
+
+        // Re-read User Document before writing
+        const freshSnap = await getDoc(userRef);
+        if (!freshSnap.exists()) {
+          window.location.replace("/signup1");
+          return;
+        }
+        if (freshSnap.data().suspended === true) {
+          window.location.replace("/suspend");
+          return;
+        }
+
+        // Update ONLY the `bio` field
+        await updateDoc(userRef, {
+          bio: cleanedBio
+        });
+
+        const wasUpdate = hasExistingBio;
+        savedBio = cleanedBio;
+        hasExistingBio = true;
+        isEditingMode = false;
+
+        renderBioState();
+        showToast("success", t("toastSaved"));
+        showModal(
+          "success",
+          t("successTitle"),
+          wasUpdate ? t("successUpdateMsg") : t("successCreateMsg")
+        );
+
+      } catch (error) {
+        console.error("Error updating bio:", error);
+        if (error && error.code === "permission-denied") {
+          showModal("error", t("errorTitle"), t("errPermission"));
+        } else {
+          showModal("error", t("errorTitle"), t("errSaveFailed"));
+        }
+      } finally {
+        isSaving = false;
+        btnSaveBio.disabled = false;
+        btnCancelEdit.disabled = false;
+        btnSaveBio.innerHTML = originalBtnHTML;
+        // Re-bind label text after restoring innerHTML
+        const restoredLabel = btnSaveBio.querySelector("span");
+        if (restoredLabel) {
+          restoredLabel.textContent = hasExistingBio ? t("saveChangesBtn") : t("saveBioBtn");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
