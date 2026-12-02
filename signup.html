@@ -295,7 +295,7 @@
       justify-content: space-between;
     }
 
-    /* Primary Button */
+    /* Primary & Secondary Action Buttons */
     .btn-primary {
       width: 100%;
       padding: 13px 20px;
@@ -329,6 +329,78 @@
       cursor: not-allowed;
     }
 
+    .btn-outline {
+      width: 100%;
+      padding: 12px 18px;
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      margin-top: 12px;
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .btn-outline:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      color: var(--text-muted);
+    }
+
+    /* Verification Box */
+    .verify-box {
+      text-align: center;
+    }
+
+    .verify-icon-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .verify-email-pill {
+      display: inline-block;
+      background: #F3F4F6;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin: 10px 0 14px;
+      word-break: break-all;
+    }
+
+    .verify-status-msg {
+      font-size: 0.86rem;
+      color: var(--danger);
+      min-height: 22px;
+      margin-top: 12px;
+      font-weight: 500;
+    }
+
+    .timer-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
     .spinner {
       width: 18px;
       height: 18px;
@@ -336,6 +408,11 @@
       border-top-color: #FFFFFF;
       border-radius: 50%;
       animation: spin 0.75s linear infinite;
+    }
+
+    .spinner-dark {
+      border: 2.5px solid rgba(39, 5, 190, 0.2);
+      border-top-color: var(--primary);
     }
 
     @keyframes spin {
@@ -513,134 +590,171 @@
         <div class="skeleton-box" style="height: 48px; width: 100%; margin-top: 8px;"></div>
       </div>
 
-      <div class="card-header">
-        <span class="step-badge" data-i18n="stepBadge">Step 1 of 2</span>
-        <h1 id="page-title" data-i18n="title">Create Your Account</h1>
-        <p data-i18n="subtitle">Your Feed, Your World — Start your journey today</p>
+      <!-- STEP 1: SIGNUP FORM VIEW -->
+      <div id="signup-view">
+        <div class="card-header">
+          <span class="step-badge" data-i18n="stepBadge">Step 1 of 2</span>
+          <h1 id="page-title" data-i18n="title">Create Your Account</h1>
+          <p data-i18n="subtitle">Your Feed, Your World — Start your journey today</p>
+        </div>
+
+        <form id="signup-form" novalidate>
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email" class="form-label" data-i18n="emailLabel">Email Address</label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                placeholder="name@example.com"
+                data-i18n-placeholder="emailPlaceholder"
+                autocomplete="email"
+                required
+              />
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+            </div>
+            <div id="email-error" class="field-error" aria-live="polite"></div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password" class="form-label" data-i18n="passwordLabel">Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                class="form-input"
+                placeholder="Minimum 8 characters"
+                data-i18n-placeholder="passwordPlaceholder"
+                autocomplete="new-password"
+                required
+              />
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </span>
+              <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                  <line x1="2" x2="22" y1="2" y2="22"></line>
+                </svg>
+              </button>
+            </div>
+            
+            <!-- Strength Indicator -->
+            <div class="strength-container">
+              <div class="strength-bars">
+                <div class="strength-bar" id="bar-1"></div>
+                <div class="strength-bar" id="bar-2"></div>
+                <div class="strength-bar" id="bar-3"></div>
+                <div class="strength-bar" id="bar-4"></div>
+              </div>
+              <div class="strength-text">
+                <span data-i18n="strengthTitle">Password strength:</span>
+                <span id="strength-label" data-i18n="strengthNone">None</span>
+              </div>
+            </div>
+            <div id="password-error" class="field-error" aria-live="polite"></div>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="form-group">
+            <label for="confirm-password" class="form-label" data-i18n="confirmPasswordLabel">Confirm Password</label>
+            <div class="input-wrapper">
+              <input
+                type="password"
+                id="confirm-password"
+                name="confirmPassword"
+                class="form-input"
+                placeholder="Re-enter your password"
+                data-i18n-placeholder="confirmPasswordPlaceholder"
+                autocomplete="new-password"
+                required
+              />
+              <span class="input-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <button type="button" class="toggle-password" data-target="confirm-password" aria-label="Toggle confirm password visibility">
+                <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
+                  <line x1="2" x2="22" y1="2" y2="22"></line>
+                </svg>
+              </button>
+            </div>
+            <div id="confirm-error" class="field-error" aria-live="polite"></div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="submit-btn" class="btn-primary">
+            <span class="spinner hidden" id="btn-spinner"></span>
+            <span id="btn-text" data-i18n="createAccountBtn">Create Account</span>
+          </button>
+        </form>
+
+        <div class="card-footer">
+          <span data-i18n="alreadyAccount">Already have an account?</span>
+          <a href="/login" id="login-link" data-i18n="loginBtn">Login</a>
+        </div>
       </div>
 
-      <form id="signup-form" novalidate>
-        <!-- Email Field -->
-        <div class="form-group">
-          <label for="email" class="form-label" data-i18n="emailLabel">Email Address</label>
-          <div class="input-wrapper">
-            <input
-              type="email"
-              id="email"
-              name="email"
-              class="form-input"
-              placeholder="name@example.com"
-              data-i18n-placeholder="emailPlaceholder"
-              autocomplete="email"
-              required
-            />
-            <span class="input-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </svg>
-            </span>
-          </div>
-          <div id="email-error" class="field-error" aria-live="polite"></div>
+      <!-- STEP 2: EMAIL VERIFICATION VIEW -->
+      <div id="verify-view" class="verify-box hidden">
+        <div class="verify-icon-badge">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
         </div>
 
-        <!-- Password Field -->
-        <div class="form-group">
-          <label for="password" class="form-label" data-i18n="passwordLabel">Password</label>
-          <div class="input-wrapper">
-            <input
-              type="password"
-              id="password"
-              name="password"
-              class="form-input"
-              placeholder="Minimum 8 characters"
-              data-i18n-placeholder="passwordPlaceholder"
-              autocomplete="new-password"
-              required
-            />
-            <span class="input-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-              </svg>
-            </span>
-            <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">
-              <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
-                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
-                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
-                <line x1="2" x2="22" y1="2" y2="22"></line>
-              </svg>
-            </button>
-          </div>
-          
-          <!-- Strength Indicator -->
-          <div class="strength-container">
-            <div class="strength-bars">
-              <div class="strength-bar" id="bar-1"></div>
-              <div class="strength-bar" id="bar-2"></div>
-              <div class="strength-bar" id="bar-3"></div>
-              <div class="strength-bar" id="bar-4"></div>
-            </div>
-            <div class="strength-text">
-              <span data-i18n="strengthTitle">Password strength:</span>
-              <span id="strength-label" data-i18n="strengthNone">None</span>
-            </div>
-          </div>
-          <div id="password-error" class="field-error" aria-live="polite"></div>
+        <div class="card-header" style="margin-bottom: 14px;">
+          <span class="step-badge" data-i18n="verifyBadge">Email Verification</span>
+          <h1 data-i18n="verifyTitle">Verify Your Email</h1>
+          <p data-i18n="verifySubtitle">We sent a verification link to your email address. Please click the link in your inbox (or spam folder) and then verify below.</p>
         </div>
 
-        <!-- Confirm Password Field -->
-        <div class="form-group">
-          <label for="confirm-password" class="form-label" data-i18n="confirmPasswordLabel">Confirm Password</label>
-          <div class="input-wrapper">
-            <input
-              type="password"
-              id="confirm-password"
-              name="confirmPassword"
-              class="form-input"
-              placeholder="Re-enter your password"
-              data-i18n-placeholder="confirmPasswordPlaceholder"
-              autocomplete="new-password"
-              required
-            />
-            <span class="input-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-            </span>
-            <button type="button" class="toggle-password" data-target="confirm-password" aria-label="Toggle confirm password visibility">
-              <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              <svg class="eye-closed hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
-                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path>
-                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path>
-                <line x1="2" x2="22" y1="2" y2="22"></line>
-              </svg>
-            </button>
-          </div>
-          <div id="confirm-error" class="field-error" aria-live="polite"></div>
-        </div>
+        <div id="verify-email-display" class="verify-email-pill"></div>
 
-        <!-- Submit Button -->
-        <button type="submit" id="submit-btn" class="btn-primary">
-          <span class="spinner hidden" id="btn-spinner"></span>
-          <span id="btn-text" data-i18n="createAccountBtn">Create Account</span>
+        <!-- Check Verification Button -->
+        <button type="button" id="check-verify-btn" class="btn-primary">
+          <span class="spinner hidden" id="check-spinner"></span>
+          <span id="check-verify-text" data-i18n="checkVerifyBtn">I Have Verified My Email</span>
         </button>
-      </form>
 
-      <div class="card-footer">
-        <span data-i18n="alreadyAccount">Already have an account?</span>
-        <a href="/login" id="login-link" data-i18n="loginBtn">Login</a>
+        <!-- Resend Verification Button (1-minute cooldown) -->
+        <button type="button" id="resend-verify-btn" class="btn-outline" disabled>
+          <span class="spinner spinner-dark hidden" id="resend-spinner"></span>
+          <span id="resend-verify-text" data-i18n="resendVerifyBtn">Resend Verification Link</span>
+        </button>
+
+        <div id="resend-timer-text" class="timer-text"></div>
+        <div id="verify-status-msg" class="verify-status-msg" aria-live="polite"></div>
       </div>
+
     </section>
   </main>
 
@@ -666,7 +780,9 @@
     import { 
       getAuth, 
       onAuthStateChanged, 
-      createUserWithEmailAndPassword 
+      createUserWithEmailAndPassword,
+      sendEmailVerification,
+      reload
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { 
       getFirestore, 
@@ -674,10 +790,7 @@
       getDoc 
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // ==========================================
-    // 1. FIREBASE CONFIGURATION (REPLACE WITH YOUR KEYS)
-    // ==========================================
-    const firebaseConfig = {
+   const firebaseConfig = {
   apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
   authDomain: "feedkooz1.firebaseapp.com",
   projectId: "feedkooz1",
@@ -725,10 +838,23 @@
         modalEmailInUseMsg: "An account with this email address already exists on FeedKooz. Please log in to continue.",
         modalGoLogin: "Go to Login",
         modalClose: "Close",
-        modalSuccessTitle: "Account Created!",
-        modalSuccessMsg: "Your authentication account is ready. Redirecting to profile setup...",
+        modalSuccessTitle: "Email Verified!",
+        modalSuccessMsg: "Your email is verified. Redirecting to profile setup...",
         modalErrTitle: "Registration Failed",
-        modalGenericErr: "Unable to create your account right now. Please check your connection and try again."
+        modalGenericErr: "Unable to create your account right now. Please check your connection and try again.",
+        verifyBadge: "Email Verification",
+        verifyTitle: "Verify Your Email",
+        verifySubtitle: "A verification link has been sent to your email. Open the link from your inbox or spam folder, then click the button below.",
+        checkVerifyBtn: "I Have Verified My Email",
+        checkingVerifyBtn: "Checking Verification...",
+        resendVerifyBtn: "Resend Verification Link",
+        resendingVerifyBtn: "Sending Link...",
+        notVerifiedYet: "Your email is not verified yet. Please verify first before continuing.",
+        verificationSentToast: "Verification link sent! Please check your inbox and spam folder.",
+        resendTooMany: "Too many requests. Please wait a moment and try again.",
+        timerPrefix: "You can resend the link in",
+        timerReady: "Didn't receive the link? You can resend it now.",
+        secondsUnit: "s"
       },
       bangla: {
         stepBadge: "ধাপ ১ / ২",
@@ -761,16 +887,39 @@
         modalEmailInUseMsg: "এই ইমেইল ঠিকানা দিয়ে ইতিমধ্যে FeedKooz-এ অ্যাকাউন্ট খোলা হয়েছে। অনুগ্রহ করে লগইন করুন।",
         modalGoLogin: "লগইন পেজে যান",
         modalClose: "বন্ধ করুন",
-        modalSuccessTitle: "অ্যাকাউন্ট তৈরি সফল হয়েছে!",
-        modalSuccessMsg: "আপনার অ্যাকাউন্ট তৈরি হয়েছে। প্রোফাইল সেটআপ পেজে নিয়ে যাওয়া হচ্ছে...",
+        modalSuccessTitle: "ইমেইল ভেরিফাই সফল হয়েছে!",
+        modalSuccessMsg: "আপনার ইমেইল ভেরিফাই হয়েছে। প্রোফাইল সেটআপ পেজে নিয়ে যাওয়া হচ্ছে...",
         modalErrTitle: "রেজিস্ট্রেশন ব্যর্থ হয়েছে",
-        modalGenericErr: "এই মুহূর্তে অ্যাকাউন্ট তৈরি করা সম্ভব হচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+        modalGenericErr: "এই মুহূর্তে অ্যাকাউন্ট তৈরি করা সম্ভব হচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+        verifyBadge: "ইমেইল ভেরিফিকেশন",
+        verifyTitle: "আপনার ইমেইল ভেরিফাই করুন",
+        verifySubtitle: "আপনার ইমেইলে একটি ভেরিফিকেশন লিংক পাঠানো হয়েছে। ইনবক্স বা স্প্যাম ফোল্ডার থেকে লিংকে ক্লিক করে নিচের বাটনে চাপ দিন।",
+        checkVerifyBtn: "আমি ভেরিফাই করেছি",
+        checkingVerifyBtn: "ভেরিফিকেশন চেক হচ্ছে...",
+        resendVerifyBtn: "আবার লিংক পাঠান",
+        resendingVerifyBtn: "লিংক পাঠানো হচ্ছে...",
+        notVerifiedYet: "আপনার ইমেইল এখনো ভেরিফাই হয়নি। পরের পেজে যাওয়ার আগে অবশ্যই ভেরিফাই করুন।",
+        verificationSentToast: "ভেরিফিকেশন লিংক পাঠানো হয়েছে! অনুগ্রহ করে ইনবক্স ও স্প্যাম ফোল্ডার চেক করুন।",
+        resendTooMany: "অনেকবার অনুরোধ করা হয়েছে। অনুগ্রহ করে কিছুক্ষণ অপেক্ষা করে আবার চেষ্টা করুন।",
+        timerPrefix: "আবার লিংক পাঠাতে পারবেন",
+        timerReady: "লিংক পাননি? এখন আবার লিংক পাঠাতে পারেন।",
+        secondsUnit: "সেকেন্ড পর"
       }
     };
 
     let currentLang = localStorage.getItem("language") === "bangla" ? "bangla" : "english";
     if (!localStorage.getItem("language")) {
       localStorage.setItem("language", "english");
+    }
+
+    function updateTimerDisplay() {
+      const timerEl = document.getElementById("resend-timer-text");
+      if (!timerEl) return;
+      if (resendCountdown > 0) {
+        timerEl.textContent = `${translations[currentLang].timerPrefix} ${resendCountdown} ${translations[currentLang].secondsUnit}`;
+      } else {
+        timerEl.textContent = translations[currentLang].timerReady;
+      }
     }
 
     function applyLanguage(lang) {
@@ -797,6 +946,7 @@
       });
 
       updatePasswordStrength(document.getElementById("password").value);
+      updateTimerDisplay();
     }
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -804,7 +954,6 @@
     });
 
     document.getElementById("year").textContent = new Date().getFullYear();
-    applyLanguage(currentLang);
 
     // ==========================================
     // 3. CUSTOM MODAL SYSTEM (NO NATIVE ALERTS)
@@ -845,24 +994,170 @@
     }
 
     // ==========================================
-    // 4. AUTHENTICATION STATE CHECK ON LOAD
+    // 4. VERIFICATION VIEW & 60s TIMER LOGIC
+    // ==========================================
+    const signupView = document.getElementById("signup-view");
+    const verifyView = document.getElementById("verify-view");
+    const verifyEmailDisplay = document.getElementById("verify-email-display");
+    const checkVerifyBtn = document.getElementById("check-verify-btn");
+    const checkSpinner = document.getElementById("check-spinner");
+    const checkVerifyText = document.getElementById("check-verify-text");
+    const resendVerifyBtn = document.getElementById("resend-verify-btn");
+    const resendSpinner = document.getElementById("resend-spinner");
+    const resendVerifyText = document.getElementById("resend-verify-text");
+    const verifyStatusMsg = document.getElementById("verify-status-msg");
+
+    let resendCountdown = 0;
+    let countdownInterval = null;
+    let isCheckingVerification = false;
+
+    function startResendTimer(seconds = 60) {
+      clearInterval(countdownInterval);
+      resendCountdown = seconds;
+      resendVerifyBtn.disabled = true;
+      updateTimerDisplay();
+
+      countdownInterval = setInterval(() => {
+        resendCountdown--;
+        if (resendCountdown <= 0) {
+          resendCountdown = 0;
+          clearInterval(countdownInterval);
+          resendVerifyBtn.disabled = false;
+        }
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function showVerificationScreen(userEmail, startCooldown = true) {
+      signupView.classList.add("hidden");
+      verifyView.classList.remove("hidden");
+      verifyEmailDisplay.textContent = userEmail || "";
+      verifyStatusMsg.textContent = "";
+      if (startCooldown) {
+        startResendTimer(60);
+      } else if (resendCountdown <= 0) {
+        resendVerifyBtn.disabled = false;
+        updateTimerDisplay();
+      }
+    }
+
+    async function redirectAfterVerification(user) {
+      try {
+        const userDocRef = doc(db, "users", user.uid);
+        const userDocSnap = await getDoc(userDocRef);
+
+        showModal({
+          type: "success",
+          title: translations[currentLang].modalSuccessTitle,
+          message: translations[currentLang].modalSuccessMsg,
+          buttons: []
+        });
+
+        setTimeout(() => {
+          if (userDocSnap.exists()) {
+            window.location.replace("/home");
+          } else {
+            window.location.replace("/signup1");
+          }
+        }, 1000);
+      } catch (err) {
+        console.error("Redirect check error:", err);
+        window.location.replace("/signup1");
+      }
+    }
+
+    checkVerifyBtn.addEventListener("click", async () => {
+      if (isCheckingVerification) return;
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        verifyStatusMsg.style.color = "var(--danger)";
+        verifyStatusMsg.textContent = translations[currentLang].modalGenericErr;
+        return;
+      }
+
+      isCheckingVerification = true;
+      checkVerifyBtn.disabled = true;
+      checkSpinner.classList.remove("hidden");
+      checkVerifyText.textContent = translations[currentLang].checkingVerifyBtn;
+      verifyStatusMsg.textContent = "";
+
+      try {
+        await reload(currentUser);
+        if (auth.currentUser.emailVerified) {
+          clearInterval(countdownInterval);
+          await redirectAfterVerification(auth.currentUser);
+        } else {
+          verifyStatusMsg.style.color = "var(--danger)";
+          verifyStatusMsg.textContent = translations[currentLang].notVerifiedYet;
+          checkVerifyBtn.disabled = false;
+        }
+      } catch (err) {
+        console.error("Verification check error:", err);
+        verifyStatusMsg.style.color = "var(--danger)";
+        verifyStatusMsg.textContent = translations[currentLang].modalGenericErr;
+        checkVerifyBtn.disabled = false;
+      } finally {
+        isCheckingVerification = false;
+        checkSpinner.classList.add("hidden");
+        checkVerifyText.textContent = translations[currentLang].checkVerifyBtn;
+      }
+    });
+
+    resendVerifyBtn.addEventListener("click", async () => {
+      if (resendCountdown > 0) return;
+      const currentUser = auth.currentUser;
+      if (!currentUser) return;
+
+      resendVerifyBtn.disabled = true;
+      resendSpinner.classList.remove("hidden");
+      resendVerifyText.textContent = translations[currentLang].resendingVerifyBtn;
+      verifyStatusMsg.textContent = "";
+
+      try {
+        await sendEmailVerification(currentUser);
+        verifyStatusMsg.style.color = "var(--success)";
+        verifyStatusMsg.textContent = translations[currentLang].verificationSentToast;
+        startResendTimer(60);
+      } catch (err) {
+        console.error("Resend verification error:", err);
+        verifyStatusMsg.style.color = "var(--danger)";
+        if (err.code === "auth/too-many-requests") {
+          verifyStatusMsg.textContent = translations[currentLang].resendTooMany;
+          startResendTimer(60);
+        } else {
+          verifyStatusMsg.textContent = translations[currentLang].modalGenericErr;
+          resendVerifyBtn.disabled = false;
+        }
+      } finally {
+        resendSpinner.classList.add("hidden");
+        resendVerifyText.textContent = translations[currentLang].resendVerifyBtn;
+      }
+    });
+
+    // ==========================================
+    // 5. AUTHENTICATION STATE CHECK ON LOAD
     // ==========================================
     let isRegistering = false;
     const skeleton = document.getElementById("auth-skeleton");
 
     onAuthStateChanged(auth, async (user) => {
-      if (isRegistering) return;
+      if (isRegistering || isCheckingVerification) return;
 
       if (user) {
+        if (!user.emailVerified) {
+          // User is logged in but email is not verified -> stay on verification screen
+          showVerificationScreen(user.email, false);
+          skeleton.classList.add("hidden");
+          return;
+        }
+
         try {
           const userDocRef = doc(db, "users", user.uid);
           const userDocSnap = await getDoc(userDocRef);
 
           if (userDocSnap.exists()) {
-            // Case 1: Already Logged In + Document Exists -> Redirect /home
             window.location.replace("/home");
           } else {
-            // Case 2: Already Logged In + Document Missing -> Redirect /signup1
             window.location.replace("/signup1");
           }
         } catch (error) {
@@ -870,13 +1165,14 @@
           skeleton.classList.add("hidden");
         }
       } else {
-        // Case 3: No Existing Login -> Show Registration Form
+        signupView.classList.remove("hidden");
+        verifyView.classList.add("hidden");
         skeleton.classList.add("hidden");
       }
     });
 
     // ==========================================
-    // 5. PASSWORD VISIBILITY & STRENGTH METER
+    // 6. PASSWORD VISIBILITY & STRENGTH METER
     // ==========================================
     document.querySelectorAll(".toggle-password").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -927,7 +1223,7 @@
     }
 
     // ==========================================
-    // 6. REAL-TIME VALIDATION & FORM SUBMISSION
+    // 7. REAL-TIME VALIDATION & FORM SUBMISSION
     // ==========================================
     const form = document.getElementById("signup-form");
     const emailInput = document.getElementById("email");
@@ -1030,16 +1326,11 @@
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         
         if (userCredential && userCredential.user) {
-          showModal({
-            type: "success",
-            title: translations[currentLang].modalSuccessTitle,
-            message: translations[currentLang].modalSuccessMsg,
-            buttons: []
-          });
-
-          setTimeout(() => {
-            window.location.replace("/signup1");
-          }, 1100);
+          await sendEmailVerification(userCredential.user);
+          setLoadingState(false);
+          showVerificationScreen(userCredential.user.email, true);
+          verifyStatusMsg.style.color = "var(--success)";
+          verifyStatusMsg.textContent = translations[currentLang].verificationSentToast;
         }
       } catch (error) {
         setLoadingState(false);
@@ -1080,6 +1371,8 @@
         }
       }
     });
+
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
