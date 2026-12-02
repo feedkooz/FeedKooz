@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Manage and update your account phone number securely on FeedKooz — Your Feed, Your World." />
+  <title>Phone Number Settings | FeedKooz — Your Feed, Your World</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+
+  <!-- Google Fonts: Inter & Hind Siliguri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #2705BE;
+      --primary-hover: #1E0396;
+      --primary-light: rgba(39, 5, 190, 0.08);
+      --primary-ring: rgba(39, 5, 190, 0.18);
+      --bg-main: #F8F9FC;
+      --bg-card: #FFFFFF;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --border-color: #E5E7EB;
+      --border-hover: #D1D5DB;
+      --success: #059669;
+      --success-bg: #ECFDF5;
+      --danger: #DC2626;
+      --danger-bg: #FEF2F2;
+      --warning: #D97706;
+      --warning-bg: #FFFBEB;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 16px -2px rgba(17, 24, 39, 0.06), 0 2px 6px -1px rgba(17, 24, 39, 0.04);
+      --shadow-lg: 0 14px 30px -5px rgba(17, 24, 39, 0.12), 0 6px 12px -4px rgba(17, 24, 39, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Hind Siliguri', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.lang-bn {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+    }
+
+    /* Header */
+    .app-header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: contain;
+      background: var(--primary-light);
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main Content */
+    .main-wrapper {
+      flex: 1;
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .page-title-bar {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: var(--transition);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .back-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .page-heading h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .page-heading p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 22px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .status-pill.unverified {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: rgba(217, 119, 6, 0.25);
+    }
+
+    /* Current Phone Display Grid */
+    .current-phone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      word-break: break-word;
+    }
+
+    .flag-display {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+
+    /* Form Controls */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    /* Custom Searchable Dropdown */
+    .dropdown-wrapper {
+      position: relative;
+    }
+
+    .dropdown-trigger {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 14px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .dropdown-trigger:hover:not(:disabled) {
+      border-color: var(--border-hover);
+    }
+
+    .dropdown-trigger:focus,
+    .dropdown-trigger.open {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3.5px var(--primary-ring);
+    }
+
+    .dropdown-trigger:disabled {
+      background: var(--bg-main);
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .selected-country-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .selected-country-name {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .selected-country-code {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .placeholder-text {
+      color: var(--text-muted);
+    }
+
+    .chevron-icon {
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .dropdown-trigger.open .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+      overflow: hidden;
+    }
+
+    .dropdown-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-search-box {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-main);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dropdown-search-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .dropdown-list {
+      max-height: 250px;
+      overflow-y: auto;
+      list-style: none;
+      padding: 6px;
+    }
+
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.14s ease;
+      gap: 10px;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.highlighted {
+      background: var(--primary-light);
+    }
+
+    .dropdown-item.selected {
+      background: var(--primary-light);
+      font-weight: 600;
+    }
+
+    .item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .item-name {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-code {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .dropdown-state-msg {
+      padding: 22px 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Phone Input Group */
+    .phone-input-group {
+      display: flex;
+      align-items: stretch;
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .phone-input-group:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3.5px var(--primary-ring);
+    }
+
+    .phone-input-group.has-error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3.5px rgba(220, 38, 38, 0.14);
+    }
+
+    .calling-code-prefix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 16px;
+      background: var(--bg-main);
+      border-right: 1.5px solid var(--border-color);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      min-width: 78px;
+      user-select: none;
+    }
+
+    .phone-number-input {
+      flex: 1;
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text-primary);
+      background: transparent;
+      outline: none;
+      min-width: 0;
+    }
+
+    .phone-number-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 7px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .preview-badge {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Verification Notice Box */
+    .notice-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--primary-light);
+      border: 1px solid rgba(39, 5, 190, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .notice-box svg {
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(39, 5, 190, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Skeleton Loader */
+    .skeleton-container {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .skeleton-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .skeleton-line {
+      height: 16px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #ECEEF3 25%, #F5F7FA 50%, #ECEEF3 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+    }
+
+    .skeleton-line.title { width: 42%; height: 20px; margin-bottom: 18px; }
+    .skeleton-line.box { height: 54px; border-radius: 12px; margin-bottom: 14px; }
+    .skeleton-line.btn { height: 48px; border-radius: 12px; margin-top: 10px; }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #FFFFFF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Custom Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+      transform: scale(0.95);
+      transition: transform 0.2s ease;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: scale(1);
+    }
+
+    .modal-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-icon.success {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .modal-icon.error {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-message {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      background: var(--primary);
+      color: #FFFFFF;
+      transition: var(--transition);
+    }
+
+    .modal-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: calc(100vw - 48px);
+    }
+
+    .toast {
+      background: #111827;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      animation: slideIn 0.25s ease forwards;
+    }
+
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error { border-left: 4px solid var(--danger); }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 540px) {
+      .card {
+        padding: 18px;
+      }
+      .page-heading h2 {
+        font-size: 1.25rem;
+      }
+      .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="/" class="brand-area" aria-label="FeedKooz Home">
+        <img src="images/logo.png" alt="FeedKooz Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-text">
+          <h1>FeedKooz</h1>
+          <span data-i18n="slogan">Your Feed, Your World</span>
+        </div>
+      </a>
+
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" id="btnLangEn" class="lang-btn active" data-lang="english">English</button>
+        <button type="button" id="btnLangBn" class="lang-btn" data-lang="bangla">বাংলা</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrapper">
+    <div class="page-title-bar">
+      <a href="/settings" class="back-btn" aria-label="Back to Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <div class="page-heading">
+        <h2 data-i18n="pageTitle">Phone Number Management</h2>
+        <p data-i18n="pageSubtitle">View your current phone number or update it with a new country code.</p>
+      </div>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingSkeleton" class="skeleton-container" aria-busy="true">
+      <div class="skeleton-card">
+        <div class="skeleton-line title"></div>
+        <div class="skeleton-line box"></div>
+        <div class="skeleton-line box"></div>
+      </div>
+      <div class="skeleton-card">
+        <div class="skeleton-line title"></div>
+        <div class="skeleton-line box"></div>
+        <div class="skeleton-line box"></div>
+        <div class="skeleton-line btn"></div>
+      </div>
+    </div>
+
+    <!-- Fatal Auth / Firestore Load Error Card -->
+    <section id="fatalErrorCard" class="card hidden" role="alert">
+      <div class="card-header">
+        <div class="card-title-group">
+          <span class="icon-badge" style="background: var(--danger-bg); color: var(--danger);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </span>
+          <h3 class="card-title" data-i18n="loadErrorTitle">Unable to Load Account Data</h3>
+        </div>
+      </div>
+      <p id="fatalErrorText" style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 18px;"></p>
+      <button type="button" id="btnRetryLoad" class="btn-primary" style="width: auto; padding: 10px 20px;" data-i18n="retryBtn">Try Again</button>
+    </section>
+
+    <!-- Main Phone Management Interface -->
+    <div id="phoneInterface" class="hidden">
+
+      <!-- Current Phone Information Card -->
+      <section class="card" aria-labelledby="currentPhoneHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="icon-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <h3 id="currentPhoneHeading" class="card-title" data-i18n="currentPhoneCardTitle">Current Phone Information</h3>
+          </div>
+          <span id="verificationStatusPill" class="status-pill unverified">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span data-i18n="notOtpVerified">Not OTP Verified</span>
+          </span>
+        </div>
+
+        <div class="current-phone-grid">
+          <div class="info-box">
+            <span class="info-label" data-i18n="labelCountry">Country</span>
+            <div class="info-value">
+              <span id="currentFlag" class="flag-display" aria-hidden="true"></span>
+              <span id="currentCountryName">—</span>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <span class="info-label" data-i18n="labelPhone">Phone Number</span>
+            <div class="info-value">
+              <span id="currentFullPhone">—</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Update Phone Number Form Card -->
+      <section class="card" aria-labelledby="updatePhoneHeading">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="icon-badge">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+              </svg>
+            </span>
+            <h3 id="updatePhoneHeading" class="card-title" data-i18n="updatePhoneCardTitle">Change Phone Number</h3>
+          </div>
+        </div>
+
+        <form id="phoneUpdateForm" novalidate>
+          <!-- Country Selector -->
+          <div class="form-group">
+            <label for="countryDropdownBtn" class="form-label" data-i18n="selectCountryLabel">Select Country</label>
+            <div class="dropdown-wrapper" id="countryDropdownWrapper">
+              <button
+                type="button"
+                id="countryDropdownBtn"
+                class="dropdown-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                disabled
+              >
+                <span class="selected-country-content" id="selectedCountryDisplay">
+                  <span class="placeholder-text" data-i18n="loadingCountries">Loading countries...</span>
+                </span>
+                <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <div class="dropdown-menu" id="countryDropdownMenu" role="dialog" aria-label="Country Selector">
+                <div class="dropdown-search-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted); flex-shrink: 0;">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input
+                    type="text"
+                    id="countrySearchInput"
+                    class="dropdown-search-input"
+                    placeholder="Search country name or code..."
+                    autocomplete="off"
+                    aria-label="Search country"
+                  />
+                </div>
+                <ul class="dropdown-list" id="countryDropdownList" role="listbox"></ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Number Input -->
+          <div class="form-group">
+            <label for="newPhoneInput" class="form-label" data-i18n="newPhoneLabel">New Phone Number</label>
+            <div class="phone-input-group" id="phoneInputGroup">
+              <span class="calling-code-prefix" id="callingCodeDisplay">+--</span>
+              <input
+                type="tel"
+                id="newPhoneInput"
+                class="phone-number-input"
+                placeholder="Enter your phone number"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                maxlength="18"
+              />
+            </div>
+            <div class="helper-row">
+              <span data-i18n="inputHint">Enter digits only without repeating the country code.</span>
+              <span id="fullNumberPreview" class="preview-badge"></span>
+            </div>
+          </div>
+
+          <!-- Important Verification Note -->
+          <div class="notice-box" role="note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span data-i18n="verificationNote">Saving updates your contact number on your profile. Ownership is not automatically verified until a separate OTP verification is completed.</span>
+          </div>
+
+          <button type="submit" id="btnSaveChanges" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span id="btnSaveText" data-i18n="saveChangesBtn">Save Changes</span>
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Custom Modal -->
+  <div id="customModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div id="modalIconContainer" class="modal-icon"></div>
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalMessage" class="modal-message"></p>
+      <button type="button" id="modalCloseBtn" class="modal-btn" data-i18n="modalOkBtn">OK</button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- Firebase Modular SDK (v10.12.2) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      updateDoc,
+      collection,
+      query,
+      orderBy,
+      limit,
+      startAfter,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+  authDomain: "feedkooz1.firebaseapp.com",
+  projectId: "feedkooz1",
+  storageBucket: "feedkooz1.firebasestorage.app",
+  messagingSenderId: "827914155299",
+  appId: "1:827914155299:web:0e941a50f7e25de46a8896",
+  measurementId: "G-K4G6VGBSR0"
+};
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const i18n = {
+      english: {
+        slogan: "Your Feed, Your World",
+        pageTitle: "Phone Number Management",
+        pageSubtitle: "View your current phone number or update it with a new country code.",
+        currentPhoneCardTitle: "Current Phone Information",
+        notOtpVerified: "Not OTP Verified",
+        labelCountry: "Country",
+        labelPhone: "Phone Number",
+        updatePhoneCardTitle: "Change Phone Number",
+        selectCountryLabel: "Select Country",
+        chooseCountryPlaceholder: "Choose a country",
+        loadingCountries: "Loading countries...",
+        searchCountryPlaceholder: "Search country name or code...",
+        noCountriesFound: "No matching countries found.",
+        emptyCountriesList: "No countries available in database.",
+        newPhoneLabel: "New Phone Number",
+        newPhonePlaceholder: "Enter your phone number",
+        inputHint: "Enter digits only without repeating the country code.",
+        previewPrefix: "Full Number:",
+        verificationNote: "Saving updates your contact number on your profile. Ownership is not automatically verified until a separate OTP verification is completed.",
+        saveChangesBtn: "Save Changes",
+        savingBtn: "Saving...",
+        modalOkBtn: "OK",
+        successTitle: "Success",
+        errorTitle: "Attention",
+        loadErrorTitle: "Unable to Load Account Data",
+        retryBtn: "Try Again",
+        notSetFallback: "Not set",
+        unknownCountryFallback: "Unknown Country",
+        // Exact Required Messages
+        errSelectCountry: "Please select a country.",
+        errEnterPhone: "Please enter your phone number.",
+        errInvalidPhone: "Invalid phone number.",
+        errCountryLoad: "Country information could not be loaded.",
+        errSessionExpired: "Your account session has expired.",
+        errUpdateFailed: "Unable to update your phone number.",
+        msgUpdateSuccess: "Your phone number has been successfully updated."
+      },
+      bangla: {
+        slogan: "Your Feed, Your World",
+        pageTitle: "ফোন নম্বর ব্যবস্থাপনা",
+        pageSubtitle: "আপনার বর্তমান ফোন নম্বর দেখুন অথবা নতুন কান্ট্রি কোডসহ পরিবর্তন করুন।",
+        currentPhoneCardTitle: "বর্তমান ফোন নম্বরের তথ্য",
+        notOtpVerified: "OTP যাচাইকৃত নয়",
+        labelCountry: "দেশ",
+        labelPhone: "ফোন নম্বর",
+        updatePhoneCardTitle: "ফোন নম্বর পরিবর্তন করুন",
+        selectCountryLabel: "দেশ নির্বাচন করুন",
+        chooseCountryPlaceholder: "একটি দেশ নির্বাচন করুন",
+        loadingCountries: "দেশের তালিকা লোড হচ্ছে...",
+        searchCountryPlaceholder: "দেশের নাম বা কোড দিয়ে খুঁজুন...",
+        noCountriesFound: "কোনো দেশ খুঁজে পাওয়া যায়নি।",
+        emptyCountriesList: "ডাটাবেসে কোনো দেশের তথ্য পাওয়া যায়নি।",
+        newPhoneLabel: "নতুন ফোন নম্বর",
+        newPhonePlaceholder: "আপনার ফোন নম্বর লিখুন",
+        inputHint: "কান্ট্রি কোড বাদে শুধুমাত্র আপনার ফোন নম্বরটি লিখুন।",
+        previewPrefix: "সম্পূর্ণ নম্বর:",
+        verificationNote: "সেভ করলে আপনার প্রোফাইলে নতুন নম্বর সংরক্ষিত হবে। আলাদাভাবে OTP যাচাই না করা পর্যন্ত নম্বরটি ভেরিফায়েড হিসেবে গণ্য হবে না।",
+        saveChangesBtn: "পরিবর্তন সেভ করুন",
+        savingBtn: "সেভ হচ্ছে...",
+        modalOkBtn: "ঠিক আছে",
+        successTitle: "সফল হয়েছে",
+        errorTitle: "সতর্কতা",
+        loadErrorTitle: "অ্যাকাউন্টের তথ্য লোড করা যায়নি",
+        retryBtn: "আবার চেষ্টা করুন",
+        notSetFallback: "সেট করা নেই",
+        unknownCountryFallback: "অজানা দেশ",
+        // Exact Required Messages (Bangla equivalents)
+        errSelectCountry: "দয়া করে একটি দেশ নির্বাচন করুন।",
+        errEnterPhone: "দয়া করে আপনার ফোন নম্বর লিখুন।",
+        errInvalidPhone: "ফোন নম্বরটি সঠিক নয়।",
+        errCountryLoad: "দেশের তথ্য লোড করা সম্ভব হয়নি।",
+        errSessionExpired: "আপনার অ্যাকাউন্ট সেশনের মেয়াদ শেষ হয়ে গেছে।",
+        errUpdateFailed: "আপনার ফোন নম্বর আপডেট করা সম্ভব হয়নি।",
+        msgUpdateSuccess: "আপনার ফোন নম্বর সফলভাবে আপডেট করা হয়েছে।"
+      }
+    };
+
+    // =========================================================================
+    // 3. COUNTRY-SPECIFIC PHONE METADATA (NATIONAL SIGNIFICANT NUMBER LENGTHS)
+    // Used alongside Firestore calling codes for strict per-country validation
+    // =========================================================================
+    const COUNTRY_PHONE_RULES = {
+      "Afghanistan": { min: 9, max: 9, stripLeadingZero: true },
+      "Albania": { min: 9, max: 9, stripLeadingZero: true },
+      "Algeria": { min: 9, max: 9, stripLeadingZero: true },
+      "Argentina": { min: 10, max: 11, stripLeadingZero: true },
+      "Australia": { min: 9, max: 9, stripLeadingZero: true },
+      "Austria": { min: 10, max: 11, stripLeadingZero: true },
+      "Bahrain": { min: 8, max: 8, stripLeadingZero: false },
+      "Bangladesh": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["1"] },
+      "Belgium": { min: 9, max: 9, stripLeadingZero: true },
+      "Bhutan": { min: 8, max: 8, stripLeadingZero: false },
+      "Brazil": { min: 10, max: 11, stripLeadingZero: true },
+      "Brunei": { min: 7, max: 7, stripLeadingZero: false },
+      "Cambodia": { min: 8, max: 9, stripLeadingZero: true },
+      "Canada": { min: 10, max: 10, stripLeadingZero: false },
+      "China": { min: 11, max: 11, stripLeadingZero: false, startsWith: ["1"] },
+      "Colombia": { min: 10, max: 10, stripLeadingZero: false },
+      "Denmark": { min: 8, max: 8, stripLeadingZero: false },
+      "Egypt": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["1"] },
+      "Finland": { min: 9, max: 10, stripLeadingZero: true },
+      "France": { min: 9, max: 9, stripLeadingZero: true },
+      "Germany": { min: 10, max: 11, stripLeadingZero: true },
+      "Ghana": { min: 9, max: 9, stripLeadingZero: true },
+      "Greece": { min: 10, max: 10, stripLeadingZero: false },
+      "Hong Kong": { min: 8, max: 8, stripLeadingZero: false },
+      "India": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["6", "7", "8", "9"] },
+      "Indonesia": { min: 9, max: 12, stripLeadingZero: true, startsWith: ["8"] },
+      "Iran": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["9"] },
+      "Iraq": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["7"] },
+      "Ireland": { min: 9, max: 9, stripLeadingZero: true },
+      "Italy": { min: 9, max: 10, stripLeadingZero: false },
+      "Japan": { min: 10, max: 10, stripLeadingZero: true },
+      "Jordan": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["7"] },
+      "Kenya": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["7", "1"] },
+      "Kuwait": { min: 8, max: 8, stripLeadingZero: false },
+      "Lebanon": { min: 7, max: 8, stripLeadingZero: true },
+      "Malaysia": { min: 9, max: 10, stripLeadingZero: true, startsWith: ["1"] },
+      "Maldives": { min: 7, max: 7, stripLeadingZero: false },
+      "Mexico": { min: 10, max: 10, stripLeadingZero: false },
+      "Morocco": { min: 9, max: 9, stripLeadingZero: true },
+      "Myanmar": { min: 8, max: 10, stripLeadingZero: true, startsWith: ["9"] },
+      "Nepal": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["9"] },
+      "Netherlands": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["6"] },
+      "New Zealand": { min: 8, max: 10, stripLeadingZero: true },
+      "Nigeria": { min: 10, max: 10, stripLeadingZero: true },
+      "Norway": { min: 8, max: 8, stripLeadingZero: false },
+      "Oman": { min: 8, max: 8, stripLeadingZero: false },
+      "Pakistan": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["3"] },
+      "Philippines": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["9"] },
+      "Poland": { min: 9, max: 9, stripLeadingZero: false },
+      "Portugal": { min: 9, max: 9, stripLeadingZero: false },
+      "Qatar": { min: 8, max: 8, stripLeadingZero: false },
+      "Russia": { min: 10, max: 10, stripLeadingZero: false },
+      "Saudi Arabia": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["5"] },
+      "Singapore": { min: 8, max: 8, stripLeadingZero: false, startsWith: ["8", "9"] },
+      "South Africa": { min: 9, max: 9, stripLeadingZero: true },
+      "South Korea": { min: 9, max: 10, stripLeadingZero: true, startsWith: ["1"] },
+      "Spain": { min: 9, max: 9, stripLeadingZero: false },
+      "Sri Lanka": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["7"] },
+      "Sweden": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["7"] },
+      "Switzerland": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["7"] },
+      "Taiwan": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["9"] },
+      "Thailand": { min: 9, max: 9, stripLeadingZero: true },
+      "Turkey": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["5"] },
+      "United Arab Emirates": { min: 9, max: 9, stripLeadingZero: true, startsWith: ["5"] },
+      "United Kingdom": { min: 10, max: 10, stripLeadingZero: true, startsWith: ["7"] },
+      "United States": { min: 10, max: 10, stripLeadingZero: false },
+      "Vietnam": { min: 9, max: 10, stripLeadingZero: true }
+    };
+
+    // =========================================================================
+    // 4. APPLICATION STATE
+    // =========================================================================
+    let currentLang = localStorage.getItem("language") === "bangla" ? "bangla" : "english";
+    let currentUser = null;
+    let userDocData = null;
+    let countriesList = []; // Array of { id, name, flag, code }
+    let countriesMap = new Map(); // Key: Document ID (Country Name)
+    let countriesLoadedSuccessfully = false;
+    let selectedCountry = null; // { id, name, flag, code }
+    let isSaving = false;
+
+    // =========================================================================
+    // 5. DOM REFERENCES
+    // =========================================================================
+    const loadingSkeleton = document.getElementById("loadingSkeleton");
+    const fatalErrorCard = document.getElementById("fatalErrorCard");
+    const fatalErrorText = document.getElementById("fatalErrorText");
+    const btnRetryLoad = document.getElementById("btnRetryLoad");
+    const phoneInterface = document.getElementById("phoneInterface");
+
+    const currentFlagEl = document.getElementById("currentFlag");
+    const currentCountryNameEl = document.getElementById("currentCountryName");
+    const currentFullPhoneEl = document.getElementById("currentFullPhone");
+
+    const countryDropdownWrapper = document.getElementById("countryDropdownWrapper");
+    const countryDropdownBtn = document.getElementById("countryDropdownBtn");
+    const selectedCountryDisplay = document.getElementById("selectedCountryDisplay");
+    const countryDropdownMenu = document.getElementById("countryDropdownMenu");
+    const countrySearchInput = document.getElementById("countrySearchInput");
+    const countryDropdownList = document.getElementById("countryDropdownList");
+
+    const phoneInputGroup = document.getElementById("phoneInputGroup");
+    const callingCodeDisplay = document.getElementById("callingCodeDisplay");
+    const newPhoneInput = document.getElementById("newPhoneInput");
+    const fullNumberPreview = document.getElementById("fullNumberPreview");
+
+    const phoneUpdateForm = document.getElementById("phoneUpdateForm");
+    const btnSaveChanges = document.getElementById("btnSaveChanges");
+    const btnSaveText = document.getElementById("btnSaveText");
+
+    const customModalBackdrop = document.getElementById("customModalBackdrop");
+    const modalIconContainer = document.getElementById("modalIconContainer");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalMessage = document.getElementById("modalMessage");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const toastContainer = document.getElementById("toastContainer");
+
+    // =========================================================================
+    // 6. LANGUAGE ENGINE
+    // =========================================================================
+    function t(key) {
+      return (i18n[currentLang] && i18n[currentLang][key]) || i18n.english[key] || key;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "bangla" ? "bangla" : "english";
+      localStorage.setItem("language", currentLang);
+
+      document.documentElement.lang = currentLang === "bangla" ? "bn" : "en";
+      document.body.classList.toggle("lang-bn", currentLang === "bangla");
+
+      document.getElementById("btnLangEn").classList.toggle("active", currentLang === "english");
+      document.getElementById("btnLangBn").classList.toggle("active", currentLang === "bangla");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key) el.textContent = t(key);
+      });
+
+      countrySearchInput.placeholder = t("searchCountryPlaceholder");
+      newPhoneInput.placeholder = t("newPhonePlaceholder");
+
+      if (isSaving) {
+        btnSaveText.textContent = t("savingBtn");
+      } else {
+        btnSaveText.textContent = t("saveChangesBtn");
+      }
+
+      renderSelectedCountryTrigger();
+      renderExistingPhoneCard();
+      updatePhonePreview();
+    }
+
+    document.getElementById("btnLangEn").addEventListener("click", () => applyLanguage("english"));
+    document.getElementById("btnLangBn").addEventListener("click", () => applyLanguage("bangla"));
+
+    // =========================================================================
+    // 7. CUSTOM MODAL & TOAST SYSTEM
+    // =========================================================================
+    function showModal(type, messageKeyOrText, isRawText = false) {
+      const msg = isRawText ? messageKeyOrText : t(messageKeyOrText);
+      const isSuccess = type === "success";
+
+      modalIconContainer.className = `modal-icon ${isSuccess ? "success" : "error"}`;
+      modalIconContainer.innerHTML = isSuccess
+        ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+      modalTitle.textContent = isSuccess ? t("successTitle") : t("errorTitle");
+      modalMessage.textContent = msg;
+      modalCloseBtn.textContent = t("modalOkBtn");
+
+      customModalBackdrop.classList.add("open");
+      modalCloseBtn.focus();
+    }
+
+    function closeModal() {
+      customModalBackdrop.classList.remove("open");
+    }
+
+    modalCloseBtn.addEventListener("click", closeModal);
+    customModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === customModalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (customModalBackdrop.classList.contains("open")) closeModal();
+        if (countryDropdownMenu.classList.contains("open")) closeDropdown();
+      }
+    });
+
+    function showToast(type, messageKeyOrText, isRawText = false) {
+      const msg = isRawText ? messageKeyOrText : t(messageKeyOrText);
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.innerHTML = type === "success"
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${escapeHtml(msg)}</span>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg><span>${escapeHtml(msg)}</span>`;
+
+      toastContainer.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.2s ease";
+        setTimeout(() => toast.remove(), 220);
+      }, 3600);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // =========================================================================
+    // 8. LOAD ALL COUNTRIES FROM FIRESTORE (WITH PAGINATION)
+    // =========================================================================
+    async function loadAllCountriesFromFirestore() {
+      countriesList = [];
+      countriesMap.clear();
+      countriesLoadedSuccessfully = false;
+
+      countryDropdownBtn.disabled = true;
+      selectedCountryDisplay.innerHTML = `<span class="placeholder-text">${escapeHtml(t("loadingCountries"))}</span>`;
+
+      const countryColRef = collection(db, "country");
+      const pageSize = 250;
+      let lastVisibleDoc = null;
+      let hasMore = true;
+
+      try {
+        while (hasMore) {
+          const q = lastVisibleDoc
+            ? query(countryColRef, orderBy("__name__"), startAfter(lastVisibleDoc), limit(pageSize))
+            : query(countryColRef, orderBy("__name__"), limit(pageSize));
+
+          const snapshot = await getDocs(q);
+
+          snapshot.forEach((docSnap) => {
+            const data = docSnap.data();
+            const countryName = docSnap.id.trim();
+            const flag = typeof data.flag === "string" ? data.flag.trim() : "";
+            let code = typeof data.code === "string" ? data.code.trim() : "";
+
+            if (code && !code.startsWith("+")) {
+              code = "+" + code;
+            }
+
+            if (countryName && code) {
+              const countryObj = {
+                id: countryName,
+                name: countryName,
+                flag: flag,
+                code: code
+              };
+              countriesList.push(countryObj);
+              countriesMap.set(countryName, countryObj);
+            }
+          });
+
+          if (snapshot.docs.length < pageSize) {
+            hasMore = false;
+          } else {
+            lastVisibleDoc = snapshot.docs[snapshot.docs.length - 1];
+          }
+        }
+
+        // Strict Alphabetical Sorting by Country Name
+        countriesList.sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+
+        if (countriesList.length === 0) {
+          countriesLoadedSuccessfully = false;
+          countryDropdownBtn.disabled = true;
+          selectedCountryDisplay.innerHTML = `<span class="placeholder-text">${escapeHtml(t("emptyCountriesList"))}</span>`;
+          showToast("error", "errCountryLoad");
+          return false;
+        }
+
+        countriesLoadedSuccessfully = true;
+        countryDropdownBtn.disabled = false;
+        renderDropdownOptions(countriesList);
+        return true;
+
+      } catch (error) {
+        console.error("Firestore country load error:", error);
+        countriesLoadedSuccessfully = false;
+        countryDropdownBtn.disabled = true;
+        selectedCountryDisplay.innerHTML = `<span class="placeholder-text">${escapeHtml(t("errCountryLoad"))}</span>`;
+        showToast("error", "errCountryLoad");
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 9. SEARCHABLE DROPDOWN LOGIC
+    // =========================================================================
+    function openDropdown() {
+      if (!countriesLoadedSuccessfully || countryDropdownBtn.disabled) return;
+      countryDropdownMenu.classList.add("open");
+      countryDropdownBtn.classList.add("open");
+      countryDropdownBtn.setAttribute("aria-expanded", "true");
+      countrySearchInput.value = "";
+      renderDropdownOptions(countriesList);
+      setTimeout(() => countrySearchInput.focus(), 40);
+    }
+
+    function closeDropdown() {
+      countryDropdownMenu.classList.remove("open");
+      countryDropdownBtn.classList.remove("open");
+      countryDropdownBtn.setAttribute("aria-expanded", "false");
+    }
+
+    countryDropdownBtn.addEventListener("click", () => {
+      if (countryDropdownMenu.classList.contains("open")) {
+        closeDropdown();
+      } else {
+        openDropdown();
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!countryDropdownWrapper.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    countrySearchInput.addEventListener("input", () => {
+      const term = countrySearchInput.value.trim().toLowerCase();
+      if (!term) {
+        renderDropdownOptions(countriesList);
+        return;
+      }
+
+      const normalizedTermNoPlus = term.replace(/^\+/, "");
+      const filtered = countriesList.filter((item) => {
+        const nameMatch = item.name.toLowerCase().includes(term);
+        const codeMatch = item.code.toLowerCase().includes(term) ||
+                          item.code.replace(/^\+/, "").includes(normalizedTermNoPlus);
+        return nameMatch || codeMatch;
+      });
+
+      renderDropdownOptions(filtered);
+    });
+
+    function renderDropdownOptions(items) {
+      countryDropdownList.innerHTML = "";
+
+      if (!items || items.length === 0) {
+        const li = document.createElement("li");
+        li.className = "dropdown-state-msg";
+        li.textContent = t("noCountriesFound");
+        countryDropdownList.appendChild(li);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      items.forEach((country) => {
+        const li = document.createElement("li");
+        li.className = "dropdown-item";
+        if (selectedCountry && selectedCountry.id === country.id) {
+          li.classList.add("selected");
+        }
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", selectedCountry && selectedCountry.id === country.id ? "true" : "false");
+
+        li.innerHTML = `
+          <div class="item-left">
+            <span class="flag-display" aria-hidden="true">${escapeHtml(country.flag)}</span>
+            <span class="item-name">${escapeHtml(country.name)}</span>
+          </div>
+          <span class="item-code">${escapeHtml(country.code)}</span>
+        `;
+
+        li.addEventListener("click", () => {
+          selectCountry(country);
+          closeDropdown();
+        });
+
+        fragment.appendChild(li);
+      });
+
+      countryDropdownList.appendChild(fragment);
+    }
+
+    function selectCountry(country) {
+      selectedCountry = country;
+      renderSelectedCountryTrigger();
+      callingCodeDisplay.textContent = country ? country.code : "+--";
+      phoneInputGroup.classList.remove("has-error");
+      updatePhonePreview();
+    }
+
+    function renderSelectedCountryTrigger() {
+      if (!countriesLoadedSuccessfully && countriesList.length === 0) {
+        return;
+      }
+      if (!selectedCountry) {
+        selectedCountryDisplay.innerHTML = `<span class="placeholder-text">${escapeHtml(t("chooseCountryPlaceholder"))}</span>`;
+        callingCodeDisplay.textContent = "+--";
+        return;
+      }
+
+      selectedCountryDisplay.innerHTML = `
+        <span class="flag-display" aria-hidden="true">${escapeHtml(selectedCountry.flag)}</span>
+        <span class="selected-country-name">${escapeHtml(selectedCountry.name)}</span>
+        <span class="selected-country-code">${escapeHtml(selectedCountry.code)}</span>
+      `;
+    }
+
+    // =========================================================================
+    // 10. EXISTING PHONE CARD RENDERING
+    // =========================================================================
+    function renderExistingPhoneCard() {
+      if (!userDocData) return;
+
+      const savedCountryName = typeof userDocData.country === "string" ? userDocData.country.trim() : "";
+      const savedPhone = typeof userDocData.phone === "string" ? userDocData.phone.trim() : "";
+
+      const matchedCountry = savedCountryName ? countriesMap.get(savedCountryName) : null;
+
+      if (matchedCountry) {
+        currentFlagEl.textContent = matchedCountry.flag || "";
+        currentCountryNameEl.textContent = matchedCountry.name;
+      } else if (savedCountryName) {
+        currentFlagEl.textContent = "";
+        currentCountryNameEl.textContent = savedCountryName;
+      } else {
+        currentFlagEl.textContent = "";
+        currentCountryNameEl.textContent = t("notSetFallback");
+      }
+
+      currentFullPhoneEl.textContent = savedPhone || t("notSetFallback");
+    }
+
+    // =========================================================================
+    // 11. PHONE NUMBER NORMALIZATION & STRICT COUNTRY-SPECIFIC VALIDATION
+    // =========================================================================
+    function normalizeAndValidatePhone(rawInput, country) {
+      if (!country || !country.id || !country.code) {
+        return { valid: false, errorKey: "errSelectCountry" };
+      }
+
+      const trimmed = rawInput.trim();
+      if (!trimmed) {
+        return { valid: false, errorKey: "errEnterPhone" };
+      }
+
+      // Reject letters or unexpected symbols (allow digits, spaces, hyphens, parentheses only)
+      if (!/^[0-9\s\-()]+$/.test(trimmed)) {
+        return { valid: false, errorKey: "errInvalidPhone" };
+      }
+
+      // Extract pure digits
+      let digitsOnly = trimmed.replace(/\D/g, "");
+      if (!digitsOnly) {
+        return { valid: false, errorKey: "errEnterPhone" };
+      }
+
+      const callingDigits = country.code.replace(/\D/g, "");
+      const rule = COUNTRY_PHONE_RULES[country.name] || null;
+
+      // Prevent duplicate country calling code if user accidentally typed it
+      // (e.g., typing 8801316187435 when +880 is already selected)
+      if (digitsOnly.startsWith(callingDigits)) {
+        const withoutPrefix = digitsOnly.slice(callingDigits.length);
+        if (rule) {
+          const normalizedRemainder = rule.stripLeadingZero ? withoutPrefix.replace(/^0+/, "") : withoutPrefix;
+          if (normalizedRemainder.length >= rule.min && normalizedRemainder.length <= rule.max) {
+            // Reject duplicate country code entry explicitly per requirement
+            return { valid: false, errorKey: "errInvalidPhone" };
+          }
+        } else if (withoutPrefix.length >= 7) {
+          return { valid: false, errorKey: "errInvalidPhone" };
+        }
+      }
+
+      // Normalize national significant number (e.g. Bangladesh 01316187435 -> 1316187435)
+      let nationalNumber = digitsOnly;
+      if (rule && rule.stripLeadingZero && nationalNumber.startsWith("0")) {
+        nationalNumber = nationalNumber.replace(/^0+/, "");
+      } else if (!rule && nationalNumber.startsWith("0")) {
+        nationalNumber = nationalNumber.replace(/^0+/, "");
+      }
+
+      // Apply country-specific length and prefix metadata if available
+      if (rule) {
+        if (nationalNumber.length < rule.min || nationalNumber.length > rule.max) {
+          return { valid: false, errorKey: "errInvalidPhone" };
+        }
+        if (Array.isArray(rule.startsWith) && rule.startsWith.length > 0) {
+          const validPrefix = rule.startsWith.some((prefix) => nationalNumber.startsWith(prefix));
+          if (!validPrefix) {
+            return { valid: false, errorKey: "errInvalidPhone" };
+          }
+        }
+      } else {
+        // ITU-T E.164 international standard: max 15 total digits (calling code + national number), min 7 national digits
+        const totalDigits = callingDigits.length + nationalNumber.length;
+        if (nationalNumber.length < 6 || nationalNumber.length > 13 || totalDigits > 15) {
+          return { valid: false, errorKey: "errInvalidPhone" };
+        }
+      }
+
+      const fullInternationalPhone = `${country.code}${nationalNumber}`;
+
+      // Final E.164 structural verification
+      if (!/^\+[1-9]\d{6,14}$/.test(fullInternationalPhone)) {
+        return { valid: false, errorKey: "errInvalidPhone" };
+      }
+
+      return {
+        valid: true,
+        nationalNumber,
+        fullPhoneNumber: fullInternationalPhone
+      };
+    }
+
+    function updatePhonePreview() {
+      const raw = newPhoneInput.value.trim();
+      if (!selectedCountry || !raw) {
+        fullNumberPreview.textContent = "";
+        return;
+      }
+
+      const digits = raw.replace(/\D/g, "");
+      if (!digits) {
+        fullNumberPreview.textContent = "";
+        return;
+      }
+
+      const rule = COUNTRY_PHONE_RULES[selectedCountry.name];
+      const normalized = (rule ? rule.stripLeadingZero : true) ? digits.replace(/^0+/, "") : digits;
+      fullNumberPreview.textContent = `${t("previewPrefix")} ${selectedCountry.code}${normalized}`;
+    }
+
+    newPhoneInput.addEventListener("input", () => {
+      phoneInputGroup.classList.remove("has-error");
+      updatePhonePreview();
+    });
+
+    // =========================================================================
+    // 12. SAVE CHANGES & FIRESTORE UPDATE
+    // =========================================================================
+    phoneUpdateForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (isSaving) return;
+
+      // 1. Auth & Session Check
+      const activeUser = auth.currentUser;
+      if (!activeUser || !activeUser.uid) {
+        showModal("error", "errSessionExpired");
+        setTimeout(() => { window.location.href = "/login"; }, 1800);
+        return;
+      }
+
+      // 2. Email Verification Check
+      if (!activeUser.emailVerified) {
+        window.location.href = "/signup1";
+        return;
+      }
+
+      // 3. Country Loaded & Selection Check
+      if (!countriesLoadedSuccessfully || countriesMap.size === 0) {
+        showModal("error", "errCountryLoad");
+        return;
+      }
+
+      if (!selectedCountry || !countriesMap.has(selectedCountry.id)) {
+        showModal("error", "errSelectCountry");
+        return;
+      }
+
+      const verifiedCountry = countriesMap.get(selectedCountry.id);
+      if (!verifiedCountry.code || !verifiedCountry.code.startsWith("+")) {
+        showModal("error", "errCountryLoad");
+        return;
+      }
+
+      // 4. Phone Number Validation
+      const validation = normalizeAndValidatePhone(newPhoneInput.value, verifiedCountry);
+      if (!validation.valid) {
+        phoneInputGroup.classList.add("has-error");
+        newPhoneInput.focus();
+        showModal("error", validation.errorKey);
+        return;
+      }
+
+      // 5. Lock UI & Prevent Duplicate Submissions
+      isSaving = true;
+      btnSaveChanges.disabled = true;
+      btnSaveText.textContent = t("savingBtn");
+      const spinnerEl = document.createElement("span");
+      spinnerEl.className = "spinner";
+      btnSaveChanges.prepend(spinnerEl);
+
+      try {
+        const userRef = doc(db, "users", activeUser.uid);
+
+        // Verify User Document Exists & Not Suspended before writing
+        const freshUserSnap = await getDoc(userRef);
+        if (!freshUserSnap.exists()) {
+          window.location.href = "/signup1";
+          return;
+        }
+        if (freshUserSnap.data().suspended === true) {
+          window.location.href = "/suspend";
+          return;
+        }
+
+        // Single atomic updateDoc() modifying ONLY the 3 allowed fields
+        const payload = {
+          country: verifiedCountry.id,
+          countryCode: verifiedCountry.code,
+          phone: validation.fullPhoneNumber
+        };
+
+        await updateDoc(userRef, payload);
+
+        // Update local state & UI immediately
+        userDocData = {
+          ...freshUserSnap.data(),
+          ...payload
+        };
+
+        renderExistingPhoneCard();
+        newPhoneInput.value = "";
+        fullNumberPreview.textContent = "";
+
+        showModal("success", "msgUpdateSuccess");
+        showToast("success", "msgUpdateSuccess");
+
+      } catch (err) {
+        console.error("Firestore phone update error:", err);
+        showModal("error", "errUpdateFailed");
+      } finally {
+        isSaving = false;
+        btnSaveChanges.disabled = false;
+        if (spinnerEl.parentNode) spinnerEl.remove();
+        btnSaveText.textContent = t("saveChangesBtn");
+      }
+    });
+
+    // =========================================================================
+    // 13. AUTHENTICATION & INITIALIZATION PIPELINE
+    // =========================================================================
+    async function initializeUserWorkspace(user) {
+      loadingSkeleton.classList.remove("hidden");
+      fatalErrorCard.classList.add("hidden");
+      phoneInterface.classList.add("hidden");
+
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+
+        // Document missing -> redirect to /signup1
+        if (!userSnap.exists()) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const data = userSnap.data();
+
+        // Check email verification
+        if (!user.emailVerified) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        // Check account suspension
+        if (data.suspended === true) {
+          window.location.replace("/suspend");
+          return;
+        }
+
+        userDocData = data;
+
+        // Load all countries from Firestore
+        await loadAllCountriesFromFirestore();
+
+        // Pre-select existing user country in dropdown if valid in Firestore
+        if (userDocData.country && countriesMap.has(userDocData.country)) {
+          selectCountry(countriesMap.get(userDocData.country));
+        } else {
+          renderSelectedCountryTrigger();
+        }
+
+        renderExistingPhoneCard();
+
+        loadingSkeleton.classList.add("hidden");
+        phoneInterface.classList.remove("hidden");
+
+      } catch (error) {
+        // Do NOT treat Firestore network/permission errors as missing document
+        console.error("Error loading user document:", error);
+        loadingSkeleton.classList.add("hidden");
+        fatalErrorText.textContent = t("errCountryLoad");
+        fatalErrorCard.classList.remove("hidden");
+      }
+    }
+
+    btnRetryLoad.addEventListener("click", () => {
+      if (currentUser) {
+        initializeUserWorkspace(currentUser);
+      }
+    });
+
+    // Apply initial saved language
+    applyLanguage(currentLang);
+
+    // Auth State Observer
+    onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        window.location.replace("/login");
+        return;
+      }
+
+      if (!user.emailVerified) {
+        window.location.replace("/signup1");
+        return;
+      }
+
+      currentUser = user;
+      initializeUserWorkspace(user);
+    });
+  </script>
+</body>
+</html>
