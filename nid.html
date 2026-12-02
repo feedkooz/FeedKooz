@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="seoTitle">Verify Your Identity — FeedKooz</title>
+  <meta name="description" data-i18n-content="seoDescription" content="Submit your identity document to help establish trust and verify your FeedKooz account." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2705BE" />
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+
+  <style>
+    :root {
+      --brand-primary: #2705BE;
+      --brand-primary-hover: #1d0491;
+      --brand-primary-soft: rgba(39, 5, 190, 0.08);
+      --brand-primary-border: rgba(39, 5, 190, 0.22);
+      --bg-page: #F7F8FC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F3F9;
+      --text-primary: #111322;
+      --text-secondary: #4A4F6A;
+      --text-muted: #6E7491;
+      --border-color: #E2E6F0;
+      --success-bg: #ECFDF3;
+      --success-border: #ABEFC6;
+      --success-text: #067647;
+      --warning-bg: #FFFAEB;
+      --warning-border: #FEDF89;
+      --warning-text: #B54708;
+      --danger-bg: #FEF3F2;
+      --danger-border: #FECDCA;
+      --danger-text: #B42318;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(17, 19, 34, 0.05);
+      --shadow-md: 0 8px 24px rgba(17, 19, 34, 0.06);
+      --shadow-lg: 0 20px 48px rgba(17, 19, 34, 0.14);
+      --transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      padding: 4px;
+      border: 1px solid var(--border-color);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-slogan {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main Container */
+    .page-main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    /* Auth Gate / Loading */
+    .gate-card {
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--brand-primary-soft);
+      border-top-color: var(--brand-primary);
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Hero / Info Section */
+    .hero-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .icon-badge {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    @media (min-width: 640px) {
+      .rules-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .rule-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--brand-primary);
+      margin-top: 2px;
+    }
+
+    .doc-type-row {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .select-control {
+      max-width: 420px;
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .select-control:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 3px var(--brand-primary-soft);
+    }
+
+    /* Upload Cards Grid */
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .upload-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .upload-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .upload-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .upload-card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .status-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .status-pill.ready {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border-color: var(--success-border);
+    }
+
+    .status-pill.processing {
+      background: var(--brand-primary-soft);
+      color: var(--brand-primary);
+      border-color: var(--brand-primary-border);
+    }
+
+    .status-pill.error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    .dropzone {
+      border: 1.5px dashed #B9C1D9;
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      padding: 20px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--brand-primary);
+      background: var(--brand-primary-soft);
+    }
+
+    .dropzone:focus-visible {
+      outline: 3px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    .dropzone-icon {
+      width: 34px;
+      height: 34px;
+      color: var(--brand-primary);
+    }
+
+    .dropzone-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .dropzone-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 190px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+    }
+
+    .file-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--brand-primary);
+      transition: width 220ms ease;
+    }
+
+    .inline-error {
+      font-size: 0.84rem;
+      color: var(--danger-text);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: none;
+    }
+
+    .inline-error.visible {
+      display: block;
+    }
+
+    .btn-secondary {
+      align-self: flex-start;
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-subtle);
+      border-color: #C9D0E3;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Warning Card */
+    .warning-card {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .warning-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      color: var(--warning-text);
+    }
+
+    .warning-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--warning-text);
+    }
+
+    .warning-body {
+      margin: 0 0 12px;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    .warning-extra {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(181, 71, 8, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .warning-extra-title {
+      margin: 0 0 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .warning-extra-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .confirm-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: 6px;
+    }
+
+    .confirm-checkbox {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--brand-primary);
+      cursor: pointer;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .confirm-label {
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    /* Submit Bar */
+    .submit-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 640px) {
+      .submit-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .upload-status-text {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .btn-primary {
+      background: var(--brand-primary);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 13px 24px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background var(--transition), opacity var(--transition), transform var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-primary-hover);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Locked / Completed State */
+    .locked-banner {
+      border-left: 4px solid var(--success-text);
+    }
+
+    .locked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .ref-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    @media (min-width: 640px) {
+      .ref-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .ref-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .ref-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .ref-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+
+    /* Recovery State */
+    .recovery-card {
+      border-left: 4px solid var(--danger-text);
+    }
+
+    /* Custom Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(17, 19, 34, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      padding: 24px;
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-desc {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .toast.success {
+      background: var(--success-text);
+    }
+
+    .toast.error {
+      background: var(--danger-text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-lockup" href="/" aria-label="FeedKooz Home">
+        <img class="brand-logo" src="images/logo.png" alt="FeedKooz Logo" />
+        <span class="brand-text">
+          <span class="brand-name">FeedKooz</span>
+          <span class="brand-slogan" data-i18n="slogan">Your Feed, Your World</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language Selector">
+          <button type="button" class="lang-btn" id="btnLangEn" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" id="btnLangBn" aria-pressed="false">বাংলা</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main" id="mainContent">
+    <!-- Auth & Eligibility Loading State -->
+    <section class="card gate-card" id="authGateCard" aria-live="polite">
+      <div class="spinner" id="gateSpinner"></div>
+      <h1 class="page-title" id="gateTitle" data-i18n="verifyingSession">Verifying your account session...</h1>
+      <p class="page-subtitle" id="gateMessage" data-i18n="verifyingSessionDesc">Please wait while we confirm your authentication and submission status.</p>
+    </section>
+
+    <!-- Case A: Permanent Submission Completed -->
+    <section class="card locked-banner hidden" id="completedSection" aria-labelledby="completedHeading">
+      <div class="locked-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span data-i18n="permanentlySubmittedBadge">Permanently Submitted</span>
+      </div>
+      <h1 class="page-title" id="completedHeading" data-i18n="alreadySubmittedTitle">Identity Documents Already Submitted</h1>
+      <p class="page-subtitle" data-i18n="alreadySubmittedDesc">
+        Your identity documents have already been submitted and recorded for your account. They are permanently locked and cannot be edited, replaced, or deleted from this page.
+      </p>
+
+      <div class="ref-list">
+        <div class="ref-box">
+          <div class="ref-label" data-i18n="frontSide">Front Side</div>
+          <div class="ref-value" id="savedFrontRef"></div>
+        </div>
+        <div class="ref-box">
+          <div class="ref-label" data-i18n="backSide">Back Side</div>
+          <div class="ref-value" id="savedBackRef"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partial Submission Recovery State -->
+    <section class="card recovery-card hidden" id="recoverySection" aria-labelledby="recoveryHeading">
+      <h1 class="page-title" id="recoveryHeading" data-i18n="partialSubmissionTitle">Incomplete Previous Submission Detected</h1>
+      <p class="page-subtitle" data-i18n="partialSubmissionDesc">
+        Only one document side was recorded during a previous attempt. Automatic re-submission and overwriting are disabled to protect your account integrity. Please contact FeedKooz support for assistance.
+      </p>
+      <div class="ref-list" id="partialRefList"></div>
+    </section>
+
+    <!-- Case B: Submission Interface -->
+    <div id="submissionInterface" class="hidden">
+      <section class="card" aria-labelledby="verifyHeading">
+        <div class="hero-header">
+          <div class="icon-badge" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <h1 class="page-title" id="verifyHeading" data-i18n="verifyHeading">Verify Your Identity</h1>
+            <p class="page-subtitle" data-i18n="verifyDesc">Submit your identity document to help establish trust and verify your account.</p>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <div class="rule-item">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span data-i18n="ruleOwner">The document must belong to you or your business.</span>
+          </div>
+          <div class="rule-item">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span data-i18n="ruleCountry">It must be issued for the country associated with your account.</span>
+          </div>
+          <div class="rule-item">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span data-i18n="ruleGenuine">It must be genuine, complete, and clearly readable, including both front and back sides.</span>
+          </div>
+          <div class="rule-item">
+            <svg class="rule-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span data-i18n="ruleNotOther">It must not belong to another person or an unrelated business.</span>
+          </div>
+        </div>
+
+        <div class="doc-type-row">
+          <label class="field-label" for="documentTypeSelect" data-i18n="docTypeLabel">Document Type (Optional)</label>
+          <select id="documentTypeSelect" class="select-control">
+            <option value="national_id" data-i18n="docTypeNid">National Identity Card</option>
+            <option value="business_id" data-i18n="docTypeBusiness">Business Identity Document</option>
+            <option value="other_official_id" data-i18n="docTypeOther">Other officially issued identity document accepted by the platform</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="upload-grid">
+        <!-- Card 1: Front Side -->
+        <section class="upload-card" aria-labelledby="frontCardTitle">
+          <div class="upload-card-header">
+            <h2 class="upload-card-title" id="frontCardTitle" data-i18n="frontSide">Front Side</h2>
+            <span class="status-pill" id="frontStatusBadge" data-i18n="notSelected">Not selected</span>
+          </div>
+
+          <input type="file" id="frontFileInput" class="sr-only" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+
+          <div class="dropzone" id="frontDropzone" tabindex="0" role="button" aria-describedby="frontHint">
+            <svg class="dropzone-icon" id="frontEmptyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <img id="frontPreviewImg" class="preview-img hidden" alt="Front side document preview" />
+            <p class="dropzone-text" id="frontDropText" data-i18n="selectFrontImage">Select Front Side image</p>
+            <p class="dropzone-hint" id="frontHint" data-i18n="supportedFormatsHint">JPEG, PNG, or WebP — auto-compressed to 100 KB or less</p>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="frontProgressBar"></div>
+          </div>
+
+          <div class="file-meta" id="frontMeta">
+            <span id="frontSizeLabel" data-i18n="sizeNone">Size: —</span>
+            <span id="frontPrepLabel" data-i18n="prepWaiting">Waiting for selection</span>
+          </div>
+
+          <div class="inline-error" id="frontErrorBox" role="alert"></div>
+
+          <button type="button" class="btn-secondary" id="frontChangeBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span data-i18n="changeImage">Change Image</span>
+          </button>
+        </section>
+
+        <!-- Card 2: Back Side -->
+        <section class="upload-card" aria-labelledby="backCardTitle">
+          <div class="upload-card-header">
+            <h2 class="upload-card-title" id="backCardTitle" data-i18n="backSide">Back Side</h2>
+            <span class="status-pill" id="backStatusBadge" data-i18n="notSelected">Not selected</span>
+          </div>
+
+          <input type="file" id="backFileInput" class="sr-only" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" />
+
+          <div class="dropzone" id="backDropzone" tabindex="0" role="button" aria-describedby="backHint">
+            <svg class="dropzone-icon" id="backEmptyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <img id="backPreviewImg" class="preview-img hidden" alt="Back side document preview" />
+            <p class="dropzone-text" id="backDropText" data-i18n="selectBackImage">Select Back Side image</p>
+            <p class="dropzone-hint" id="backHint" data-i18n="supportedFormatsHint">JPEG, PNG, or WebP — auto-compressed to 100 KB or less</p>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="backProgressBar"></div>
+          </div>
+
+          <div class="file-meta" id="backMeta">
+            <span id="backSizeLabel" data-i18n="sizeNone">Size: —</span>
+            <span id="backPrepLabel" data-i18n="prepWaiting">Waiting for selection</span>
+          </div>
+
+          <div class="inline-error" id="backErrorBox" role="alert"></div>
+
+          <button type="button" class="btn-secondary" id="backChangeBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+            <span data-i18n="changeImage">Change Image</span>
+          </button>
+        </section>
+      </div>
+
+      <!-- Warning Card -->
+      <section class="warning-card" aria-labelledby="warningHeading">
+        <div class="warning-header">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <h2 class="warning-title" id="warningHeading" data-i18n="warningTitle">Important: Permanent Document Submission</h2>
+        </div>
+
+        <p class="warning-body" data-i18n="warningDesc">
+          Once you submit your identity documents, you cannot delete, replace, or update them from this page. Please make sure both images are correct, clear, and belong to you or your business.
+        </p>
+
+        <div class="warning-extra">
+          <h3 class="warning-extra-title" data-i18n="whyNowTitle">Why submit your documents now?</h3>
+          <p class="warning-extra-text" data-i18n="whyNowDesc">
+            By submitting your documents here, you may not need to submit your NID or business identity document again when applying for the FeedKooz Blue Badge, subject to the platform's verification policy.
+          </p>
+        </div>
+
+        <div class="confirm-row">
+          <input type="checkbox" id="permanentConfirmCheckbox" class="confirm-checkbox" />
+          <label for="permanentConfirmCheckbox" class="confirm-label" data-i18n="confirmCheckboxLabel">
+            I understand that this submission cannot be changed or deleted.
+          </label>
+        </div>
+      </section>
+
+      <!-- Submit Action Bar -->
+      <section class="card submit-bar">
+        <div class="upload-status-text" id="globalStatusText" data-i18n="statusSelectBoth">
+          Select both Front and Back images and confirm to enable submission.
+        </div>
+        <button type="button" class="btn-primary" id="submitDocumentsBtn" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span id="submitBtnLabel" data-i18n="submitDocuments">Submit Documents</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Custom Success Modal -->
+  <div class="modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successModalTitle">
+    <div class="modal-dialog">
+      <h2 class="modal-title" id="successModalTitle" data-i18n="successModalTitle">Submission Completed</h2>
+      <p class="modal-desc" data-i18n="successModalDesc">
+        Your Front and Back identity documents have been securely uploaded and permanently recorded on your account.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" id="closeSuccessModalBtn" data-i18n="viewSubmissionRecord">View Locked Submission</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Error Modal -->
+  <div class="modal-backdrop" id="errorModal" role="dialog" aria-modal="true" aria-labelledby="errorModalTitle">
+    <div class="modal-dialog">
+      <h2 class="modal-title" id="errorModalTitle" data-i18n="errorModalTitle">Submission Error</h2>
+      <p class="modal-desc" id="errorModalMessage"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="closeErrorModalBtn" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      runTransaction,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyBCDzReyVw6kugBysr376whoVaXsOISuR4",
+  authDomain: "feedkooz1.firebaseapp.com",
+  projectId: "feedkooz1",
+  storageBucket: "feedkooz1.firebasestorage.app",
+  messagingSenderId: "827914155299",
+  appId: "1:827914155299:web:0e941a50f7e25de46a8896",
+  measurementId: "G-K4G6VGBSR0"
+};
+    const WORKER_UPLOAD_URL = "https://feedkooz-nid-uploader.feedkooz.workers.dev/upload";
+    const MAX_IMAGE_BYTES = 102400; // 100 KB
+
+    const TRANSLATIONS = {
+      english: {
+        seoTitle: "Verify Your Identity — FeedKooz",
+        seoDescription: "Submit your identity document to help establish trust and verify your FeedKooz account.",
+        slogan: "Your Feed, Your World",
+        verifyingSession: "Verifying your account session...",
+        verifyingSessionDesc: "Please wait while we confirm your authentication and submission status.",
+        permanentlySubmittedBadge: "Permanently Submitted",
+        alreadySubmittedTitle: "Identity Documents Already Submitted",
+        alreadySubmittedDesc: "Your identity documents have already been submitted and recorded for your account. They are permanently locked and cannot be edited, replaced, or deleted from this page.",
+        partialSubmissionTitle: "Incomplete Previous Submission Detected",
+        partialSubmissionDesc: "Only one document side was recorded during a previous attempt. Automatic re-submission and overwriting are disabled to protect your account integrity. Please contact FeedKooz support for assistance.",
+        verifyHeading: "Verify Your Identity",
+        verifyDesc: "Submit your identity document to help establish trust and verify your account.",
+        ruleOwner: "The document must belong to you or your business.",
+        ruleCountry: "It must be issued for the country associated with your account.",
+        ruleGenuine: "It must be genuine, complete, and clearly readable, including both front and back sides.",
+        ruleNotOther: "It must not belong to another person or an unrelated business.",
+        docTypeLabel: "Document Type (Optional)",
+        docTypeNid: "National Identity Card",
+        docTypeBusiness: "Business Identity Document",
+        docTypeOther: "Other officially issued identity document accepted by the platform",
+        frontSide: "Front Side",
+        backSide: "Back Side",
+        notSelected: "Not selected",
+        readyStatus: "Ready",
+        processingStatus: "Processing",
+        errorStatus: "Error",
+        selectFrontImage: "Select Front Side image",
+        selectBackImage: "Select Back Side image",
+        supportedFormatsHint: "JPEG, PNG, or WebP — auto-compressed to 100 KB or less",
+        sizeNone: "Size: —",
+        prepWaiting: "Waiting for selection",
+        prepDecoding: "Decoding and resizing image...",
+        prepCompressing: "Compressing JPEG to 100 KB or less...",
+        prepReady: "Verified JPEG ready for upload",
+        prepFailed: "Compression limit exceeded",
+        changeImage: "Change Image",
+        warningTitle: "Important: Permanent Document Submission",
+        warningDesc: "Once you submit your identity documents, you cannot delete, replace, or update them from this page. Please make sure both images are correct, clear, and belong to you or your business.",
+        whyNowTitle: "Why submit your documents now?",
+        whyNowDesc: "By submitting your documents here, you may not need to submit your NID or business identity document again when applying for the FeedKooz Blue Badge, subject to the platform's verification policy.",
+        confirmCheckboxLabel: "I understand that this submission cannot be changed or deleted.",
+        statusSelectBoth: "Select both Front and Back images and confirm to enable submission.",
+        statusReadyToSubmit: "Both images are processed and confirmed. Ready to submit.",
+        statusUploading: "Uploading images and finalizing permanent record...",
+        submitDocuments: "Submit Documents",
+        successModalTitle: "Submission Completed",
+        successModalDesc: "Your Front and Back identity documents have been securely uploaded and permanently recorded on your account.",
+        viewSubmissionRecord: "View Locked Submission",
+        errorModalTitle: "Submission Error",
+        close: "Close",
+        errUnsupportedType: "Unsupported file format. Please select a JPEG, PNG, or WebP image.",
+        errDecodeFailed: "Unable to read the selected image file. Please choose a valid image.",
+        errTooLargeAfterCompression: "This image could not be compressed to 100 KB or less while preserving readability. Please select a clearer or smaller image.",
+        errBothRequired: "Please select and process both Front Side and Back Side images before submitting.",
+        errConfirmRequired: "Please confirm that you understand this submission cannot be changed or deleted.",
+        errAlreadySubmitted: "Documents have already been submitted for this account.",
+        toastLangChanged: "Language updated to English."
+      },
+      bangla: {
+        seoTitle: "আপনার পরিচয় যাচাই করুন — FeedKooz",
+        seoDescription: "আপনার FeedKooz অ্যাকাউন্টে আস্থা তৈরি ও যাচাই করতে পরিচয়পত্র জমা দিন।",
+        slogan: "Your Feed, Your World",
+        verifyingSession: "আপনার অ্যাকাউন্ট সেশন যাচাই করা হচ্ছে...",
+        verifyingSessionDesc: "আপনার লগইন এবং পূর্ববর্তী জমা দেওয়ার অবস্থা নিশ্চিত করার জন্য অনুগ্রহ করে অপেক্ষা করুন।",
+        permanentlySubmittedBadge: "স্থায়ীভাবে জমা দেওয়া হয়েছে",
+        alreadySubmittedTitle: "পরিচয়পত্র ইতিমধ্যে জমা দেওয়া হয়েছে",
+        alreadySubmittedDesc: "আপনার পরিচয়পত্র ইতিমধ্যে জমা দেওয়া হয়েছে এবং অ্যাকাউন্টে সংরক্ষিত আছে। এটি স্থায়ীভাবে লক করা হয়েছে এবং এই পেজ থেকে সম্পাদনা, পরিবর্তন বা মুছে ফেলা যাবে না।",
+        partialSubmissionTitle: "পূর্ববর্তী অসম্পূর্ণ জমা শনাক্ত হয়েছে",
+        partialSubmissionDesc: "আগের প্রচেষ্টায় ডকুমেন্টের মাত্র একটি দিক সংরক্ষিত হয়েছিল। আপনার অ্যাকাউন্টের নিরাপত্তার স্বার্থে স্বয়ংক্রিয় পুনরায় জমা বা ওভাররাইট বন্ধ রাখা হয়েছে। সহায়তার জন্য FeedKooz সাপোর্টে যোগাযোগ করুন।",
+        verifyHeading: "আপনার পরিচয় যাচাই করুন",
+        verifyDesc: "আপনার FeedKooz অ্যাকাউন্টে আস্থা তৈরি ও যাচাই করতে পরিচয়পত্র জমা দিন।",
+        ruleOwner: "ডকুমেন্টটি অবশ্যই আপনার বা আপনার প্রতিষ্ঠানের মালিকানাধীন হতে হবে।",
+        ruleCountry: "এটি আপনার অ্যাকাউন্টের সাথে যুক্ত দেশের জন্য ইস্যুকৃত হতে হবে।",
+        ruleGenuine: "ডকুমেন্টটি অবশ্যই আসল, সম্পূর্ণ এবং স্পষ্টভাবে পাঠযোগ্য হতে হবে—সামনের ও পেছনের উভয় দিকসহ।",
+        ruleNotOther: "এটি অন্য কোনো ব্যক্তি বা সম্পর্কহীন প্রতিষ্ঠানের হতে পারবে না।",
+        docTypeLabel: "ডকুমেন্টের ধরন (ঐচ্ছিক)",
+        docTypeNid: "জাতীয় পরিচয়পত্র (NID)",
+        docTypeBusiness: "ব্যবসায়িক পরিচয়পত্র",
+        docTypeOther: "প্ল্যাটফর্ম কর্তৃক গৃহীত অন্যান্য সরকারি পরিচয়পত্র",
+        frontSide: "সামনের দিক (Front Side)",
+        backSide: "পেছনের দিক (Back Side)",
+        notSelected: "নির্বাচিত নয়",
+        readyStatus: "প্রস্তুত",
+        processingStatus: "প্রক্রিয়াকরণ চলছে",
+        errorStatus: "ত্রুটি",
+        selectFrontImage: "সামনের দিকের ছবি নির্বাচন করুন",
+        selectBackImage: "পেছনের দিকের ছবি নির্বাচন করুন",
+        supportedFormatsHint: "JPEG, PNG, অথবা WebP — স্বয়ংক্রিয়ভাবে ১০০ KB বা তার কমে সংকুচিত হবে",
+        sizeNone: "সাইজ: —",
+        prepWaiting: "ছবি নির্বাচনের অপেক্ষায়",
+        prepDecoding: "ছবি ডিকোড ও রিসাইজ করা হচ্ছে...",
+        prepCompressing: "১০০ KB বা তার কমে JPEG সংকুচিত করা হচ্ছে...",
+        prepReady: "আপলোডের জন্য JPEG প্রস্তুত",
+        prepFailed: "১০০ KB সীমা অতিক্রম করেছে",
+        changeImage: "ছবি পরিবর্তন করুন",
+        warningTitle: "গুরুত্বপূর্ণ: স্থায়ী ডকুমেন্ট জমা",
+        warningDesc: "একবার পরিচয়পত্র জমা দিলে এই পেজ থেকে আর ডিলিট, পরিবর্তন বা নতুন করে আপলোড করা যাবে না। তাই জমা দেওয়ার আগে দুটি ছবিই ভালোভাবে যাচাই করুন।",
+        whyNowTitle: "এখনই কেন ডকুমেন্ট জমা দেবেন?",
+        whyNowDesc: "এখানে একবার ডকুমেন্ট জমা দিলে ভবিষ্যতে FeedKooz Blue Badge-এর জন্য আবেদন করার সময় একই পরিচয়পত্র আবার জমা দেওয়ার প্রয়োজন নাও হতে পারে। এটি প্ল্যাটফর্মের যাচাইকরণ নীতির ওপর নির্ভরশীল।",
+        confirmCheckboxLabel: "আমি বুঝতে পারছি যে এই জমা দেওয়া তথ্য পরিবর্তন বা ডিলিট করা যাবে না।",
+        statusSelectBoth: "জমা দেওয়ার বাটন সক্রিয় করতে সামনের ও পেছনের উভয় ছবি নির্বাচন করে নিশ্চিত করুন।",
+        statusReadyToSubmit: "উভয় ছবি প্রস্তুত ও নিশ্চিত করা হয়েছে। এখন জমা দিন।",
+        statusUploading: "ছবি আপলোড এবং স্থায়ী রেকর্ড সংরক্ষণ করা হচ্ছে...",
+        submitDocuments: "ডকুমেন্ট জমা দিন",
+        successModalTitle: "জমা সম্পন্ন হয়েছে",
+        successModalDesc: "আপনার পরিচয়পত্রের সামনের ও পেছনের ছবি নিরাপদে আপলোড এবং আপনার অ্যাকাউন্টে স্থায়ীভাবে সংরক্ষণ করা হয়েছে।",
+        viewSubmissionRecord: "সংরক্ষিত রেকর্ড দেখুন",
+        errorModalTitle: "জমা দেওয়ায় ত্রুটি",
+        close: "বন্ধ করুন",
+        errUnsupportedType: "অসমর্থিত ফাইল ফরম্যাট। অনুগ্রহ করে JPEG, PNG, বা WebP ছবি নির্বাচন করুন।",
+        errDecodeFailed: "নির্বাচিত ছবিটি পড়া যাচ্ছে না। অনুগ্রহ করে একটি সঠিক ছবি বেছে নিন।",
+        errTooLargeAfterCompression: "পাঠযোগ্যতা বজায় রেখে ছবিটি ১০০ KB বা তার কমে সংকুচিত করা যায়নি। অনুগ্রহ করে আরও স্পষ্ট বা ছোট ছবি নির্বাচন করুন।",
+        errBothRequired: "জমা দেওয়ার আগে সামনের ও পেছনের উভয় ছবি নির্বাচন ও প্রস্তুত করুন।",
+        errConfirmRequired: "অনুগ্রহ করে নিশ্চিত করুন যে এই জমা পরিবর্তন বা ডিলিট করা যাবে না।",
+        errAlreadySubmitted: "এই অ্যাকাউন্টের জন্য পরিচয়পত্র ইতিমধ্যে জমা দেওয়া হয়েছে।",
+        toastLangChanged: "ভাষা বাংলায় পরিবর্তন করা হয়েছে।"
+      }
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentLang = localStorage.getItem("language") === "bangla" ? "bangla" : "english";
+    let currentUser = null;
+    let isSubmitting = false;
+
+    const processedState = {
+      front: { blob: null, fileName: "front.jpg", size: 0, ready: false, previewUrl: null },
+      back: { blob: null, fileName: "back.jpg", size: 0, ready: false, previewUrl: null }
+    };
+
+    // DOM references
+    const btnLangEn = document.getElementById("btnLangEn");
+    const btnLangBn = document.getElementById("btnLangBn");
+    const authGateCard = document.getElementById("authGateCard");
+    const gateTitle = document.getElementById("gateTitle");
+    const gateMessage = document.getElementById("gateMessage");
+    const completedSection = document.getElementById("completedSection");
+    const savedFrontRef = document.getElementById("savedFrontRef");
+    const savedBackRef = document.getElementById("savedBackRef");
+    const recoverySection = document.getElementById("recoverySection");
+    const partialRefList = document.getElementById("partialRefList");
+    const submissionInterface = document.getElementById("submissionInterface");
+    const documentTypeSelect = document.getElementById("documentTypeSelect");
+    const permanentConfirmCheckbox = document.getElementById("permanentConfirmCheckbox");
+    const submitDocumentsBtn = document.getElementById("submitDocumentsBtn");
+    const globalStatusText = document.getElementById("globalStatusText");
+    const successModal = document.getElementById("successModal");
+    const errorModal = document.getElementById("errorModal");
+    const errorModalMessage = document.getElementById("errorModalMessage");
+    const closeSuccessModalBtn = document.getElementById("closeSuccessModalBtn");
+    const closeErrorModalBtn = document.getElementById("closeErrorModalBtn");
+    const toastRegion = document.getElementById("toastRegion");
+
+    function t(key) {
+      return TRANSLATIONS[currentLang][key] || TRANSLATIONS.english[key] || key;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "0 B";
+      const kb = bytes / 1024;
+      return `${kb.toFixed(1)} KB (${bytes} B)`;
+    }
+
+    function showToast(message, type = "info") {
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      icon.setAttribute("width", "18");
+      icon.setAttribute("height", "18");
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute("fill", "none");
+      icon.setAttribute("stroke", "currentColor");
+      icon.setAttribute("stroke-width", "2.2");
+      const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circle.setAttribute("cx", "12");
+      circle.setAttribute("cy", "12");
+      circle.setAttribute("r", "10");
+      icon.appendChild(circle);
+
+      const span = document.createElement("span");
+      span.textContent = message;
+
+      toast.appendChild(icon);
+      toast.appendChild(span);
+      toastRegion.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3600);
+    }
+
+    function openErrorModal(message) {
+      errorModalMessage.textContent = message;
+      errorModal.classList.add("open");
+    }
+
+    function closeErrorModal() {
+      errorModal.classList.remove("open");
+    }
+
+    function openSuccessModal() {
+      successModal.classList.add("open");
+    }
+
+    function closeSuccessModal() {
+      successModal.classList.remove("open");
+      completedSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    closeErrorModalBtn.addEventListener("click", closeErrorModal);
+    closeSuccessModalBtn.addEventListener("click", closeSuccessModal);
+
+    function applyLanguage(lang, notify = false) {
+      currentLang = lang === "bangla" ? "bangla" : "english";
+      localStorage.setItem("language", currentLang);
+      document.documentElement.lang = currentLang === "bangla" ? "bn" : "en";
+
+      btnLangEn.setAttribute("aria-pressed", String(currentLang === "english"));
+      btnLangBn.setAttribute("aria-pressed", String(currentLang === "bangla"));
+
+      document.title = t("seoTitle");
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute("content", t("seoDescription"));
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+
+      refreshSideLabels("front");
+      refreshSideLabels("back");
+      updateSubmitButtonState();
+
+      if (notify) {
+        showToast(t("toastLangChanged"), "success");
+      }
+    }
+
+    btnLangEn.addEventListener("click", () => applyLanguage("english", true));
+    btnLangBn.addEventListener("click", () => applyLanguage("bangla", true));
+
+    function refreshSideLabels(side) {
+      const state = processedState[side];
+      const badge = document.getElementById(`${side}StatusBadge`);
+      const sizeLabel = document.getElementById(`${side}SizeLabel`);
+      const prepLabel = document.getElementById(`${side}PrepLabel`);
+      const dropText = document.getElementById(`${side}DropText`);
+
+      if (dropText) {
+        dropText.textContent = side === "front" ? t("selectFrontImage") : t("selectBackImage");
+      }
+
+      if (state.ready && state.size > 0) {
+        badge.textContent = t("readyStatus");
+        badge.className = "status-pill ready";
+        sizeLabel.textContent = `JPEG: ${formatBytes(state.size)}`;
+        prepLabel.textContent = t("prepReady");
+      } else {
+        badge.textContent = t("notSelected");
+        badge.className = "status-pill";
+        sizeLabel.textContent = t("sizeNone");
+        prepLabel.textContent = t("prepWaiting");
+      }
+    }
+
+    function updateSubmitButtonState() {
+      const bothReady = processedState.front.ready && processedState.back.ready;
+      const confirmed = permanentConfirmCheckbox.checked;
+      const canSubmit = Boolean(currentUser) && bothReady && confirmed && !isSubmitting;
+
+      submitDocumentsBtn.disabled = !canSubmit;
+
+      if (isSubmitting) {
+        globalStatusText.textContent = t("statusUploading");
+      } else if (bothReady && confirmed) {
+        globalStatusText.textContent = t("statusReadyToSubmit");
+      } else {
+        globalStatusText.textContent = t("statusSelectBoth");
+      }
+    }
+
+    permanentConfirmCheckbox.addEventListener("change", updateSubmitButtonState);
+
+    function isAllowedInputFile(file) {
+      if (!file) return false;
+      const allowedMimes = ["image/jpeg", "image/png", "image/webp"];
+      const lowerName = (file.name || "").toLowerCase();
+      const allowedExt = [".jpg", ".jpeg", ".png", ".webp"].some((ext) => lowerName.endsWith(ext));
+      return allowedMimes.includes(file.type) || allowedExt;
+    }
+
+    function loadImageElement(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error(t("errDecodeFailed")));
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error(t("errDecodeFailed")));
+          img.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function canvasToJpegBlob(canvas, quality) {
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => resolve(blob), "image/jpeg", quality);
+      });
+    }
+
+    async function processImageToJpegUnder100KB(file, side) {
+      const progressBar = document.getElementById(`${side}ProgressBar`);
+      const prepLabel = document.getElementById(`${side}PrepLabel`);
+      const badge = document.getElementById(`${side}StatusBadge`);
+
+      badge.textContent = t("processingStatus");
+      badge.className = "status-pill processing";
+      prepLabel.textContent = t("prepDecoding");
+      progressBar.style.width = "20%";
+
+      const img = await loadImageElement(file);
+      const origW = img.naturalWidth || img.width;
+      const origH = img.naturalHeight || img.height;
+
+      if (!origW || !origH) {
+        throw new Error(t("errDecodeFailed"));
+      }
+
+      // Preserve full document boundaries without cropping; start at reasonable max dimension for text legibility
+      const maxInitialDim = 1800;
+      let scale = Math.min(1, maxInitialDim / Math.max(origW, origH));
+      let canvas = document.createElement("canvas");
+      let ctx = canvas.getContext("2d", { alpha: false });
+
+      prepLabel.textContent = t("prepCompressing");
+      progressBar.style.width = "55%";
+
+      const qualities = [0.85, 0.76, 0.68, 0.6, 0.52, 0.44, 0.36];
+
+      for (let step = 0; step < 6; step++) {
+        canvas.width = Math.max(200, Math.round(origW * scale));
+        canvas.height = Math.max(200, Math.round(origH * scale));
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        for (const q of qualities) {
+          const blob = await canvasToJpegBlob(canvas, q);
+          progressBar.style.width = "80%";
+          if (blob && blob.size > 0 && blob.size <= MAX_IMAGE_BYTES) {
+            progressBar.style.width = "100%";
+            return blob;
+          }
+        }
+
+        // Step down dimensions proportionally while maintaining legibility floor
+        scale *= 0.82;
+        if (Math.max(canvas.width, canvas.height) < 520) {
+          break;
+        }
+      }
+
+      progressBar.style.width = "0%";
+      throw new Error(t("errTooLargeAfterCompression"));
+    }
+
+    async function handleFileSelection(side, file) {
+      const errorBox = document.getElementById(`${side}ErrorBox`);
+      const badge = document.getElementById(`${side}StatusBadge`);
+      const sizeLabel = document.getElementById(`${side}SizeLabel`);
+      const prepLabel = document.getElementById(`${side}PrepLabel`);
+      const previewImg = document.getElementById(`${side}PreviewImg`);
+      const emptyIcon = document.getElementById(`${side}EmptyIcon`);
+      const changeBtn = document.getElementById(`${side}ChangeBtn`);
+      const progressBar = document.getElementById(`${side}ProgressBar`);
+
+      errorBox.textContent = "";
+      errorBox.classList.remove("visible");
+
+      if (!file) return;
+
+      if (!isAllowedInputFile(file)) {
+        processedState[side] = { blob: null, fileName: `${side}.jpg`, size: 0, ready: false, previewUrl: null };
+        badge.textContent = t("errorStatus");
+        badge.className = "status-pill error";
+        errorBox.textContent = t("errUnsupportedType");
+        errorBox.classList.add("visible");
+        progressBar.style.width = "0%";
+        updateSubmitButtonState();
+        return;
+      }
+
+      try {
+        const jpegBlob = await processImageToJpegUnder100KB(file, side);
+
+        if (jpegBlob.size > MAX_IMAGE_BYTES) {
+          throw new Error(t("errTooLargeAfterCompression"));
+        }
+
+        if (processedState[side].previewUrl) {
+          URL.revokeObjectURL(processedState[side].previewUrl);
+        }
+
+        const previewUrl = URL.createObjectURL(jpegBlob);
+        const safeBase = (file.name || `${side}`).replace(/\.[^.]+$/, "");
+
+        processedState[side] = {
+          blob: jpegBlob,
+          fileName: `${safeBase}.jpg`,
+          size: jpegBlob.size,
+          ready: true,
+          previewUrl
+        };
+
+        previewImg.src = previewUrl;
+        previewImg.classList.remove("hidden");
+        emptyIcon.classList.add("hidden");
+        changeBtn.disabled = false;
+
+        badge.textContent = t("readyStatus");
+        badge.className = "status-pill ready";
+        sizeLabel.textContent = `JPEG: ${formatBytes(jpegBlob.size)}`;
+        prepLabel.textContent = t("prepReady");
+      } catch (err) {
+        processedState[side] = { blob: null, fileName: `${side}.jpg`, size: 0, ready: false, previewUrl: null };
+        previewImg.classList.add("hidden");
+        emptyIcon.classList.remove("hidden");
+        changeBtn.disabled = true;
+        badge.textContent = t("errorStatus");
+        badge.className = "status-pill error";
+        sizeLabel.textContent = t("sizeNone");
+        prepLabel.textContent = t("prepFailed");
+        errorBox.textContent = err.message || t("errTooLargeAfterCompression");
+        errorBox.classList.add("visible");
+      }
+
+      updateSubmitButtonState();
+    }
+
+    function bindSideDropzone(side) {
+      const input = document.getElementById(`${side}FileInput`);
+      const dropzone = document.getElementById(`${side}Dropzone`);
+      const changeBtn = document.getElementById(`${side}ChangeBtn`);
+
+      const triggerPicker = () => {
+        if (!isSubmitting) input.click();
+      };
+
+      dropzone.addEventListener("click", triggerPicker);
+      changeBtn.addEventListener("click", triggerPicker);
+      dropzone.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerPicker();
+        }
+      });
+
+      dropzone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+
+      dropzone.addEventListener("dragleave", () => {
+        dropzone.classList.remove("dragover");
+      });
+
+      dropzone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        const droppedFile = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (droppedFile) {
+          handleFileSelection(side, droppedFile);
+        }
+      });
+
+      input.addEventListener("change", () => {
+        const chosen = input.files && input.files[0];
+        if (chosen) {
+          handleFileSelection(side, chosen);
+        }
+        input.value = "";
+      });
+    }
+
+    bindSideDropzone("front");
+    bindSideDropzone("back");
+
+    function showCompletedView(frontRef, backRef) {
+      authGateCard.classList.add("hidden");
+      submissionInterface.classList.add("hidden");
+      recoverySection.classList.add("hidden");
+      savedFrontRef.textContent = frontRef;
+      savedBackRef.textContent = backRef;
+      completedSection.classList.remove("hidden");
+    }
+
+    function showRecoveryView(partialRefs) {
+      authGateCard.classList.add("hidden");
+      submissionInterface.classList.add("hidden");
+      completedSection.classList.add("hidden");
+      partialRefList.innerHTML = "";
+      partialRefs.forEach((item) => {
+        const box = document.createElement("div");
+        box.className = "ref-box";
+        const lbl = document.createElement("div");
+        lbl.className = "ref-label";
+        lbl.textContent = item.label;
+        const val = document.createElement("div");
+        val.className = "ref-value";
+        val.textContent = item.value;
+        box.appendChild(lbl);
+        box.appendChild(val);
+        partialRefList.appendChild(box);
+      });
+      recoverySection.classList.remove("hidden");
+    }
+
+    async function checkExistingSubmission(uid) {
+      const infoRef = doc(db, "informations", uid);
+      const snap = await getDoc(infoRef);
+
+      if (!snap.exists()) {
+        authGateCard.classList.add("hidden");
+        submissionInterface.classList.remove("hidden");
+        return;
+      }
+
+      const data = snap.data() || {};
+      const hasFront = typeof data.nidFront === "string" && data.nidFront.trim().length > 0;
+      const hasBack = typeof data.nidBack === "string" && data.nidBack.trim().length > 0;
+
+      if (hasFront && hasBack) {
+        showCompletedView(data.nidFront.trim(), data.nidBack.trim());
+        return;
+      }
+
+      if (hasFront || hasBack) {
+        const partials = [];
+        if (hasFront) partials.push({ label: t("frontSide"), value: data.nidFront.trim() });
+        if (hasBack) partials.push({ label: t("backSide"), value: data.nidBack.trim() });
+        showRecoveryView(partials);
+        return;
+      }
+
+      authGateCard.classList.add("hidden");
+      submissionInterface.classList.remove("hidden");
+    }
+
+    submitDocumentsBtn.addEventListener("click", async () => {
+      if (!currentUser) return;
+
+      if (!processedState.front.ready || !processedState.back.ready || !processedState.front.blob || !processedState.back.blob) {
+        openErrorModal(t("errBothRequired"));
+        return;
+      }
+
+      if (processedState.front.blob.size > MAX_IMAGE_BYTES || processedState.back.blob.size > MAX_IMAGE_BYTES) {
+        openErrorModal(t("errTooLargeAfterCompression"));
+        return;
+      }
+
+      if (!permanentConfirmCheckbox.checked) {
+        openErrorModal(t("errConfirmRequired"));
+        return;
+      }
+
+      isSubmitting = true;
+      updateSubmitButtonState();
+
+      try {
+        const infoRef = doc(db, "informations", currentUser.uid);
+        const existingSnap = await getDoc(infoRef);
+        if (existingSnap.exists()) {
+          const d = existingSnap.data() || {};
+          if (d.nidFront || d.nidBack) {
+            throw new Error(t("errAlreadySubmitted"));
+          }
+        }
+
+        const idToken = await currentUser.getIdToken(true);
+        const formData = new FormData();
+        formData.append("front", processedState.front.blob, processedState.front.fileName);
+        formData.append("back", processedState.back.blob, processedState.back.fileName);
+        formData.append("documentType", documentTypeSelect.value);
+
+        const response = await fetch(WORKER_UPLOAD_URL, {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${idToken}`
+          },
+          body: formData
+        });
+
+        const payload = await response.json().catch(() => null);
+
+        if (!response.ok || !payload || payload.success !== true) {
+          throw new Error((payload && payload.error) || `Upload failed (${response.status})`);
+        }
+
+        const frontKey = payload.front && payload.front.key;
+        const backKey = payload.back && payload.back.key;
+
+        if (!frontKey || !backKey) {
+          throw new Error("Invalid upload reference returned by server.");
+        }
+
+        await runTransaction(db, async (tx) => {
+          const txSnap = await tx.get(infoRef);
+          if (txSnap.exists()) {
+            const currentData = txSnap.data() || {};
+            if (currentData.nidFront || currentData.nidBack) {
+              throw new Error(t("errAlreadySubmitted"));
+            }
+            tx.update(infoRef, {
+              nidFront: frontKey,
+              nidBack: backKey,
+              nidDocumentType: documentTypeSelect.value,
+              nidSubmittedAt: serverTimestamp()
+            });
+          } else {
+            tx.set(infoRef, {
+              nidFront: frontKey,
+              nidBack: backKey,
+              nidDocumentType: documentTypeSelect.value,
+              nidSubmittedAt: serverTimestamp()
+            });
+          }
+        });
+
+        isSubmitting = false;
+        showCompletedView(frontKey, backKey);
+        openSuccessModal();
+      } catch (err) {
+        isSubmitting = false;
+        updateSubmitButtonState();
+        openErrorModal(err.message || "Unable to complete identity document submission.");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace("/login");
+        return;
+      }
+
+      try {
+        const userDocSnap = await getDoc(doc(db, "users", user.uid));
+        if (!userDocSnap.exists()) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        if (!user.emailVerified) {
+          window.location.replace("/signup1");
+          return;
+        }
+
+        const userData = userDocSnap.data() || {};
+        if (userData.suspended === true) {
+          window.location.replace("/suspend");
+          return;
+        }
+
+        currentUser = user;
+        await checkExistingSubmission(user.uid);
+        updateSubmitButtonState();
+      } catch (err) {
+        // Never treat a Firestore permission or network error as a missing user document
+        gateTitle.textContent = currentLang === "bangla"
+          ? "সংযোগ বা অনুমোদন যাচাই করা যাচ্ছে না"
+          : "Unable to Verify Account Status";
+        gateMessage.textContent = currentLang === "bangla"
+          ? "নেটওয়ার্ক বা অনুমতিজনিত সমস্যার কারণে তথ্য লোড করা যায়নি। অনুগ্রহ করে পেজটি পুনরায় লোড করুন।"
+          : "A network or permission error prevented loading your account status. Please reload the page and try again.";
+        const spinner = document.getElementById("gateSpinner");
+        if (spinner) spinner.classList.add("hidden");
+      }
+    });
+
+    applyLanguage(currentLang, false);
+  </script>
+</body>
+</html>
