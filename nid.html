@@ -1325,13 +1325,15 @@
 
         const payload = await response.json().catch(() => ({}));
         if (!response.ok || !payload.success || typeof payload.nidFront !== "string" || typeof payload.nidBack !== "string") {
-          const msg = payload.error || t("errWorkerFailed");
-          showModal(t("errorTitle"), msg);
-          isSubmitting = false;
-          updateSubmitButtonState();
-          el.submitBtn.textContent = t("submitBtn");
-          return;
-        }
+  const realError = payload.error || "No error message from Worker";
+  console.log("WORKER FAILED:", response.status, payload); // তুমি Console এ দেখতে পারবা
+  const msg = `${t("errWorkerFailed")}\n\n--- Real Error ---\nStatus: ${response.status}\nWorker: ${realError}`;
+  showModal(t("errorTitle"), msg);
+  isSubmitting = false;
+  updateSubmitButtonState();
+  el.submitBtn.textContent = t("submitBtn");
+  return;
+}
 
         const docRef = doc(db, "informations", currentUser.uid);
         const existingSnap = await getDoc(docRef);
@@ -1356,12 +1358,9 @@
         showModal(t("successTitle"), t("successModalMsg"));
         showToast(t("successTitle"), "success");
       } catch (err) {
-        const isFirestoreErr = err?.code && String(err.code).startsWith("firestore");
-        if (isFirestoreErr) {
-          showModal(t("errorTitle"), t("errFirestoreFailed"));
-        } else {
-          showModal(t("errorTitle"), t("errNetwork"));
-        }
+        console.log("FULL ERROR:", err); // Console এ পুরা এরর
+        const realError = err?.message || "Unknown network error";
+        showModal(t("errorTitle"), `${t("errNetwork")}\n\n--- Real Error ---\n${realError}`);
         isSubmitting = false;
         updateSubmitButtonState();
         el.submitBtn.textContent = t("submitBtn");
